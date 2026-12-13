@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://d4cyurtxsrfu0"]
+
+[ext_resource type="Texture2D" uid="uid://bkew1yjuttwmb" path="res://Assets/Characters/raib/hurt_0.png" id="1_bbwy2"]
+[ext_resource type="Script" uid="uid://xhf3jmcq5f2" path="res://kurungan_raib.gd" id="1_eq28x"]
+[ext_resource type="Texture2D" uid="uid://b4qpetecpex2n" path="res://Assets/Characters/raib/hurt_1.png" id="2_fhavy"]
+[ext_resource type="Texture2D" uid="uid://crt0f6y58p1u3" path="res://Assets/Characters/raib/hurt_2.png" id="3_8mg5b"]
+[ext_resource type="Texture2D" uid="uid://cyjklmeocdlm2" path="res://Assets/Characters/raib/hurt_3.png" id="4_34wkb"]
+[ext_resource type="Texture2D" uid="uid://d0a5sshstprx8" path="res://Assets/Characters/raib/hurt_4.png" id="5_hjp6p"]
+[ext_resource type="Texture2D" uid="uid://dcubya20gkcy5" path="res://Assets/Characters/raib/hurt_5.png" id="6_j4jsk"]
+[ext_resource type="Texture2D" uid="uid://c6i3vw7ti5gtm" path="res://Assets/Characters/raib/hurt_6.png" id="7_hnhg3"]
+[ext_resource type="Texture2D" uid="uid://dtmk08k5o6bd5" path="res://Assets/Characters/raib/idle_0.png" id="8_43tyx"]
+[ext_resource type="Texture2D" uid="uid://ftgqcq84qvsk" path="res://Assets/Characters/raib/idle_1.png" id="9_cov7g"]
+[ext_resource type="Texture2D" uid="uid://djntneqvnqo7r" path="res://Assets/Characters/raib/idle_2.png" id="10_ytsdb"]
+[ext_resource type="Texture2D" uid="uid://c35kychiw1q7y" path="res://Assets/Characters/raib/idle_3.png" id="11_e2kcc"]
+[ext_resource type="Texture2D" uid="uid://d3af4v6bnv8rp" path="res://Assets/Characters/raib/idle_4.png" id="12_eq28x"]
+[ext_resource type="Texture2D" uid="uid://bgebd8qe0dr5l" path="res://Assets/Characters/raib/idle_5.png" id="13_l8fsv"]
+[ext_resource type="Texture2D" uid="uid://bbpekjunfv3nn" path="res://Assets/Effect/skills/tamus_energi_hijau/bola_hancur_0.png" id="14_e2kcc"]
+[ext_resource type="Texture2D" uid="uid://rpiyipcs08h4" path="res://Assets/Effect/skills/tamus_energi_hijau/bola_hancur_1.png" id="15_eq28x"]
+[ext_resource type="Texture2D" uid="uid://ldko61ydp5a0" path="res://Assets/Effect/skills/tamus_energi_hijau/bola_hancur_2.png" id="16_l8fsv"]
+[ext_resource type="Texture2D" uid="uid://ca8ewc4afmng8" path="res://Assets/Effect/skills/tamus_energi_hijau/bola_hancur_3.png" id="17_0ibrw"]
+[ext_resource type="Texture2D" uid="uid://cycm7p2ld6bsk" path="res://Assets/Effect/skills/tamus_energi_hijau/kurungan_0.png" id="18_xvurd"]
+[ext_resource type="Texture2D" uid="uid://beoapim3nc0xv" path="res://Assets/Effect/skills/tamus_energi_hijau/kurungan_1.png" id="19_o2mhy"]
+[ext_resource type="Texture2D" uid="uid://dqxgfncje8p2q" path="res://Assets/Effect/skills/tamus_energi_hijau/kurungan_2.png" id="20_u53pa"]
+[ext_resource type="Texture2D" uid="uid://croy8c6q35u6k" path="res://Assets/Effect/skills/tamus_energi_hijau/kurungan_3.png" id="21_k2yth"]
+[ext_resource type="Texture2D" uid="uid://dqm0la084aivd" path="res://Assets/Effect/skills/tamus_energi_hijau/kurungan_4.png" id="22_7xa2r"]
+[ext_resource type="Texture2D" uid="uid://pe2awnkoktas" path="res://Assets/Effect/skills/tamus_energi_hijau/kurungan_5.png" id="23_tlglt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_if1lg"]
+size = Vector2(51, 74)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uhrns"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_bbwy2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_fhavy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8mg5b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_34wkb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_hjp6p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_j4jsk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_hnhg3")
+}],
+"loop": 1,
+"name": &"hurt",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_43tyx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_cov7g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ytsdb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_e2kcc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_eq28x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_l8fsv")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_if1lg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_e2kcc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_eq28x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_l8fsv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_0ibrw")
+}],
+"loop": 0,
+"name": &"Hancur",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_xvurd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_o2mhy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_u53pa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_k2yth")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_7xa2r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_tlglt")
+}],
+"loop": 1,
+"name": &"Kurungan",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uhrns"]
+size = Vector2(94.5, 123)
+
+[node name="KurunganRaib" type="StaticBody2D" unique_id=1409215823]
+script = ExtResource("1_eq28x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1621862369]
+position = Vector2(-0.5, 18)
+shape = SubResource("RectangleShape2D_if1lg")
+
+[node name="RaibSprite" type="AnimatedSprite2D" parent="." unique_id=791657113]
+sprite_frames = SubResource("SpriteFrames_uhrns")
+animation = &"hurt"
+
+[node name="CageSprite" type="AnimatedSprite2D" parent="." unique_id=1708868300]
+sprite_frames = SubResource("SpriteFrames_if1lg")
+animation = &"Kurungan"
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=743523990]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1298716542]
+position = Vector2(-0.25, 1.5)
+shape = SubResource("RectangleShape2D_uhrns")

@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://c0loqligbkoge"]
+
+[ext_resource type="PackedScene" uid="uid://ecpb4j6pf8cs" path="res://player.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://b3awr8tu5fn0j" path="res://Scenes/hearts.gd" id="2_bo1nx"]
+[ext_resource type="Script" uid="uid://fkn836nh45ej" path="res://Scenes/game_over_panel.gd" id="3_8gbba"]
+[ext_resource type="Texture2D" uid="uid://c3gl8oampvvh8" path="res://Assets/Effect/skills/ikon/ikon_tameng.png" id="4_344ge"]
+[ext_resource type="Script" uid="uid://bt1h1puonkawd" path="res://Scenes/skill_bar.gd" id="4_ynf5e"]
+[ext_resource type="Texture2D" uid="uid://biwd81s0k4l7l" path="res://Assets/Effect/skills/ikon/ikon_pukulan.png" id="5_ynf5e"]
+[ext_resource type="Texture2D" uid="uid://dd5j1ulu0cms8" path="res://Assets/Effect/skills/ikon/ikon_kinetik.png" id="6_hptm8"]
+[ext_resource type="Texture2D" uid="uid://cj1drk2wyt0gc" path="res://Assets/Effect/skills/ikon/ikon_petir.png" id="7_d1ilt"]
+[ext_resource type="Texture2D" uid="uid://dpborr4htt1su" path="res://Assets/Effect/skills/ikon/ikon_resonansi.png" id="8_6iyac"]
+[ext_resource type="PackedScene" uid="uid://bdl1kvxpf3dg8" path="res://gorilla.tscn" id="10_hptm8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uhrns"]
+size = Vector2(1200, 40)
+
+[node name="Main" type="Node2D" unique_id=1071488468]
+
+[node name="Player" parent="." unique_id=1690019514 instance=ExtResource("1_jjgbg")]
+position = Vector2(58, 598)
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=669277650]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=416674406]
+position = Vector2(602, 670)
+shape = SubResource("RectangleShape2D_uhrns")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=787867839]
+
+[node name="Hearts" type="HBoxContainer" parent="CanvasLayer" unique_id=1147840080]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_bo1nx")
+
+[node name="Heart1" type="Label" parent="CanvasLayer/Hearts" unique_id=1978995095]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.1882353, 0.1882353, 1)
+theme_override_font_sizes/font_size = 32
+text = "♥"
+
+[node name="Heart2" type="Label" parent="CanvasLayer/Hearts" unique_id=2042981053]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.1882353, 0.1882353, 1)
+theme_override_font_sizes/font_size = 32
+text = "♥"
+
+[node name="Heart3" type="Label" parent="CanvasLayer/Hearts" unique_id=1884445633]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.1882353, 0.1882353, 1)
+theme_override_font_sizes/font_size = 32
+text = "♥"
+
+[node name="Heart4" type="Label" parent="CanvasLayer/Hearts" unique_id=719834540]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.1882353, 0.1882353, 1)
+theme_override_font_sizes/font_size = 32
+text = "♥"
+
+[node name="Heart5" type="Label" parent="CanvasLayer/Hearts" unique_id=75981607]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.1882353, 0.1882353, 1)
+theme_override_font_sizes/font_size = 32
+text = "♥"
+
+[node name="GameOverPanel" type="Control" parent="CanvasLayer" unique_id=285365254]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 4.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_8gbba")
+
+[node name="Background" type="ColorRect" parent="CanvasLayer/GameOverPanel" unique_id=1938789863]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65000004)
+
+[node name="GameOverLabel" type="Label" parent="CanvasLayer/GameOverPanel" unique_id=1561609739]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -149.0
+offset_top = -157.0
+offset_right = 151.0
+offset_bottom = -97.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 36
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="CanvasLayer/GameOverPanel" unique_id=1139672909]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -15.5
+offset_right = 46.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "TRY AGAIN
+"
+
+[node name="SkillBar" type="HBoxContainer" parent="CanvasLayer" unique_id=1955865443]
+offset_left = 3.0
+offset_top = 37.0
+offset_right = 127.0
+offset_bottom = 77.0
+script = ExtResource("4_ynf5e")
+
+[node name="IconTameng" type="TextureRect" parent="CanvasLayer/SkillBar" unique_id=612454909]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("4_344ge")
+stretch_mode = 5
+
+[node name="IconPukulan" type="TextureRect" parent="CanvasLayer/SkillBar" unique_id=1277237280]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("5_ynf5e")
+stretch_mode = 5
+
+[node name="IconKinetik" type="TextureRect" parent="CanvasLayer/SkillBar" unique_id=306733870]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("6_hptm8")
+stretch_mode = 5
+
+[node name="IconPetir" type="TextureRect" parent="CanvasLayer/SkillBar" unique_id=1838025819]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("7_d1ilt")
+stretch_mode = 5
+
+[node name="IconResonansi" type="TextureRect" parent="CanvasLayer/SkillBar" unique_id=428197375]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("8_6iyac")
+stretch_mode = 5
+
+[node name="Gorilla" parent="CanvasLayer/SkillBar" unique_id=846431380 instance=ExtResource("10_hptm8")]
+position = Vector2(981, 543)

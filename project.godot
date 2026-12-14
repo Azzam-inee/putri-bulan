@@ -11,12 +11,14 @@ config_version=5
 [application]
 
 config/name="Putri Bulan"
-run/main_scene="uid://c0loqligbkoge"
+run/main_scene="res://Scenes/Cutscenes/prolog.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [display]
 
+window/size/viewport_width=1152
+window/size/viewport_height=648
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

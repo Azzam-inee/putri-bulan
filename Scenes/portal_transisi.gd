@@ -1,11 +1,19 @@
-extends Node
+extends Area2D
+
+@export_file("*.tscn") var cutscene_transisi_path: String = "res://Scenes/Cutscenes/transisi_map.tscn"
+
+var _terpakai := false
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	body_entered.connect(_on_body_entered)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+# Player dikenali lewat group "player" (lihat player.tscn).
+func _on_body_entered(body: Node2D) -> void:
+	if _terpakai or not body.is_in_group("player"):
+		return
+	if cutscene_transisi_path.is_empty() or not ResourceLoader.exists(cutscene_transisi_path):
+		return
+	_terpakai = true
+	get_tree().call_deferred("change_scene_to_file", cutscene_transisi_path)

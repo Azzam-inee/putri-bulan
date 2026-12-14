@@ -1,3 +1,108 @@
-[gd_scene format=3 uid="uid://dx4qrd35673g2"]
+[gd_scene load_steps=4 format=3 uid="uid://dx4qrd35673g2"]
 
-[node name="Prolog" type="Node2D" unique_id=1130610059]
+[ext_resource type="PackedScene" path="res://Scenes/Cutscenes/cutscene_player.tscn" id="1_cp"]
+
+[sub_resource type="Animation" id="Animation_prolog"]
+resource_name = "play_cutscene"
+length = 21.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeOverlay:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6, 20.2, 21),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SlideImage:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 7, 14, 21),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.06, 1.06), Vector2(1, 1), Vector2(1.12, 1.12)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("InsetImage:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(9.5, 10.2, 13, 13.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EffectOverlay:color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(14.4, 14.5, 15.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.0784314, 0.239216, 0.141176, 0), Color(0.0784314, 0.239216, 0.141176, 0.705882), Color(0.0784314, 0.239216, 0.141176, 0)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 7, 14),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": ["res://Assets/Cutscenes/prolog/adegan_1_ruang_tamu.png", ["ilo", "ali", "raib", "seli"], false, "idle"],
+"method": &"slide_track"
+}, {
+"args": ["res://Assets/Cutscenes/prolog/adegan_2_diskusi.png", ["ilo", "ali", "raib", "seli"], false, "idle"],
+"method": &"slide_track"
+}, {
+"args": ["res://Assets/Cutscenes/prolog/adegan_3_portal_tamus.png", ["ali", "raib", "seli", "tamus"], true, "combat"],
+"method": &"slide_track"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.3, 7, 14),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": ["Pada suatu malam di Klan Bulan, Ali, Raib, dan Seli sedang berada di ruang tamu rumah penduduk bernama Ilo. Mereka beristirahat sebelum kembali ke Bumi.", 2.2],
+"method": &"tampilkan_teks"
+}, {
+"args": ["Ilo menceritakan Festival Bunga Matahari yang akan berlangsung di Klan Matahari. Mereka berbincang dengan antusias tentang festival dan rencana perjalanan.", 2.4],
+"method": &"tampilkan_teks"
+}, {
+"args": ["Ketika Ali, Raib, dan Seli bersiap kembali ke Bumi, sebuah portal gelap muncul. Sosok tinggi dengan aura hijau, Tamus, keluar dari portal dan langsung menyerang mereka.", 2.6],
+"method": &"tampilkan_teks"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_prolog"]
+_data = {
+&"play_cutscene": SubResource("Animation_prolog")
+}
+
+[node name="Prolog" instance=ExtResource("1_cp")]
+next_scene_path = "res://Scenes/main.tscn"
+
+[node name="AnimationPlayer" parent="." index="7"]
+libraries = {
+&"": SubResource("AnimationLibrary_prolog")
+}

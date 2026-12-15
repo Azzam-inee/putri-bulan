@@ -11,6 +11,10 @@ const SKALA_KARAKTER := 2.0
 const LEBAR_SLOT := 210.0
 const SKALA_PORTAL := 3.0
 const SKALA_AURA := 6.0
+# Bubble percakapan: ukuran tetap 400x110, close-up memperbesar sprite 1.35x.
+const LEBAR_BUBBLE := 400.0
+const TINGGI_BUBBLE := 110.0
+const SKALA_CLOSEUP := 1.35
 
 const PETA_MATAHARI := "res://Assets/Cutscenes/prolog/adegan_2_peta_matahari.png"
 
@@ -37,6 +41,9 @@ const EFEK := {
 @onready var flash_overlay: ColorRect = $FlashOverlay
 @onready var inset_image: TextureRect = $InsetImage
 @onready var narrative_text: RichTextLabel = $DialogueBox/MarginContainer/VBoxContainer/NarrativeText
+@onready var bubble: PanelContainer = $Bubble
+@onready var bubble_nama: Label = $Bubble/Margin/VBox/Nama
+@onready var bubble_teks: RichTextLabel = $Bubble/Margin/VBox/Teks
 @onready var karakter := {
 	"ilo": $CastTemplate/CharIlo,
 	"ali": $CastTemplate/CharAli,
@@ -47,7 +54,10 @@ const EFEK := {
 
 var _tween_teks: Tween
 var _tween_adegan: Tween
+var _tween_bicara: Tween
+var _tween_bubble_teks: Tween
 var _selesai := false
+var _posisi_default := {}
 
 
 func _ready() -> void:
@@ -55,6 +65,8 @@ func _ready() -> void:
 	inset_image.texture = load(PETA_MATAHARI if ResourceLoader.exists(PETA_MATAHARI) else EFEK["matahari"])
 	inset_image.modulate.a = 0.0
 	cast_template.visible = true
+	for nama in karakter:
+		_posisi_default[nama] = karakter[nama].position
 	set_slide("", ["ali", "raib", "seli"], false, "idle")
 
 	var player := get_node_or_null("AnimationPlayer") as AnimationPlayer
@@ -143,7 +155,11 @@ func _susun_cast(daftar: Array[String], show_portal: bool, pose: String) -> void
 # Mengembalikan semua efek adegan ke kondisi default sebelum adegan baru.
 func _reset_efek() -> void:
 	_hapus_tween_adegan()
-	for node in karakter.values():
+	tutup_bicara()
+	inset_image.modulate.a = 0.0
+	for nama in karakter:
+		var node: TextureRect = karakter[nama]
+		node.position = _posisi_default.get(nama, node.position)
 		node.scale = Vector2.ONE
 		node.modulate = Color.WHITE
 	for node in [bind_effect, portal_effect]:
@@ -229,6 +245,116 @@ func kejar_dan_tutup_portal(durasi_kejar: float = 0.9, durasi_tutup: float = 0.4
 
 func _nyalakan_flash() -> void:
 	flash_overlay.color.a = 220.0 / 255.0
+
+
+# Adegan 5: Ilo menunggu di kiri-tengah, Ali & Seli meluncur masuk dari kanan.
+func masuk_tergesa_ke_ilo(durasi: float = 0.85) -> void:
+	if not cast_template.visible:
+		return
+	var ilo: TextureRect = karakter["ilo"]
+	_ganti_pose(ilo, "ilo", "idle")
+	ilo.visible = true
+	ilo.position = Vector2(TENGAH_LAYAR.x - LEBAR_SLOT - ilo.size.x * 0.5, DASAR_KARAKTER - ilo.size.y)
+
+	_hapus_tween_adegan()
+	_tween_adegan = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var tujuan_x := ilo.position.x + ilo.size.x + 10.0
+	var mulai_x := TENGAH_LAYAR.x * 2.0  # di luar layar kanan
+	var mulai := true
+	for nama in ["ali", "seli"]:
+		var node: TextureRect = karakter[nama]
+		var path := _path_lari(nama)
+		if path == "":
+			continue
+		node.texture = load(path)
+		node.size = node.texture.get_size() * SKALA_KARAKTER
+		node.visible = true
+		node.position = Vector2(mulai_x, DASAR_KARAKTER - node.size.y)
+		mulai_x += LEBAR_SLOT
+		var tujuan := Vector2(tujuan_x, DASAR_KARAKTER - node.size.y)
+		tujuan_x += node.size.x + 10.0
+		if mulai:
+			_tween_adegan.tween_property(node, "position", tujuan, durasi)
+			mulai = false
+		else:
+			_tween_adegan.parallel().tween_property(node, "position", tujuan, durasi)
+
+
+# Adegan 5: lonjakan panik 2x saat Ali & Seli menceritakan penculikan.
+func animasi_cerita_tergesa() -> void:
+	if not cast_template.visible:
+		return
+	var ali: TextureRect = karakter["ali"]
+	var seli: TextureRect = karakter["seli"]
+	var dasar := {"ali": ali.position.y, "seli": seli.position.y}
+
+	_hapus_tween_adegan()
+	_tween_adegan = create_tween().set_loops(2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_tween_adegan.tween_property(ali, "position:y", dasar["ali"] - 9.0, 0.12)
+	_tween_adegan.parallel().tween_property(seli, "position:y", dasar["seli"] - 9.0, 0.12)
+	_tween_adegan.tween_property(ali, "position:y", dasar["ali"], 0.12)
+	_tween_adegan.parallel().tween_property(seli, "position:y", dasar["seli"], 0.12)
+
+
+# Bubble percakapan + close-up singkat ke karakter yang sedang bicara.
+# Tanpa template cast (ilustrasi PNG penuh), bubble muncul di tengah atas.
+func bicara(nama: String, teks: String, durasi_ketik: float = 1.2) -> void:
+	var node: TextureRect = karakter.get(nama)
+	var di_panggung: bool = cast_template.visible and node != null and node.visible
+	if di_panggung:
+		_sorot(node)
+		var pusat_x := node.position.x + node.size.x * 0.5
+		bubble.position = Vector2(
+			clampf(pusat_x - LEBAR_BUBBLE * 0.5, 16.0, TENGAH_LAYAR.x * 2.0 - LEBAR_BUBBLE - 16.0),
+			clampf(node.position.y - TINGGI_BUBBLE - 18.0, 10.0, 260.0)
+		)
+	else:
+		bubble.position = Vector2(TENGAH_LAYAR.x - LEBAR_BUBBLE * 0.5, 10.0)
+
+	bubble_nama.text = nama.capitalize()
+	bubble_teks.text = teks
+	bubble_teks.visible_ratio = 0.0
+	bubble.modulate.a = 0.0
+	bubble.visible = true
+	if _tween_bubble_teks:
+		_tween_bubble_teks.kill()
+	_tween_bubble_teks = create_tween()
+	_tween_bubble_teks.tween_property(bubble, "modulate:a", 1.0, 0.15)
+	_tween_bubble_teks.tween_property(bubble_teks, "visible_ratio", 1.0, durasi_ketik)
+
+
+func tutup_bicara() -> void:
+	bubble.visible = false
+	if _tween_bubble_teks:
+		_tween_bubble_teks.kill()
+		_tween_bubble_teks = null
+	if _tween_bicara:
+		_tween_bicara.kill()
+		_tween_bicara = null
+	for node in karakter.values():
+		node.scale = Vector2.ONE
+
+
+# Close-up: sprite pembicara membesar dari titik kaki, yang lain kembali normal.
+func _sorot(node: TextureRect) -> void:
+	if _tween_bicara:
+		_tween_bicara.kill()
+	for n in karakter.values():
+		n.scale = Vector2.ONE
+	node.pivot_offset = Vector2(node.size.x * 0.5, node.size.y)
+	_tween_bicara = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_tween_bicara.tween_property(node, "scale", Vector2.ONE * SKALA_CLOSEUP, 0.25)
+
+
+func _path_lari(nama: String) -> String:
+	if not KARAKTER.has(nama):
+		return ""
+	var data: Dictionary = KARAKTER[nama]
+	for pose in ["run", "walk"]:
+		var prefix: String = data.get(pose, "")
+		if prefix != "" and ResourceLoader.exists("%s/%s_2.png" % [data["folder"], prefix]):
+			return "%s/%s_2.png" % [data["folder"], prefix]
+	return _path_karakter(nama, "idle")
 
 
 func _ganti_pose(node: TextureRect, nama: String, pose: String) -> void:

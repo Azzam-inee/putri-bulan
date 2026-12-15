@@ -32,18 +32,19 @@ Two folders, both at root: `Assets/Cutscenes/<tahap>/` (final illustration PNGs,
 |---|---|
 | `Scenes/Cutscenes/cutscene_player.tscn` | Master `CanvasLayer`. **Jangan taruh timeline di sini.** |
 | `Scenes/Cutscenes/cutscene_player.gd` | Script master: slide, teks, efek cast, skip, pindah scene. |
-| `Scenes/Cutscenes/prolog.tscn` | 21 s, 3 adegan. `next_scene_path` → `konflik_penculikan.tscn`. |
-| `Scenes/Cutscenes/konflik_penculikan.tscn` | 11.5 s, adegan 4 (Raib diculik). `next_scene_path` → `main.tscn`. |
+| `Scenes/Cutscenes/prolog.tscn` | 47.25 s, 3 adegan. `next_scene_path` → `konflik_penculikan.tscn`. |
+| `Scenes/Cutscenes/konflik_penculikan.tscn` | 30.6 s, adegan 4 (Raib diculik). `next_scene_path` → `konflik_bantuan_ilo.tscn`. |
+| `Scenes/Cutscenes/konflik_bantuan_ilo.tscn` | 33.6 s, adegan 5 (minta bantuan Ilo). `next_scene_path` → `main.tscn`. |
 | `Scenes/Cutscenes/transisi_map.tscn` | 3.5 s transisi map, **tidak** di-instance di mana pun. |
 | `Scenes/portal_transisi.gd` | Skrip `Area2D` pemicu transisi; pasang di scene gameplay. |
 
-Alur: `prolog` → `konflik_penculikan` → `main`. Tiap scene memakai `cutscene_player.tscn` dan hanya menimpa `next_scene_path` + `libraries` milik `AnimationPlayer` (index node `AnimationPlayer` = **8**; menambah node root menggeser index ini).
+Alur: `prolog` → `konflik_penculikan` → `konflik_bantuan_ilo` → `main`. Tiap scene memakai `cutscene_player.tscn` dan hanya menimpa `next_scene_path` + `libraries` milik `AnimationPlayer` (index node `AnimationPlayer` = **8**; menambah node root menggeser index ini).
 
-Node di master: `Background`, `SlideImage`, `CastTemplate` (`PortalEffect`, `AuraEffect`, `CharIlo`, `CharAli`, `CharRaib`, `CharSeli`, `CharTamus`, `BindEffect`), `InsetImage`, `EffectOverlay`, `FlashOverlay`, `DialogueBox/MarginContainer/VBoxContainer/NarrativeText|SkipHint`, `FadeOverlay`, `AnimationPlayer`.
+Node di master: `Background`, `SlideImage`, `CastTemplate` (`PortalEffect`, `AuraEffect`, `CharIlo`, `CharAli`, `CharRaib`, `CharSeli`, `CharTamus`, `BindEffect`), `InsetImage`, `EffectOverlay`, `FlashOverlay`, `DialogueBox/MarginContainer/VBoxContainer/NarrativeText|SkipHint`, `Bubble/Margin/VBox/Nama|Teks`, `FadeOverlay`, `AnimationPlayer`.
 
 ### Method publik `cutscene_player.gd`
 
-Export: `next_scene_path: String` (`@export_file("*.tscn")`), `anim_name = "play_cutscene"`, `bisa_di_skip = true`.
+Export: `next_scene_path: String` (`@export_file("*.tscn")`), `anim_name = "play_cutscene"`, `bisa_di_skip = true`. Cutscene selalu auto-play.
 
 | Method | Parameter | Guna |
 |---|---|---|
@@ -53,6 +54,8 @@ Export: `next_scene_path: String` (`@export_file("*.tscn")`), `anim_name = "play
 | `ikat_raib_energi_hijau` | `aktif: bool` | Raib pose `hurt`/`idle` + tint hijau + `BindEffect` menempel. |
 | `tarik_raib_ke_portal` | `durasi_tarik = 0.6, durasi_masuk = 0.8` | Raib+Bind meluncur ke Tamus, lalu Raib/Bind/Tamus/Aura mengecil + memudar. |
 | `kejar_dan_tutup_portal` | `durasi_kejar = 0.9, durasi_tutup = 0.4` | Ali & Seli pose `run` maju, lalu portal menyusut + `FlashOverlay` (220/255 → 0). |
+| `bicara` | `nama: String, teks: String, durasi_ketik = 1.2` | Bubble percakapan di atas kepala pembicara + close-up `1.35x`; hanya berefek saat `CastTemplate` aktif (tanpa cast bubble muncul di tengah atas). |
+| `tutup_bicara` | — | Sembunyikan bubble dan kembalikan skala karakter; otomatis dipanggil `set_slide()`. |
 
 Tiga helper efek itu hanya jalan saat `CastTemplate` aktif. `pose` yang dikenal: `idle`, `walk`, `run`, `combat`, `hurt`; pose yang filenya tidak ada otomatis di-scan/di-fallback ke `idle` (contoh: `ilo` tak punya `push`). Tiket skip: `ui_accept`/klik kiri → tekanan 1 menuntaskan teks, tekanan 2 pindah scene; animasi habis juga memicu pindah scene.
 

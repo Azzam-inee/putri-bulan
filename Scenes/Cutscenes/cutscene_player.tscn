@@ -206,6 +206,37 @@ theme_override_font_sizes/font_size = 12
 text = "Tekan Spasi / Klik untuk melewati"
 horizontal_alignment = 2
 
+[node name="Bubble" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 110.0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="Bubble"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Bubble/Margin"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Nama" type="Label" parent="Bubble/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "Nama"
+
+[node name="Teks" type="RichTextLabel" parent="Bubble/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+bbcode_enabled = true
+
 [node name="FadeOverlay" type="ColorRect" parent="."]
 layout_mode = 3
 anchors_preset = 15

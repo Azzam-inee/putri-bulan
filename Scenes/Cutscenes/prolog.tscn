@@ -100,9 +100,9 @@ _data = {
 }
 
 [node name="Prolog" instance=ExtResource("1_cp")]
-next_scene_path = "res://Scenes/main.tscn"
+next_scene_path = "res://Scenes/Cutscenes/konflik_penculikan.tscn"
 
-[node name="AnimationPlayer" parent="." index="7"]
+[node name="AnimationPlayer" parent="." index="8"]
 libraries = {
 &"": SubResource("AnimationLibrary_prolog")
 }

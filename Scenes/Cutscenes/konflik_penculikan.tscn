@@ -1,0 +1,130 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Cutscenes/cutscene_player.tscn" id="1_cp"]
+
+[sub_resource type="Animation" id="Animation_konflik"]
+resource_name = "play_cutscene"
+length = 11.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeOverlay:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6, 10.8, 11.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SlideImage:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 11.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.08, 1.08)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EffectOverlay:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.35, 0.4, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.0784314, 0.239216, 0.141176, 0), Color(0.0784314, 0.239216, 0.141176, 0.627451), Color(0.0784314, 0.239216, 0.141176, 0)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 4, 7.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": ["res://Assets/Cutscenes/konflik/adegan_4a_raib_terikat.png", ["ali", "seli", "raib", "tamus"], true, "combat"],
+"method": &"slide_track"
+}, {
+"args": ["res://Assets/Cutscenes/konflik/adegan_4b_masuk_portal.png", ["ali", "seli", "raib", "tamus"], true, "combat"],
+"method": &"slide_track"
+}, {
+"args": ["res://Assets/Cutscenes/konflik/adegan_4c_portal_menghilang.png", ["ali", "seli"], true, "walk"],
+"method": &"slide_track"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.4, 4.1),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [true],
+"method": &"ikat_raib_energi_hijau"
+}, {
+"args": [true],
+"method": &"ikat_raib_energi_hijau"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.3, 4.2, 7.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": ["Tamus menggunakan energi hijau untuk mengikat Raib.", 1.4],
+"method": &"tampilkan_teks"
+}, {
+"args": ["Dalam sekejap, Raib berpindah ke sisi Tamus dan dibawa masuk ke portal.", 1.6],
+"method": &"tampilkan_teks"
+}, {
+"args": ["Ali dan Seli berusaha mengejarnya, tetapi portal menghilang sebelum mereka sempat menyelamatkan Raib.", 2.2],
+"method": &"tampilkan_teks"
+}]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(4.5, 7.8),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [0.6, 0.8],
+"method": &"tarik_raib_ke_portal"
+}, {
+"args": [0.9, 0.4],
+"method": &"kejar_dan_tutup_portal"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_konflik"]
+_data = {
+&"play_cutscene": SubResource("Animation_konflik")
+}
+
+[node name="KonflikPenculikan" instance=ExtResource("1_cp")]
+next_scene_path = "res://Scenes/main.tscn"
+
+[node name="AnimationPlayer" parent="." index="8"]
+libraries = {
+&"": SubResource("AnimationLibrary_konflik")
+}

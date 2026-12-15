@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://b22xqnpgr6akf"]
+[gd_scene format=3 uid="uid://b22xqnpgr6akf"]
 
 [ext_resource type="PackedScene" path="res://Scenes/Cutscenes/cutscene_player.tscn" id="1_cp"]
 
@@ -49,10 +49,14 @@ _data = {
 &"play_cutscene": SubResource("Animation_transisi")
 }
 
-[node name="TransisiMap" instance=ExtResource("1_cp")]
+[node name="TransisiMap" unique_id=248829483 instance=ExtResource("1_cp")]
 next_scene_path = "res://Scenes/main.tscn"
 
-[node name="AnimationPlayer" parent="." index="7"]
-libraries = {
-&"": SubResource("AnimationLibrary_transisi")
-}
+[node name="InsetImage" parent="." index="3"]
+layout_mode = 3
+
+[node name="DialogueBox" parent="." index="6"]
+layout_mode = 3
+
+[node name="AnimationPlayer" parent="." index="8"]
+libraries/ = SubResource("AnimationLibrary_transisi")

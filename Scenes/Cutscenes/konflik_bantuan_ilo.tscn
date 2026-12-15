@@ -1,0 +1,153 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Cutscenes/cutscene_player.tscn" id="1_cp"]
+
+[sub_resource type="Animation" id="Animation_bantuan_ilo"]
+resource_name = "play_cutscene"
+length = 33.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeOverlay:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9, 32.7, 33.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SlideImage:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 23.85, 33.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.08, 1.08), Vector2(1.08, 1.08)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("InsetImage:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(29.4, 33.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 11.85, 23.85),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": ["res://Assets/Cutscenes/konflik/adegan_5a_lari_ke_rumah_ilo.png", ["ilo", "ali", "seli"], false, "walk"],
+"method": &"slide_track"
+}, {
+"args": ["res://Assets/Cutscenes/konflik/adegan_5b_cerita_ke_ilo.png", ["ilo", "ali", "seli"], false, "idle"],
+"method": &"slide_track"
+}, {
+"args": ["res://Assets/Cutscenes/konflik/adegan_5c_petunjuk_klan_matahari.png", ["ilo", "ali", "seli"], false, "idle"],
+"method": &"slide_track"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.85],
+"method": &"masuk_tergesa_ke_ilo"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(17.7, 20.4),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"animasi_cerita_tergesa"
+}, {
+"args": [],
+"method": &"animasi_cerita_tergesa"
+}]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.6, 12.15, 24.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": ["Ali dan Seli tertegun, lalu segera kembali ke rumah Ilo.", 3],
+"method": &"tampilkan_teks"
+}, {
+"args": ["Mereka menjelaskan bahwa Tamus telah menyerang mereka dan menculik Raib.", 2.7],
+"method": &"tampilkan_teks"
+}, {
+"args": ["Ilo menyadari bahwa Tamus mungkin membawa Raib ke Klan Matahari.", 3],
+"method": &"tampilkan_teks"
+}]
+}
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(6.6, 8.7, 17.85, 20.55, 30.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"values": [{
+"args": ["seli", "Ilo! Terjadi sesuatu yang buruk!", 1.5],
+"method": &"bicara"
+}, {
+"args": ["ali", "Tamus menyerang kami... dan membawa Raib.", 1.65],
+"method": &"bicara"
+}, {
+"args": ["ali", "Dia keluar dari portal lalu menculik Raib.", 1.65],
+"method": &"bicara"
+}, {
+"args": ["seli", "Kami tidak sempat menghentikannya. Maafkan kami, Ilo.", 1.8],
+"method": &"bicara"
+}, {
+"args": ["ilo", "Aura hijau itu... Tamus membawa Raib ke Klan Matahari!", 1.95],
+"method": &"bicara"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bantuan_ilo"]
+_data = {
+&"play_cutscene": SubResource("Animation_bantuan_ilo")
+}
+
+[node name="KonflikBantuanIlo" instance=ExtResource("1_cp")]
+next_scene_path = "res://Scenes/main.tscn"
+
+[node name="AnimationPlayer" parent="." index="8"]
+libraries = {
+&"": SubResource("AnimationLibrary_bantuan_ilo")
+}

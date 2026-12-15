@@ -120,6 +120,18 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="BindEffect" type="TextureRect" parent="CastTemplate"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 472.0
+offset_top = 296.0
+offset_right = 680.0
+offset_bottom = 500.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="InsetImage" type="TextureRect" parent="."]
 texture_filter = 1
 modulate = Color(1, 1, 1, 0)
@@ -146,6 +158,16 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.0784314, 0.239216, 0.141176, 0)
+
+[node name="FlashOverlay" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.847059, 1, 0.917647, 0)
 
 [node name="DialogueBox" type="PanelContainer" parent="."]
 layout_mode = 1
@@ -183,6 +205,37 @@ mouse_filter = 2
 theme_override_font_sizes/font_size = 12
 text = "Tekan Spasi / Klik untuk melewati"
 horizontal_alignment = 2
+
+[node name="Bubble" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 110.0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="Bubble"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Bubble/Margin"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Nama" type="Label" parent="Bubble/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "Nama"
+
+[node name="Teks" type="RichTextLabel" parent="Bubble/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+bbcode_enabled = true
 
 [node name="FadeOverlay" type="ColorRect" parent="."]
 layout_mode = 3

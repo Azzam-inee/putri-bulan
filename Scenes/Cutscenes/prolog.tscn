@@ -4,7 +4,7 @@
 
 [sub_resource type="Animation" id="Animation_prolog"]
 resource_name = "play_cutscene"
-length = 21.0
+length = 47.25
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -12,7 +12,7 @@ tracks/0/path = NodePath("FadeOverlay:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.6, 20.2, 21),
+"times": PackedFloat32Array(0, 0.9, 46.35, 47.25),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
@@ -24,7 +24,7 @@ tracks/1/path = NodePath("SlideImage:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 7, 14, 21),
+"times": PackedFloat32Array(0, 15.75, 32.1, 47.25),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(1.06, 1.06), Vector2(1, 1), Vector2(1.12, 1.12)]
@@ -36,7 +36,7 @@ tracks/2/path = NodePath("InsetImage:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(9.5, 10.2, 13, 13.7),
+"times": PackedFloat32Array(19.5, 20.55, 24.75, 25.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
@@ -48,7 +48,7 @@ tracks/3/path = NodePath("EffectOverlay:color")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(14.4, 14.5, 15.2),
+"times": PackedFloat32Array(32.7, 32.85, 33.9),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Color(0.0784314, 0.239216, 0.141176, 0), Color(0.0784314, 0.239216, 0.141176, 0.705882), Color(0.0784314, 0.239216, 0.141176, 0)]
@@ -60,7 +60,7 @@ tracks/4/path = NodePath(".")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 7, 14),
+"times": PackedFloat32Array(0, 15.75, 32.1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
 "args": ["res://Assets/Cutscenes/prolog/adegan_1_ruang_tamu.png", ["ilo", "ali", "raib", "seli"], false, "idle"],
@@ -80,17 +80,55 @@ tracks/5/path = NodePath(".")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0.3, 7, 14),
+"times": PackedFloat32Array(0.45, 15.75, 32.1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
-"args": ["Pada suatu malam di Klan Bulan, Ali, Raib, dan Seli sedang berada di ruang tamu rumah penduduk bernama Ilo. Mereka beristirahat sebelum kembali ke Bumi.", 2.2],
+"args": ["Pada suatu malam di Klan Bulan, Ali, Raib, dan Seli sedang berada di ruang tamu rumah penduduk bernama Ilo. Mereka beristirahat sebelum kembali ke Bumi.", 3.3],
 "method": &"tampilkan_teks"
 }, {
-"args": ["Ilo menceritakan Festival Bunga Matahari yang akan berlangsung di Klan Matahari. Mereka berbincang dengan antusias tentang festival dan rencana perjalanan.", 2.4],
+"args": ["Ilo menceritakan Festival Bunga Matahari yang akan berlangsung di Klan Matahari. Mereka berbincang dengan antusias tentang festival dan rencana perjalanan.", 3.6],
 "method": &"tampilkan_teks"
 }, {
-"args": ["Ketika Ali, Raib, dan Seli bersiap kembali ke Bumi, sebuah portal gelap muncul. Sosok tinggi dengan aura hijau, Tamus, keluar dari portal dan langsung menyerang mereka.", 2.6],
+"args": ["Ketika Ali, Raib, dan Seli bersiap kembali ke Bumi, sebuah portal gelap muncul. Sosok tinggi dengan aura hijau, Tamus, keluar dari portal dan langsung menyerang mereka.", 3.9],
 "method": &"tampilkan_teks"
+}]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(6.75, 9.75, 12.75, 22.35, 25.65, 28.95, 39, 41.7, 44.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": ["ilo", "Selamat datang di rumahku. Silakan duduk, kalian pasti lelah.", 1.8],
+"method": &"bicara"
+}, {
+"args": ["ali", "Terima kasih, Ilo. Perjalanan dari Bumi cukup melelahkan.", 1.65],
+"method": &"bicara"
+}, {
+"args": ["seli", "Kami senang bisa beristirahat sebentar di sini.", 1.5],
+"method": &"bicara"
+}, {
+"args": ["ilo", "Sebentar lagi Festival Bunga Matahari di Klan Matahari dimulai.", 1.8],
+"method": &"bicara"
+}, {
+"args": ["raib", "Festival Bunga Matahari? Aku sudah lama ingin ke sana!", 1.65],
+"method": &"bicara"
+}, {
+"args": ["ali", "Kalau begitu, kita siapkan perjalanan ke Klan Matahari.", 1.65],
+"method": &"bicara"
+}, {
+"args": ["tamus", "Ketemu lagi, Putri Bulan.", 1.35],
+"method": &"bicara"
+}, {
+"args": ["ali", "Tamus! Minggir dari jalan kami!", 1.35],
+"method": &"bicara"
+}, {
+"args": ["raib", "Aku tidak takut padamu!", 1.35],
+"method": &"bicara"
 }]
 }
 
@@ -100,9 +138,9 @@ _data = {
 }
 
 [node name="Prolog" instance=ExtResource("1_cp")]
-next_scene_path = "res://Scenes/main.tscn"
+next_scene_path = "res://Scenes/Cutscenes/konflik_penculikan.tscn"
 
-[node name="AnimationPlayer" parent="." index="7"]
+[node name="AnimationPlayer" parent="." index="8"]
 libraries = {
 &"": SubResource("AnimationLibrary_prolog")
 }

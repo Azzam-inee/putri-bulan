@@ -1,157 +1,166 @@
 extends CharacterBody2D
 
-signal gorilla_purified
-
 @export var max_health: int = 120
-@export var move_speed: float = 80.0
-@export var attack_range: float = 75.0
-@export var smash_damage: int = 20
+@export var walk_speed: float = 80.0
+@export var chase_speed: float = 120.0
+@export var patrol_distance: float = 160.0
+@export var detect_range: float = 280.0
+@export var attack_range: float = 65.0
+@export var contact_damage: int = 20
+@export var attack_cooldown: float = 1.5
+@export var gravity: float = 980.0
 
 var current_health: int = 120
-var gravity: float = 980.0
-var is_purified: bool = false # false = Gorila Gelap, true = Gorila Normal (baik)
+var start_position: Vector2
+var direction: int = -1
+var is_dead: bool = false
 var is_attacking: bool = false
-var is_hurt: bool = false
-var target_player: CharacterBody2D = null
+var can_attack: bool = true
+var player: Node2D = null
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var hitbox: Area2D = $Hitbox
 @onready var hurtbox: Area2D = $Hurtbox
-@onready var smash_hitbox: Area2D = $SmashHitbox
-@onready var detection_area: Area2D = $DetectionArea
 
 
 func _ready():
 	current_health = max_health
-	smash_hitbox.monitoring = false
+	start_position = global_position
 	
-	animated_sprite.animation_finished.connect(_on_animation_finished)
+	var players = get_tree().get_nodes_in_group("player")
+	if players.size() > 0:
+		player = players[0]
+	else:
+		player = get_tree().current_scene.get_node_or_null("Player")
+	
+	hitbox.body_entered.connect(_on_hitbox_body_entered)
 	hurtbox.area_entered.connect(_on_hurtbox_area_entered)
-	smash_hitbox.body_entered.connect(_on_smash_hitbox_body_entered)
-	detection_area.body_entered.connect(_on_detection_body_entered)
-	detection_area.body_exited.connect(_on_detection_body_exited)
+	animated_sprite.animation_finished.connect(_on_animation_finished)
 	
-	animated_sprite.play("dark_idle")
+	_play_anim("idle")
 
 
 func _physics_process(delta):
-	# Gravitasi
+	# Gravitasi agar gorila selalu menapak tanah
 	if not is_on_floor():
 		velocity.y += gravity * delta
-
-	# JIKA SUDAH JADI GORILA NORMAL (BAIK): Berhenti menyerang & ramah ke Ali
-	if is_purified:
+	
+	if is_dead:
 		velocity.x = 0
 		move_and_slide()
-		if animated_sprite.animation != "normal_idle":
-			animated_sprite.play("normal_idle")
 		return
-
-	# LOGIKA GORILA GELAP (MENGAMUK)
-	if is_hurt or is_attacking:
-		velocity.x = 0
-	elif target_player != null and target_player.current_health > 0:
-		var distance_x = target_player.global_position.x - global_position.x
-		var direction_x = sign(distance_x)
+	
+	if is_attacking:
+		velocity.x = move_toward(velocity.x, 0, 300.0 * delta)
+		move_and_slide()
+		return
+	
+	# Deteksi Ali
+	if player != null and player.current_health > 0:
+		var diff_x = player.global_position.x - global_position.x
+		var dist = abs(diff_x)
+		var height_diff = abs(player.global_position.y - global_position.y)
 		
-		# Hadap ke arah Ali
-		if direction_x != 0:
-			var facing_left = direction_x < 0
-			animated_sprite.flip_h = facing_left
-			smash_hitbox.position.x = -40 if facing_left else 40
-		
-		# Jika sudah dekat dengan Ali, hantam tanah (Smash)!
-		if abs(distance_x) <= attack_range and is_on_floor():
-			start_smash_attack()
-		else:
-			velocity.x = direction_x * move_speed
-			if animated_sprite.animation != "dark_walk":
-				animated_sprite.play("dark_walk")
-	else:
-		velocity.x = 0
-		if animated_sprite.animation != "dark_idle":
-			animated_sprite.play("dark_idle")
-
+		if dist <= attack_range and height_diff < 80.0 and can_attack:
+			_start_attack(player)
+			return
+		elif dist <= detect_range and height_diff < 120.0:
+			direction = sign(diff_x) if diff_x != 0 else direction
+			velocity.x = direction * chase_speed
+			animated_sprite.flip_h = direction < 0
+			_play_anim("walk")
+			move_and_slide()
+			return
+	
+	# Patroli bolak-balik di wilayahnya
+	velocity.x = direction * walk_speed
+	if global_position.x <= start_position.x - patrol_distance:
+		direction = 1
+	elif global_position.x >= start_position.x + patrol_distance:
+		direction = -1
+	
+	animated_sprite.flip_h = direction < 0
+	_play_anim("walk")
 	move_and_slide()
 
 
-# ==========================================
-# SERANGAN HANTAMAN TANAH (SMASH)
-# ==========================================
-func start_smash_attack():
+func _start_attack(target: Node2D):
 	is_attacking = true
+	can_attack = false
 	velocity.x = 0
-	animated_sprite.play("dark_smash")
+	animated_sprite.flip_h = target.global_position.x < global_position.x
+	_play_anim("attack")
 	
-	# Aktifkan hitbox hantaman saat tangan gorila menyentuh tanah (sekitar 0.25 detik)
-	await get_tree().create_timer(0.25).timeout
-	if is_attacking and not is_purified:
-		smash_hitbox.monitoring = true
-		await get_tree().create_timer(0.2).timeout
-		smash_hitbox.monitoring = false
+	await get_tree().create_timer(0.2).timeout
+	if not is_dead and target != null and abs(target.global_position.x - global_position.x) <= attack_range + 20.0:
+		if target.has_method("take_damage"):
+			target.take_damage(contact_damage)
+	
+	await get_tree().create_timer(0.35).timeout
+	is_attacking = false
+	if not is_dead:
+		_play_anim("idle")
+	
+	await get_tree().create_timer(attack_cooldown).timeout
+	can_attack = true
 
 
-func _on_smash_hitbox_body_entered(body):
+func _on_animation_finished():
+	if animated_sprite.animation == "attack" and not is_dead:
+		is_attacking = false
+		_play_anim("idle")
+
+
+func _on_hitbox_body_entered(body):
+	if is_dead:
+		return
 	if body.is_in_group("player") or body.name == "Player":
 		if body.has_method("take_damage"):
-			body.take_damage(smash_damage)
+			body.take_damage(contact_damage)
 
 
-# ==========================================
-# MENERIMA SERANGAN DARI ALI & PEMURNIAN
-# ==========================================
 func _on_hurtbox_area_entered(area: Area2D):
-	if is_purified or is_hurt:
+	if is_dead:
 		return
-	
-	# Cek apakah area yang mengenai gorila adalah serangan Ali
-	if area.is_in_group("player_attack"):
-		var dmg = area.get_meta("damage") if area.has_meta("damage") else 20
+	var is_attack = area.is_in_group("player_attack") or area.name in [
+		"SmashHitbox", "PunchHitbox", "UltimateHitbox"
+	]
+	if is_attack:
+		var dmg = int(area.get_meta("damage")) if area.has_meta("damage") else 25
 		take_damage(dmg)
 
 
 func take_damage(amount: int):
+	if is_dead:
+		return
 	current_health = max(current_health - amount, 0)
-	print("HP Gorila Gelap: ", current_health)
+	
+	var tween = create_tween()
+	animated_sprite.modulate = Color(1.0, 0.35, 0.35)
+	tween.tween_property(animated_sprite, "modulate", Color.WHITE, 0.15)
 	
 	if current_health <= 0:
-		purify_gorilla()
-		return
+		die()
+
+
+func die():
+	is_dead = true
+	hitbox.set_deferred("monitoring", false)
+	hurtbox.set_deferred("monitoring", false)
 	
-	is_attacking = false
-	smash_hitbox.monitoring = false
-	is_hurt = true
-	animated_sprite.play("dark_hurt")
-
-
-func purify_gorilla():
-	is_purified = true
-	is_attacking = false
-	is_hurt = false
-	smash_hitbox.monitoring = false
-	animated_sprite.play("normal_idle")
-	gorilla_purified.emit()
-	print("Energi gelap menghilang! Gorila kembali normal dan baik!")
+	# Buka skill Teknik Kinetik setelah Gorila berhasil dikalahkan!
+	if player != null and player.has_method("unlock_skill"):
+		player.unlock_skill("teknik_kinetik")
 	
-	# Otomatis membuka skill Pukulan Berdentum untuk Ali (sesuai Adegan 14)
-	if target_player != null and target_player.has_method("unlock_skill"):
-		target_player.unlock_skill("pukulan_berdentum")
+	_play_anim("hurt")
+	
+	var fade = create_tween()
+	fade.tween_property(animated_sprite, "modulate:a", 0.0, 0.7)
+	await get_tree().create_timer(0.75).timeout
+	queue_free()
 
 
-func _on_animation_finished():
-	if animated_sprite.animation == "dark_smash":
-		is_attacking = false
-	elif animated_sprite.animation == "dark_hurt":
-		is_hurt = false
-
-
-# ==========================================
-# DETEKSI KEBERADAAN ALI
-# ==========================================
-func _on_detection_body_entered(body):
-	if body.is_in_group("player") or body.name == "Player":
-		target_player = body
-
-
-func _on_detection_body_exited(body):
-	if body == target_player:
-		target_player = null
+func _play_anim(anim_name: String):
+	if animated_sprite.sprite_frames and animated_sprite.sprite_frames.has_animation(anim_name):
+		if animated_sprite.animation != anim_name:
+			animated_sprite.play(anim_name)

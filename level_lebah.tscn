@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://cm8u3grn72kh"]
+
+[ext_resource type="Texture2D" uid="uid://cfxmakric772t" path="res://Assets/Backgrounds/01_peternakan_lebah_padang_baobab_2d.jpg" id="1_or801"]
+[ext_resource type="PackedScene" uid="uid://ecpb4j6pf8cs" path="res://player.tscn" id="2_t3ajr"]
+[ext_resource type="PackedScene" uid="uid://brmnsn56mnvue" path="res://lebah.tscn" id="3_8nn0v"]
+[ext_resource type="PackedScene" uid="uid://dwgnu0eqk7ueq" path="res://seli_npc.tscn" id="3_w8s4b"]
+[ext_resource type="Script" uid="uid://bjui3b417fioy" path="res://lebah_trigger.gd" id="4_0xhh7"]
+[ext_resource type="PackedScene" uid="uid://di4x63r38qg2l" path="res://portal_level.tscn" id="4_cjoce"]
+[ext_resource type="Texture2D" uid="uid://cehdow7abfxnq" path="res://Assets/Characters/player/idle_0.png" id="6_onitf"]
+[ext_resource type="PackedScene" uid="uid://mt6apa1aoy33" path="res://Scenes/hud.tscn" id="14_onitf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uhrns"]
+size = Vector2(438.5, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hcywi"]
+size = Vector2(93, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_if1lg"]
+size = Vector2(620, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f8nk8"]
+size = Vector2(159.5, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8xbg7"]
+size = Vector2(34.5, 92)
+
+[node name="LevelLebah" type="Node2D" unique_id=2140267065]
+
+[node name="Backgroung" type="Sprite2D" parent="." unique_id=1945230825]
+position = Vector2(576, 323.99997)
+scale = Vector2(0.85714287, 0.8571428)
+texture = ExtResource("1_or801")
+
+[node name="Player" parent="." unique_id=1690019514 instance=ExtResource("2_t3ajr")]
+position = Vector2(91, 497)
+
+[node name="SeliNPC" parent="." unique_id=759238546 instance=ExtResource("3_w8s4b")]
+position = Vector2(28, 498)
+default_av_tip = "A-Ali! Kata Av, kawanan lebah ini sensitif banget sama gerakan. Pakai Teknik Kinetik (Tombol 3) buat lompat tinggi melewati mereka!"
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1155756602]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1461760758]
+position = Vector2(219.75, 553)
+shape = SubResource("RectangleShape2D_uhrns")
+
+[node name="ColorRect" type="CollisionShape2D" parent="Ground" unique_id=1398721818]
+position = Vector2(485.5, 545)
+shape = SubResource("RectangleShape2D_hcywi")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Ground" unique_id=182170195]
+position = Vector2(842, 554.5)
+shape = SubResource("RectangleShape2D_if1lg")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Ground" unique_id=884300066]
+position = Vector2(866.25, 544)
+shape = SubResource("RectangleShape2D_f8nk8")
+
+[node name="Lebah" parent="." unique_id=1915359816 instance=ExtResource("3_8nn0v")]
+position = Vector2(976, 417)
+patrol_distance = 100.0
+
+[node name="Lebah2" parent="." unique_id=946290477 instance=ExtResource("3_8nn0v")]
+position = Vector2(1039, 392)
+
+[node name="Lebah3" parent="." unique_id=696510716 instance=ExtResource("3_8nn0v")]
+position = Vector2(1027, 452)
+patrol_distance = 120.0
+
+[node name="LebahTrigger" type="Area2D" parent="." unique_id=564686830]
+script = ExtResource("4_0xhh7")
+ali_portrait = ExtResource("6_onitf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LebahTrigger" unique_id=19218735]
+position = Vector2(88, 499)
+shape = SubResource("RectangleShape2D_8xbg7")
+
+[node name="PortalLevel" parent="." unique_id=613147632 instance=ExtResource("4_cjoce")]
+position = Vector2(16, -53)
+next_scene_path = "uid://y5slc1js17du"
+
+[node name="CanvasLayer" parent="." unique_id=964961755 instance=ExtResource("14_onitf")]

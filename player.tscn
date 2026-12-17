@@ -68,20 +68,6 @@
 [ext_resource type="Texture2D" uid="uid://lnsw0hw07jgd" path="res://Assets/Effect/skills/teknik_kinetik/simpan_1.png" id="66_04cqw"]
 [ext_resource type="Texture2D" uid="uid://c7ip78qijnfr2" path="res://Assets/Effect/skills/teknik_kinetik/simpan_2.png" id="67_vihdy"]
 [ext_resource type="Texture2D" uid="uid://dlnk1y48xr2mc" path="res://Assets/Effect/skills/teknik_kinetik/simpan_3.png" id="68_7c55y"]
-[ext_resource type="Texture2D" uid="uid://bprfig6jj7lgr" path="res://Assets/Effect/skills/petir_biru/benturan_0.png" id="69_vihdy"]
-[ext_resource type="Texture2D" uid="uid://j3r4lojfk5aj" path="res://Assets/Effect/skills/petir_biru/benturan_1.png" id="70_7c55y"]
-[ext_resource type="Texture2D" uid="uid://o3emth8pigoj" path="res://Assets/Effect/skills/petir_biru/benturan_2.png" id="71_hoal8"]
-[ext_resource type="Texture2D" uid="uid://cxui1u2b2uw53" path="res://Assets/Effect/skills/petir_biru/benturan_3.png" id="72_htija"]
-[ext_resource type="Texture2D" uid="uid://c36o06re2onvu" path="res://Assets/Effect/skills/petir_biru/kumpul_0.png" id="73_he65s"]
-[ext_resource type="Texture2D" uid="uid://cu1nwk2a7xyev" path="res://Assets/Effect/skills/petir_biru/kumpul_1.png" id="74_c0yt3"]
-[ext_resource type="Texture2D" uid="uid://0bewcp7unahg" path="res://Assets/Effect/skills/petir_biru/kumpul_2.png" id="75_uckl6"]
-[ext_resource type="Texture2D" uid="uid://cugonjprdtmgi" path="res://Assets/Effect/skills/petir_biru/kumpul_3.png" id="76_5ihbc"]
-[ext_resource type="Texture2D" uid="uid://dkjsfxhfo2w3m" path="res://Assets/Effect/skills/petir_biru/sambar_0.png" id="77_sc53x"]
-[ext_resource type="Texture2D" uid="uid://cd88rrncwq1o4" path="res://Assets/Effect/skills/petir_biru/sambar_1.png" id="78_ro7of"]
-[ext_resource type="Texture2D" uid="uid://delh3a0nw1v80" path="res://Assets/Effect/skills/petir_biru/sambar_2.png" id="79_dn2kn"]
-[ext_resource type="Texture2D" uid="uid://dhk2my6xvw77s" path="res://Assets/Effect/skills/petir_biru/sambar_3.png" id="80_4tmhn"]
-[ext_resource type="Texture2D" uid="uid://dodupg1niqopo" path="res://Assets/Effect/skills/petir_biru/sambar_4.png" id="81_gpvxe"]
-[ext_resource type="Texture2D" uid="uid://cixypgltd855g" path="res://Assets/Effect/skills/petir_biru/sambar_5.png" id="82_qicb8"]
 [ext_resource type="Texture2D" uid="uid://bjicedbivgtko" path="res://Assets/Effect/skills/resonansi_matahari/kumpul_0.png" id="83_6o2m3"]
 [ext_resource type="Texture2D" uid="uid://chsn8qpdv1arg" path="res://Assets/Effect/skills/resonansi_matahari/kumpul_1.png" id="84_2hmo1"]
 [ext_resource type="Texture2D" uid="uid://cb53foo3owkyi" path="res://Assets/Effect/skills/resonansi_matahari/kumpul_2.png" id="85_uygay"]
@@ -384,66 +370,6 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_8xbg7"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("69_vihdy")
-}, {
-"duration": 1.0,
-"texture": ExtResource("70_7c55y")
-}, {
-"duration": 1.0,
-"texture": ExtResource("71_hoal8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("72_htija")
-}],
-"loop": 0,
-"name": &"benturan",
-"speed": 14.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("73_he65s")
-}, {
-"duration": 1.0,
-"texture": ExtResource("74_c0yt3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("75_uckl6")
-}, {
-"duration": 1.0,
-"texture": ExtResource("76_5ihbc")
-}],
-"loop": 0,
-"name": &"kumpul",
-"speed": 14.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("77_sc53x")
-}, {
-"duration": 1.0,
-"texture": ExtResource("78_ro7of")
-}, {
-"duration": 1.0,
-"texture": ExtResource("79_dn2kn")
-}, {
-"duration": 1.0,
-"texture": ExtResource("80_4tmhn")
-}, {
-"duration": 1.0,
-"texture": ExtResource("81_gpvxe")
-}, {
-"duration": 1.0,
-"texture": ExtResource("82_qicb8")
-}],
-"loop": 0,
-"name": &"sambar",
-"speed": 16.0
-}]
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_cvj3t"]
 animations = [{
 "frames": [{
@@ -500,10 +426,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uhrns"]
-size = Vector2(78, 20)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_if1lg"]
-size = Vector2(500, 20)
+size = Vector2(63, 79)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_uhrns"]
 radius = 72.91776
@@ -544,13 +467,6 @@ position = Vector2(-4, 17)
 sprite_frames = SubResource("SpriteFrames_f8nk8")
 animation = &"lepas"
 
-[node name="LightningSprite" type="AnimatedSprite2D" parent="." unique_id=349188743]
-visible = false
-position = Vector2(55, 0)
-scale = Vector2(1.6704547, 0.97916675)
-sprite_frames = SubResource("SpriteFrames_8xbg7")
-animation = &"sambar"
-
 [node name="UltimateSprite" type="AnimatedSprite2D" parent="." unique_id=703421675]
 visible = false
 position = Vector2(0, 3)
@@ -559,22 +475,15 @@ animation = &"kumpul"
 
 [node name="PunchHitbox" type="Area2D" parent="." unique_id=514675373 groups=["player_attack"]]
 position = Vector2(30, 15)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PunchHitbox" unique_id=1524435814]
-visible = false
-shape = SubResource("RectangleShape2D_uhrns")
-
-[node name="LightningHitbox" type="Area2D" parent="." unique_id=1961401089 groups=["player_attack"]]
-position = Vector2(55, 0)
 monitoring = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LightningHitbox" unique_id=1202347441]
-visible = false
-position = Vector2(55, 0)
-shape = SubResource("RectangleShape2D_if1lg")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PunchHitbox" unique_id=1524435814]
+position = Vector2(7.5, -6.5)
+shape = SubResource("RectangleShape2D_uhrns")
 
 [node name="UltimateHitbox" type="Area2D" parent="." unique_id=1323265343 groups=["player_attack"]]
 monitoring = false
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="UltimateHitbox" unique_id=2099946618]
 visible = false

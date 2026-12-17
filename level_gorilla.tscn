@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://y5slc1js17du"]
+
+[ext_resource type="Texture2D" uid="uid://ckc7lfhyk8ac4" path="res://Assets/Backgrounds/02_wilayah_gorila_2d.jpg" id="1_isbl1"]
+[ext_resource type="PackedScene" uid="uid://bdl1kvxpf3dg8" path="res://gorilla.tscn" id="2_m1gyo"]
+[ext_resource type="PackedScene" uid="uid://ecpb4j6pf8cs" path="res://player.tscn" id="3_aqptr"]
+[ext_resource type="PackedScene" uid="uid://dwgnu0eqk7ueq" path="res://seli_npc.tscn" id="4_1q4q2"]
+[ext_resource type="PackedScene" uid="uid://di4x63r38qg2l" path="res://portal_level.tscn" id="5_aqptr"]
+[ext_resource type="Script" uid="uid://cvj1un63vsev" path="res://gorilla_trigger.gd" id="5_qfxel"]
+[ext_resource type="Texture2D" uid="uid://cehdow7abfxnq" path="res://Assets/Characters/player/idle_0.png" id="6_nrv62"]
+[ext_resource type="Texture2D" uid="uid://cr0fq0p0mji7f" path="res://Assets/Characters/seli/idle_0.png" id="7_ktuxe"]
+[ext_resource type="PackedScene" uid="uid://mt6apa1aoy33" path="res://Scenes/hud.tscn" id="7_ss32g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uhrns"]
+size = Vector2(1150, 75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onitf"]
+size = Vector2(37, 89)
+
+[node name="LevelGorilla" type="Node2D" unique_id=476027668]
+
+[node name="Area2D" type="Sprite2D" parent="." unique_id=1418387214]
+scale = Vector2(0.85714287, 0.8531746)
+texture = ExtResource("1_isbl1")
+centered = false
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1717672185]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=2101961849]
+position = Vector2(576, 608.5)
+shape = SubResource("RectangleShape2D_uhrns")
+
+[node name="Gorilla" parent="." unique_id=846431380 instance=ExtResource("2_m1gyo")]
+position = Vector2(951, 504)
+
+[node name="Player" parent="." unique_id=1690019514 instance=ExtResource("3_aqptr")]
+position = Vector2(120, 524)
+
+[node name="SeliNPC" parent="." unique_id=759238546 instance=ExtResource("4_1q4q2")]
+position = Vector2(71, 525)
+default_av_tip = "Ali, Gorila itu dirasuki energi gelap! Kata Av, tahan hantamannya pakai Tameng (Tombol 1), lalu balas pakai Pukulan Berdentum (2) dan Petir Biru (4)!"
+
+[node name="GorillaTrigger" type="Area2D" parent="." unique_id=847165563]
+script = ExtResource("5_qfxel")
+ali_portrait = ExtResource("6_nrv62")
+seli_portrait = ExtResource("7_ktuxe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GorillaTrigger" unique_id=38771412]
+position = Vector2(118.5, 525.5)
+shape = SubResource("RectangleShape2D_onitf")
+
+[node name="PortalLevel" parent="." unique_id=613147632 instance=ExtResource("5_aqptr")]
+position = Vector2(113, 46)
+scale = Vector2(0.85714287, 0.8531746)
+
+[node name="CanvasLayer" parent="." unique_id=964961755 instance=ExtResource("7_ss32g")]

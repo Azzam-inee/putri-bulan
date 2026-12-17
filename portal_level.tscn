@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://di4x63r38qg2l"]
+
+[ext_resource type="Script" uid="uid://ncncl8203d2l" path="res://portal_level.gd" id="1_xf3cw"]
+[ext_resource type="Texture2D" uid="uid://dapyc5aicgp4s" path="res://Assets/Effect/skills/tamus_portal/loop_0.png" id="2_uo7wx"]
+[ext_resource type="Texture2D" uid="uid://c6b7uj5na7ip3" path="res://Assets/Effect/skills/tamus_portal/loop_1.png" id="3_t3iu6"]
+[ext_resource type="Texture2D" uid="uid://dr5iyj1y1q234" path="res://Assets/Effect/skills/tamus_portal/loop_2.png" id="4_rrw83"]
+[ext_resource type="Texture2D" uid="uid://eejnrpdkvfb8" path="res://Assets/Effect/skills/tamus_portal/loop_3.png" id="5_xy8mx"]
+[ext_resource type="Texture2D" uid="uid://c1krvnaov8x5x" path="res://Assets/Effect/skills/tamus_portal/loop_4.png" id="6_7ub5o"]
+[ext_resource type="Texture2D" uid="uid://vfv3gyqrxvwi" path="res://Assets/Effect/skills/tamus_portal/loop_5.png" id="7_axy4f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uhrns"]
+size = Vector2(10000064, 15825072)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uhrns"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_uo7wx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_t3iu6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rrw83")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_xy8mx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_7ub5o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_axy4f")
+}],
+"loop": 1,
+"name": &"portal",
+"speed": 10.0
+}]
+
+[node name="PortalLevel" type="Area2D" unique_id=613147632]
+script = ExtResource("1_xf3cw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=184238010]
+position = Vector2(1086, 548.00006)
+scale = Vector2(1e-05, 1e-05)
+shape = SubResource("RectangleShape2D_uhrns")
+
+[node name="Label" type="Label" parent="." unique_id=449114013]
+offset_left = 1056.0
+offset_top = 442.0
+offset_right = 1117.0
+offset_bottom = 465.0
+text = "KELUAR"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2047132026]
+position = Vector2(1086, 554)
+sprite_frames = SubResource("SpriteFrames_uhrns")
+animation = &"portal"

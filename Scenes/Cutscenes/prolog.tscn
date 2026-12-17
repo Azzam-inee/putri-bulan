@@ -138,7 +138,7 @@ _data = {
 }
 
 [node name="Prolog" instance=ExtResource("1_cp")]
-next_scene_path = "res://Scenes/Cutscenes/konflik_penculikan.tscn"
+next_scene_path = "res://level_ilios.tscn"
 
 [node name="AnimationPlayer" parent="." index="8"]
 libraries = {

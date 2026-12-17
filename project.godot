@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Putri Bulan"
-run/main_scene="uid://d2jnbvpb8pujn"
+run/main_scene="res://Scenes/Cutscenes/prolog.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

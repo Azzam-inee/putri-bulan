@@ -399,11 +399,16 @@ func _scan_folder(folder: String, prefixes: Array) -> String:
 	return ""
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if not bisa_di_skip:
 		return
-	var klik: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
-	if not (event.is_action_pressed("ui_accept") or klik):
+	# Input lanjut sama dengan DialogueBox di map gameplay: Spasi, Enter, atau klik kiri.
+	var lanjut: bool = (
+		event.is_action_pressed("ui_accept") or
+		(event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_SPACE) or
+		(event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT)
+	)
+	if not lanjut:
 		return
 
 	get_viewport().set_input_as_handled()

@@ -1,0 +1,235 @@
+[gd_scene format=3 uid="uid://dkop5rmmfu7uc"]
+
+[ext_resource type="Script" uid="uid://cd328lkyffkp1" path="res://tamus.gd" id="1_hqhdt"]
+[ext_resource type="Texture2D" uid="uid://bhl64dliw1lro" path="res://Assets/Characters/tamus/cast_0.png" id="1_rvx7w"]
+[ext_resource type="Texture2D" uid="uid://cv1b20iq3c8dj" path="res://Assets/Characters/tamus/cast_1.png" id="2_a0he4"]
+[ext_resource type="Texture2D" uid="uid://d3nay45p4lubs" path="res://Assets/Characters/tamus/cast_2.png" id="3_0l2yg"]
+[ext_resource type="Texture2D" uid="uid://c6lgg5wx1pj2u" path="res://Assets/Characters/tamus/cast_3.png" id="4_cdkio"]
+[ext_resource type="Texture2D" uid="uid://ej0gaia7is0r" path="res://Assets/Characters/tamus/cast_4.png" id="5_4spyd"]
+[ext_resource type="Texture2D" uid="uid://cq2p36bul400r" path="res://Assets/Characters/tamus/cast_5.png" id="6_ur02q"]
+[ext_resource type="Texture2D" uid="uid://cn8ees4xi3inf" path="res://Assets/Characters/tamus/hurt_0.png" id="7_dld06"]
+[ext_resource type="Texture2D" uid="uid://br7kk8takx2yt" path="res://Assets/Characters/tamus/hurt_1.png" id="8_rutkg"]
+[ext_resource type="Texture2D" uid="uid://byp6ejoi0lf7j" path="res://Assets/Characters/tamus/hurt_2.png" id="9_s8ki7"]
+[ext_resource type="Texture2D" uid="uid://d2ytxil4qsbem" path="res://Assets/Characters/tamus/idle_0.png" id="10_ph7ak"]
+[ext_resource type="Texture2D" uid="uid://bx8ovcuj7dy2p" path="res://Assets/Characters/tamus/idle_1.png" id="11_v3b12"]
+[ext_resource type="Texture2D" uid="uid://cr3w5el0sajso" path="res://Assets/Characters/tamus/idle_2.png" id="12_ksbyc"]
+[ext_resource type="Texture2D" uid="uid://bswl0hirtk4hi" path="res://Assets/Characters/tamus/idle_3.png" id="13_rbxhb"]
+[ext_resource type="Texture2D" uid="uid://bubo4aqs3i2qs" path="res://Assets/Characters/tamus/walk_0.png" id="14_bcldb"]
+[ext_resource type="Texture2D" uid="uid://bpshqohugf4rw" path="res://Assets/Characters/tamus/walk_1.png" id="15_005d4"]
+[ext_resource type="Texture2D" uid="uid://cdlsod0o2ju0m" path="res://Assets/Characters/tamus/walk_2.png" id="16_yxabf"]
+[ext_resource type="Texture2D" uid="uid://dulmsnuf2ow1i" path="res://Assets/Characters/tamus/walk_3.png" id="17_vbxpa"]
+[ext_resource type="Texture2D" uid="uid://chen0ihbh8gv2" path="res://Assets/Characters/tamus/walk_4.png" id="18_tobll"]
+[ext_resource type="Texture2D" uid="uid://dvkhj7camruxb" path="res://Assets/Characters/tamus/walk_5.png" id="19_xouxo"]
+[ext_resource type="Texture2D" uid="uid://qqcwcnrqgqwp" path="res://Assets/Effect/skills/tamus_portal/buka_0.png" id="20_xouxo"]
+[ext_resource type="Texture2D" uid="uid://dtf1bthgrmv5j" path="res://Assets/Effect/skills/tamus_portal/buka_1.png" id="21_hqhdt"]
+[ext_resource type="Texture2D" uid="uid://58x4yqcoetar" path="res://Assets/Effect/skills/tamus_portal/buka_2.png" id="22_810wl"]
+[ext_resource type="Texture2D" uid="uid://f5r8ahoep11o" path="res://Assets/Effect/skills/tamus_portal/buka_3.png" id="23_rp1mi"]
+[ext_resource type="Texture2D" uid="uid://dp2hkf01ykpbj" path="res://Assets/Effect/skills/tamus_portal/buka_4.png" id="24_k65xg"]
+[ext_resource type="Texture2D" uid="uid://pygxywb5cmpl" path="res://Assets/Effect/skills/tamus_portal/buka_5.png" id="25_pieqo"]
+[ext_resource type="Texture2D" uid="uid://dapyc5aicgp4s" path="res://Assets/Effect/skills/tamus_portal/loop_0.png" id="26_q0w78"]
+[ext_resource type="Texture2D" uid="uid://c6b7uj5na7ip3" path="res://Assets/Effect/skills/tamus_portal/loop_1.png" id="27_0kbmy"]
+[ext_resource type="Texture2D" uid="uid://dr5iyj1y1q234" path="res://Assets/Effect/skills/tamus_portal/loop_2.png" id="28_i7ti3"]
+[ext_resource type="Texture2D" uid="uid://eejnrpdkvfb8" path="res://Assets/Effect/skills/tamus_portal/loop_3.png" id="29_48aja"]
+[ext_resource type="Texture2D" uid="uid://c1krvnaov8x5x" path="res://Assets/Effect/skills/tamus_portal/loop_4.png" id="30_esb74"]
+[ext_resource type="Texture2D" uid="uid://vfv3gyqrxvwi" path="res://Assets/Effect/skills/tamus_portal/loop_5.png" id="31_xmf0i"]
+[ext_resource type="Texture2D" uid="uid://be7nmpp1mm3q8" path="res://Assets/Effect/skills/tamus_portal/tutup_0.png" id="32_n5gtf"]
+[ext_resource type="Texture2D" uid="uid://d0u4t5h7ukluk" path="res://Assets/Effect/skills/tamus_portal/tutup_1.png" id="33_y1o83"]
+[ext_resource type="Texture2D" uid="uid://bhsjn4h5gx63" path="res://Assets/Effect/skills/tamus_portal/tutup_2.png" id="34_sv2wv"]
+[ext_resource type="Texture2D" uid="uid://mfwaqpbggkpx" path="res://Assets/Effect/skills/tamus_portal/tutup_3.png" id="35_0hyg0"]
+[ext_resource type="Texture2D" uid="uid://dwv88gvdtpfpd" path="res://Assets/Effect/skills/tamus_portal/tutup_4.png" id="36_stsw1"]
+[ext_resource type="Texture2D" uid="uid://b00sq4armx4ee" path="res://Assets/Effect/skills/tamus_portal/tutup_5.png" id="37_m1qrx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uhrns"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_rvx7w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_a0he4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0l2yg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cdkio")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_4spyd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ur02q")
+}],
+"loop": 0,
+"name": &"cast",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_dld06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rutkg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_s8ki7")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_ph7ak")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_v3b12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ksbyc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_rbxhb")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_bcldb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_005d4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_yxabf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_vbxpa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_tobll")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_xouxo")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uhrns"]
+radius = 7.0
+height = 18.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rvx7w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_xouxo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_hqhdt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_810wl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_rp1mi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_k65xg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_pieqo")
+}],
+"loop": 0,
+"name": &"buka",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("26_q0w78")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_0kbmy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_i7ti3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_48aja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_esb74")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_xmf0i")
+}],
+"loop": 1,
+"name": &"loop",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("32_n5gtf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_y1o83")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_sv2wv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_0hyg0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_stsw1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_m1qrx")
+}],
+"loop": 0,
+"name": &"tutup",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqhdt"]
+size = Vector2(64.5, 50)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uhrns"]
+
+[node name="Tamus" type="CharacterBody2D" unique_id=1343209268]
+script = ExtResource("1_hqhdt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1650850590]
+sprite_frames = SubResource("SpriteFrames_uhrns")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2053635630]
+position = Vector2(-1, 35)
+shape = SubResource("CapsuleShape2D_uhrns")
+
+[node name="PortalSprite" type="AnimatedSprite2D" parent="." unique_id=1630153591]
+visible = false
+position = Vector2(-50, 0)
+sprite_frames = SubResource("SpriteFrames_rvx7w")
+animation = &"tutup"
+
+[node name="MuzzlePoint" type="Marker2D" parent="." unique_id=478724420]
+position = Vector2(35, 10)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1259205738]
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1441646907]
+position = Vector2(35, 10)
+shape = SubResource("RectangleShape2D_hqhdt")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=2101828710]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=637099591]
+visible = false
+scale = Vector2(60, 60)
+shape = SubResource("CircleShape2D_uhrns")

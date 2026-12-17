@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://d2jnbvpb8pujn"]
+
+[ext_resource type="Texture2D" uid="uid://cldv8iw44jfth" path="res://Assets/Backgrounds/05_kota_ilios_arena_2d.jpg" id="1_30i7d"]
+[ext_resource type="Script" uid="uid://6kpayhbuoal3" path="res://opening_trigger.gd" id="2_q4q3q"]
+[ext_resource type="PackedScene" uid="uid://ecpb4j6pf8cs" path="res://player.tscn" id="2_tfmp1"]
+[ext_resource type="PackedScene" uid="uid://dwgnu0eqk7ueq" path="res://seli_npc.tscn" id="3_5nchg"]
+[ext_resource type="Texture2D" uid="uid://cehdow7abfxnq" path="res://Assets/Characters/player/idle_0.png" id="3_oki1v"]
+[ext_resource type="PackedScene" uid="uid://mt6apa1aoy33" path="res://Scenes/hud.tscn" id="4_d6sq8"]
+[ext_resource type="Texture2D" uid="uid://cr0fq0p0mji7f" path="res://Assets/Characters/seli/idle_0.png" id="4_g54x0"]
+[ext_resource type="PackedScene" uid="uid://di4x63r38qg2l" path="res://portal_level.tscn" id="5_q4q3q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f8nk8"]
+size = Vector2(46, 109)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uhrns"]
+size = Vector2(169, 82)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_uhrns"]
+a = Vector2(106, 127)
+b = Vector2(48, 92)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_f8nk8"]
+a = Vector2(106, 58)
+b = Vector2(50, 94)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_if1lg"]
+size = Vector2(731, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hcywi"]
+size = Vector2(160, 86)
+
+[node name="LevelIlios" type="Node2D" unique_id=499370770]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1675010233]
+position = Vector2(0, -2)
+scale = Vector2(0.85863096, 0.8584657)
+texture = ExtResource("1_30i7d")
+centered = false
+
+[node name="OpeningTrigger" type="Area2D" parent="." unique_id=1052118588]
+script = ExtResource("2_q4q3q")
+ali_portrait = ExtResource("3_oki1v")
+seli_portrait = ExtResource("4_g54x0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OpeningTrigger" unique_id=1100888559]
+position = Vector2(23, 507.5)
+shape = SubResource("RectangleShape2D_f8nk8")
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=2123460545]
+position = Vector2(146, 552)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=2028645311]
+position = Vector2(-61, 53)
+shape = SubResource("RectangleShape2D_uhrns")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Ground" unique_id=1937820157]
+position = Vector2(-29, -79)
+shape = SubResource("SegmentShape2D_uhrns")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Ground" unique_id=304715752]
+position = Vector2(737, -45)
+shape = SubResource("SegmentShape2D_f8nk8")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Ground" unique_id=1153464894]
+position = Vector2(430.5, 67)
+shape = SubResource("RectangleShape2D_if1lg")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Ground" unique_id=172855254]
+position = Vector2(925, 52)
+shape = SubResource("RectangleShape2D_hcywi")
+
+[node name="Player" parent="." unique_id=1690019514 instance=ExtResource("2_tfmp1")]
+position = Vector2(28, 518)
+
+[node name="SeliNPC" parent="." unique_id=1213001474 instance=ExtResource("3_5nchg")]
+position = Vector2(148, 516)
+follow_enabled = false
+default_av_tip = "Kata Av, Tameng Transparan (Tombol 1) bisa menahan serangan mendadak. Ayo kita keluar gerbang ke arah padang baobab!"
+
+[node name="CanvasLayer" parent="." unique_id=964961755 instance=ExtResource("4_d6sq8")]
+
+[node name="PortalLevel" parent="." unique_id=613147632 instance=ExtResource("5_q4q3q")]
+next_scene_path = "uid://cm8u3grn72kh"

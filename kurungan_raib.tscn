@@ -96,7 +96,7 @@ animations = [{
 "texture": ExtResource("17_0ibrw")
 }],
 "loop": 0,
-"name": &"Hancur",
+"name": &"hancur",
 "speed": 12.0
 }, {
 "frames": [{
@@ -119,7 +119,7 @@ animations = [{
 "texture": ExtResource("23_tlglt")
 }],
 "loop": 1,
-"name": &"Kurungan",
+"name": &"kurungan",
 "speed": 10.0
 }]
 
@@ -139,7 +139,7 @@ animation = &"hurt"
 
 [node name="CageSprite" type="AnimatedSprite2D" parent="." unique_id=1708868300]
 sprite_frames = SubResource("SpriteFrames_if1lg")
-animation = &"Kurungan"
+animation = &"hancur"
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=743523990]
 

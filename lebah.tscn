@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://brmnsn56mnvue"]
+
+[ext_resource type="Texture2D" uid="uid://clieuwbsxeru6" path="res://Assets/Characters/lebah/fly_0.png" id="1_l76kf"]
+[ext_resource type="Script" uid="uid://dk4ovxjnk7aib" path="res://lebah.gd" id="1_rwt4v"]
+[ext_resource type="Texture2D" uid="uid://bk77j0m6uso0i" path="res://Assets/Characters/lebah/attack_0.png" id="2_nmdm0"]
+[ext_resource type="Texture2D" uid="uid://ckojebpulagyk" path="res://Assets/Characters/lebah/fly_1.png" id="2_rwt4v"]
+[ext_resource type="Texture2D" uid="uid://c3t0jhg270iof" path="res://Assets/Characters/lebah/attack_1.png" id="3_fp6p4"]
+[ext_resource type="Texture2D" uid="uid://dtpo41yht1xtb" path="res://Assets/Characters/lebah/fly_2.png" id="3_txrbv"]
+[ext_resource type="Texture2D" uid="uid://bnl213vahfpsi" path="res://Assets/Characters/lebah/fly_3.png" id="4_fwxo5"]
+[ext_resource type="Texture2D" uid="uid://5mpyegogerqa" path="res://Assets/Characters/lebah/attack_2.png" id="4_wbhjw"]
+[ext_resource type="Texture2D" uid="uid://bfew58y331cyv" path="res://Assets/Characters/lebah/hurt_0.png" id="5_2pj2x"]
+[ext_resource type="Texture2D" uid="uid://bjjy5odfyf85u" path="res://Assets/Characters/lebah/attack_3.png" id="5_che2x"]
+[ext_resource type="Texture2D" uid="uid://dew1ciq6kfhm" path="res://Assets/Characters/lebah/hurt_1.png" id="6_nmdm0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uhrns"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_nmdm0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_fp6p4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_wbhjw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_che2x")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_l76kf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rwt4v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_txrbv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fwxo5")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_2pj2x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_nmdm0")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uhrns"]
+radius = 5.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uhrns"]
+size = Vector2(44, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_if1lg"]
+size = Vector2(49, 29)
+
+[node name="Lebah" type="CharacterBody2D" unique_id=1915359816]
+motion_mode = 1
+script = ExtResource("1_rwt4v")
+attack_range = 25.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=599058720]
+sprite_frames = SubResource("SpriteFrames_uhrns")
+animation = &"hurt"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1328733535]
+position = Vector2(0, 7)
+shape = SubResource("CircleShape2D_uhrns")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1707939309]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1868154000]
+shape = SubResource("RectangleShape2D_uhrns")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=770659408]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=898099359]
+shape = SubResource("RectangleShape2D_if1lg")

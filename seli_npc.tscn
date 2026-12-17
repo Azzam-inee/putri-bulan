@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://dwgnu0eqk7ueq"]
+
+[ext_resource type="Texture2D" uid="uid://b0fqkgbhjw32i" path="res://Assets/Characters/seli/tanpa_padding/idle_0.png" id="1_n36kc"]
+[ext_resource type="Script" uid="uid://ca6uyg2yi7jed" path="res://seli_npc.gd" id="1_t6i0y"]
+[ext_resource type="Texture2D" uid="uid://duf7nl2831mbd" path="res://Assets/Characters/seli/tanpa_padding/idle_1.png" id="2_t1jjm"]
+[ext_resource type="Texture2D" uid="uid://cdmjpkcx3cca8" path="res://Assets/Characters/seli/tanpa_padding/idle_2.png" id="3_rymqg"]
+[ext_resource type="Texture2D" uid="uid://drnb3q26vy281" path="res://Assets/Characters/seli/tanpa_padding/idle_3.png" id="4_q4js6"]
+[ext_resource type="Texture2D" uid="uid://cyyhlgq2niobf" path="res://Assets/Characters/seli/tanpa_padding/idle_4.png" id="5_koy5y"]
+[ext_resource type="Texture2D" uid="uid://b5sthmfhc1hql" path="res://Assets/Characters/seli/tanpa_padding/idle_5.png" id="6_lude2"]
+[ext_resource type="Texture2D" uid="uid://35y1c2f3rugx" path="res://Assets/Characters/seli/tanpa_padding/run_0.png" id="7_r73aw"]
+[ext_resource type="Texture2D" uid="uid://clnrsmuxs06bu" path="res://Assets/Characters/seli/tanpa_padding/run_1.png" id="8_t6i0y"]
+[ext_resource type="Texture2D" uid="uid://dronj5in6m6wi" path="res://Assets/Characters/seli/tanpa_padding/run_2.png" id="9_lvoth"]
+[ext_resource type="Texture2D" uid="uid://resl8btrnhdw" path="res://Assets/Characters/seli/tanpa_padding/run_3.png" id="10_uubf4"]
+[ext_resource type="Texture2D" uid="uid://sfaytg8cw2ku" path="res://Assets/Characters/seli/tanpa_padding/run_4.png" id="11_ou2bg"]
+[ext_resource type="Texture2D" uid="uid://bt81htiavids0" path="res://Assets/Characters/seli/tanpa_padding/run_5.png" id="12_0nbwj"]
+[ext_resource type="Texture2D" uid="uid://dg14x86qjbfq2" path="res://Assets/Characters/seli/tanpa_padding/jump_0.png" id="13_okcy2"]
+[ext_resource type="Texture2D" uid="uid://b461f2tihb4kd" path="res://Assets/Characters/seli/tanpa_padding/jump_4.png" id="14_x1kg7"]
+[ext_resource type="Texture2D" uid="uid://daqmutnfnvk7a" path="res://Assets/Characters/seli/tanpa_padding/jump_5.png" id="15_rplr4"]
+[ext_resource type="Texture2D" uid="uid://bsu5djvi2ne2b" path="res://Assets/Characters/seli/tanpa_padding/walk_0.png" id="16_hruhl"]
+[ext_resource type="Texture2D" uid="uid://b03m03ke4m3ai" path="res://Assets/Characters/seli/tanpa_padding/walk_1.png" id="17_wtnjh"]
+[ext_resource type="Texture2D" uid="uid://kxinbq6kphnk" path="res://Assets/Characters/seli/tanpa_padding/walk_2.png" id="18_xfsa0"]
+[ext_resource type="Texture2D" uid="uid://k2vaoiceetn4" path="res://Assets/Characters/seli/tanpa_padding/walk_3.png" id="19_fcoer"]
+[ext_resource type="Texture2D" uid="uid://bhpjw4sv0y0cf" path="res://Assets/Characters/seli/tanpa_padding/walk_4.png" id="20_eqgtl"]
+[ext_resource type="Texture2D" uid="uid://dk8imqjtlnqqw" path="res://Assets/Characters/seli/tanpa_padding/walk_5.png" id="21_ug5jh"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uhrns"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_n36kc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_t1jjm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_rymqg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_q4js6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_koy5y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_lude2")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_r73aw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_t6i0y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_lvoth")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_uubf4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ou2bg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_0nbwj")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_okcy2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_x1kg7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_rplr4")
+}],
+"loop": 1,
+"name": &"takut",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_hruhl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_wtnjh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_xfsa0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_fcoer")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_eqgtl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_ug5jh")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uhrns"]
+
+[node name="SeliNPC" type="Node2D" unique_id=759238546]
+script = ExtResource("1_t6i0y")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1108002039]
+sprite_frames = SubResource("SpriteFrames_uhrns")
+animation = &"walk"
+flip_h = true
+
+[node name="DangerSensor" type="Area2D" parent="." unique_id=1766313624]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DangerSensor" unique_id=329813839]
+visible = false
+position = Vector2(2, 13)
+scale = Vector2(150, 150)
+shape = SubResource("CircleShape2D_uhrns")
+
+[node name="AskHintLabel" type="Label" parent="." unique_id=873659101]
+offset_left = -25.0
+offset_top = -54.0
+offset_right = 26.0
+offset_bottom = -42.0
+theme_override_font_sizes/font_size = 8
+text = "[T] Tanya Seli"

@@ -163,7 +163,7 @@ size = Vector2(62, 43)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_uhrns"]
 
-[node name="Gorilla" type="CharacterBody2D" unique_id=846431380]
+[node name="Gorilla" type="CharacterBody2D" unique_id=846431380 groups=["enemy"]]
 script = ExtResource("1_6fqrw")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=887902747]
@@ -177,19 +177,17 @@ position = Vector2(-1, 38)
 shape = SubResource("CapsuleShape2D_uhrns")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1423528924]
-visible = false
 monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=533758710]
-visible = false
 position = Vector2(1, 15)
 shape = SubResource("CapsuleShape2D_if1lg")
 
-[node name="SmashHitbox" type="Area2D" parent="." unique_id=1006655339]
+[node name="Hitbox" type="Area2D" parent="." unique_id=1006655339]
 position = Vector2(51, 33)
 monitoring = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SmashHitbox" unique_id=592972496]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=592972496]
 position = Vector2(1, -1)
 shape = SubResource("RectangleShape2D_uhrns")
 

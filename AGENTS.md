@@ -32,7 +32,7 @@ Two folders, both at root: `Assets/Cutscenes/<tahap>/` (final illustration PNGs,
 |---|---|
 | `Scenes/Cutscenes/cutscene_player.tscn` | Master `CanvasLayer`. **Jangan taruh timeline di sini.** |
 | `Scenes/Cutscenes/cutscene_player.gd` | Script master: slide, teks, efek cast, skip, pindah scene. |
-| `Scenes/Cutscenes/prolog.tscn` | 47.25 s, 3 adegan. `next_scene_path` → `konflik_penculikan.tscn`. |
+| `Scenes/Cutscenes/prolog.tscn` | 51.1 s, 3 adegan. `next_scene_path` → `level_ilios.tscn`. |
 | `Scenes/Cutscenes/konflik_penculikan.tscn` | 30.6 s, adegan 4 (Raib diculik). `next_scene_path` → `konflik_bantuan_ilo.tscn`. |
 | `Scenes/Cutscenes/konflik_bantuan_ilo.tscn` | 33.6 s, adegan 5 (minta bantuan Ilo). `next_scene_path` → `main.tscn`. |
 | `Scenes/Cutscenes/transisi_map.tscn` | 3.5 s transisi map, **tidak** di-instance di mana pun. |

@@ -24,6 +24,8 @@ const KARAKTER := {
 	"ilo": {"folder": "res://Assets/Characters/ilo", "idle": "idle", "walk": "walk", "combat": "push", "hurt": "hurt"},
 	"raib": {"folder": "res://Assets/Characters/raib", "idle": "idle", "walk": "walk", "run": "run", "combat": "push", "hurt": "hurt"},
 	"seli": {"folder": "res://Assets/Characters/seli", "idle": "idle", "walk": "walk", "run": "run", "combat": "push", "hurt": "hurt"},
+	"ily": {"folder": "res://Assets/Characters/ily", "idle": "idle", "walk": "walk", "run": "run", "combat": "push", "hurt": "hurt"},
+	"penjaga": {"folder": "res://Assets/Characters/tikus_penjaga", "idle": "idle", "walk": "walk", "hurt": "hurt"},
 	"tamus": {"folder": "res://Assets/Characters/tamus", "idle": "idle", "walk": "walk", "run": "run", "combat": "cast", "hurt": "hurt"},
 }
 const EFEK := {
@@ -49,6 +51,8 @@ const EFEK := {
 	"ali": $CastTemplate/CharAli,
 	"raib": $CastTemplate/CharRaib,
 	"seli": $CastTemplate/CharSeli,
+	"ily": $CastTemplate/CharIly,
+	"penjaga": $CastTemplate/CharPenjaga,
 	"tamus": $CastTemplate/CharTamus,
 }
 

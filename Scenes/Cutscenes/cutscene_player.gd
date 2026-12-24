@@ -53,10 +53,78 @@ const TUJUAN_KELUAR_RUANG_TAMU := {
 const DURASI_KELUAR_RUANG_TAMU := {"seli": 2.6, "raib": 2.8, "ali": 3.0}
 const DURASI_FADE_KELUAR := 0.5
 const SKALA_AURA := 3.0
+const SKALA_PENJAGA_PERPUS := 0.06
 # Bubble percakapan: ukuran tetap 400x110, close-up memperbesar sprite 1.35x.
 const LEBAR_BUBBLE := 400.0
 const TINGGI_BUBBLE := 110.0
 const SKALA_CLOSEUP := 1.35
+# Kecepatan baca yang dipakai bersama oleh narasi dan bubble percakapan.
+const DETIK_PER_KARAKTER := 0.04
+const DURASI_KETIK_MIN := 0.5
+const JEDA_NARASI_MIN := 2.2
+const DETIK_JEDA_NARASI_PER_KARAKTER := 0.05
+const COOLDOWN_INPUT := 0.15
+# Adegan 6 (garasi kapsul Ilo): PNG kapsul 2048x2048, skala 0.20 -> bodi ±350x170 px.
+const SKALA_KAPSUL := 0.20  # PNG 2048 -> 409.6 px sebelum skala node
+const SKALA_KAPSUL_KECIL := 0.6  # 40% lebih kecil dari ukuran sebelumnya
+const FOLDER_KAPSUL := "res://Assets/Effect/skills/capsule/"
+const KAPSUL_PARKIR := Vector2(760, 425)  # pusat visual kapsul saat terparkir
+const KAPSUL_HOVER := Vector2(760, 400)
+const KAPSUL_TERBANG := Vector2(1260, 180)
+const KAPSUL_PINTU := Vector2(760, 430)
+const DAFTAR_KAPSUL := ["ily", "ali", "seli"]
+# Posisi kiri-atas sprite (y logis brief dikonversi; kaki di y=481, di atas DialogueBox y=508).
+const POSISI_AWAL_GARASI := {
+	"ily": Vector2(120, 369),  # logis (120,445)
+	"ali": Vector2(65, 389),   # logis (65,455)
+	"seli": Vector2(10, 380),  # logis (10,450)
+}
+const POSISI_DEKAT_KAPSUL := {
+	"ily": Vector2(620, 369),
+	"ali": Vector2(550, 389),
+	"seli": Vector2(485, 380),
+}
+# Adegan 5 (ruang tamu Ilo saat Ali & Seli melapor): Ily di kiri Ilo, Ali & Seli di kanan menghadap mereka.
+# Posisi kiri-atas sprite (y logis brief dikonversi; kaki di y 471..486, di atas DialogueBox y=508).
+const POSISI_BANTUAN_ILO := {
+	"ily": Vector2(380, 364),   # logis (380, 420)
+	"ilo": Vector2(455, 364),   # logis (455, 420)
+	"ali": Vector2(565, 379),   # logis (565, 425)
+	"seli": Vector2(655, 385),  # logis (655, 435)
+}
+# Akhir kunjungan kedua -> lorong tengah menuju garasi kapsul.
+# Koordinat anchor logis: X = kiri sprite, Y = tengah vertikal (dikurangi setengah tinggi -> position kiri-atas).
+const JALUR_ILY_DEPAN_ILO := Vector2(455, 436)
+const MULUT_LORONG := {
+	"ily": Vector2(505, 398),
+	"ali": Vector2(555, 395),
+	"seli": Vector2(605, 398),
+}
+const TIKUNGAN_LORONG := {
+	"ily": Vector2(445, 376),
+	"ali": Vector2(460, 378),
+	"seli": Vector2(475, 380),
+}
+# Adegan 7 (Perpustakaan Kota Tishri): semua nilai adalah titik kaki di viewport.
+# Rombongan berada di lantai depan pagar kanan dan menghadap kiri; penjaga duduk di balik meja kiri.
+const POSISI_PERPUSTAKAAN_TISHRI := {
+	"penjaga": Vector2(158, 502),
+	"penjaga_perpus": Vector2(158, 532),
+	"ily": Vector2(355, 547),
+	"ali": Vector2(415, 539),
+	"seli": Vector2(475, 535),
+}
+const TUJUAN_LORONG_PERPUS_TAHAP_1 := {
+	"ily": Vector2(310, 468),
+	"ali": Vector2(365, 472),
+	"seli": Vector2(420, 475),
+}
+const TUJUAN_LORONG_PERPUS_TAHAP_2 := {
+	"ily": Vector2(195, 420),
+	"ali": Vector2(195, 420),
+	"seli": Vector2(195, 420),
+}
+const DAFTAR_LORONG_PERPUSTAKAAN := ["ily", "ali", "seli"]
 
 const PETA_MATAHARI := "res://Assets/Cutscenes/prolog/adegan_2_peta_matahari.png"
 
@@ -67,7 +135,8 @@ const KARAKTER := {
 	"raib": {"folder": "res://Assets/Characters/raib", "idle": "idle", "walk": "walk", "run": "run", "combat": "push", "hurt": "hurt"},
 	"seli": {"folder": "res://Assets/Characters/seli", "idle": "idle", "walk": "walk", "run": "run", "combat": "push", "hurt": "hurt"},
 	"ily": {"folder": "res://Assets/Characters/ily", "idle": "idle", "walk": "walk", "run": "run", "combat": "push", "hurt": "hurt"},
-	"penjaga": {"folder": "res://Assets/Characters/tikus_penjaga", "idle": "idle", "walk": "walk", "hurt": "hurt"},
+	"penjaga": {"folder": "res://Assets/Characters/penjaga_perpus", "idle": "penjaga_perpus_idle", "walk": "penjaga_perpus_walk", "hurt": "penjaga_perpus_hurt"},
+	"penjaga_perpus": {"folder": "res://Assets/Characters/penjaga_perpus", "idle": "penjaga_perpus_idle", "walk": "penjaga_perpus_walk", "hurt": "penjaga_perpus_hurt"},
 	"tamus": {"folder": "res://Assets/Characters/tamus", "idle": "idle", "walk": "walk", "run": "run", "combat": "cast", "hurt": "hurt"},
 }
 const EFEK := {
@@ -83,6 +152,7 @@ const EFEK := {
 @onready var portal_effect: TextureRect = $CastTemplate/PortalEffect
 @onready var aura_effect: TextureRect = $CastTemplate/AuraEffect
 @onready var bind_effect: TextureRect = $CastTemplate/BindEffect
+@onready var capsule: TextureRect = $CastTemplate/Capsule
 @onready var flash_overlay: ColorRect = $FlashOverlay
 @onready var fade_overlay: ColorRect = $FadeOverlay
 @onready var dialogue_box: PanelContainer = $DialogueBox
@@ -91,13 +161,15 @@ const EFEK := {
 @onready var bubble: PanelContainer = $Bubble
 @onready var bubble_nama: Label = $Bubble/Margin/VBox/Nama
 @onready var bubble_teks: RichTextLabel = $Bubble/Margin/VBox/Teks
+@onready var penjaga_perpus_clip: Control = $CastTemplate/Cast/PenjagaClip
 @onready var karakter := {
 	"ilo": $CastTemplate/Cast/CharIlo,
 	"ali": $CastTemplate/Cast/CharAli,
 	"raib": $CastTemplate/Cast/CharRaib,
 	"seli": $CastTemplate/Cast/CharSeli,
 	"ily": $CastTemplate/Cast/CharIly,
-	"penjaga": $CastTemplate/Cast/CharPenjaga,
+	"penjaga": $CastTemplate/Cast/PenjagaClip/CharPenjaga,
+	"penjaga_perpus": $CastTemplate/Cast/PenjagaClip/CharPenjaga,
 	"tamus": $CastTemplate/Cast/CharTamus,
 }
 
@@ -107,6 +179,11 @@ var _tween_bicara: Tween
 var _tween_bubble_teks: Tween
 var _selesai := false
 var _menunggu_dialog := false
+var _narasi_sedang_diketik := false
+var _bubble_sedang_diketik := false
+var _auto_narasi_menunggu := false
+var _auto_bubble_menunggu := false
+var _cooldown_input := 0.0
 var _posisi_default := {}
 var _flip_default := {}
 
@@ -129,6 +206,11 @@ func _ready() -> void:
 	player.animation_finished.connect(_on_animasi_selesai)
 	if anim_name != "" and player.has_animation(anim_name):
 		player.play(anim_name)
+
+
+func _process(delta: float) -> void:
+	if _cooldown_input > 0.0:
+		_cooldown_input = maxf(0.0, _cooldown_input - delta)
 
 
 # Dipanggil lewat Call Method Track AnimationPlayer (argumen track selalu Array tanpa tipe).
@@ -158,15 +240,25 @@ func ganti_latar(path: String) -> void:
 		background_picture.texture = load(path)
 
 
-func tampilkan_teks(teks: String, durasi_ketik: float = 1.8) -> void:
-	if _tween_teks:
-		_tween_teks.kill()
+func tampilkan_teks(teks: String, _durasi_ketik: float = -1.0) -> void:
+	# Argumen durasi lama tetap diterima agar Call Method Track yang sudah ada
+	# tetap kompatibel. Durasi aktual selalu mengikuti panjang teks.
+	_auto_narasi_menunggu = false
+	_hentikan_ketik_narasi()
 	narrative_text.text = teks
 	narrative_text.visible_ratio = 0.0
 	if teks == "":
 		return
+	var duration := maxf(DURASI_KETIK_MIN, teks.length() * DETIK_PER_KARAKTER)
+	_narasi_sedang_diketik = true
 	_tween_teks = create_tween()
-	_tween_teks.tween_property(narrative_text, "visible_ratio", 1.0, durasi_ketik)
+	_tween_teks.tween_property(narrative_text, "visible_ratio", 1.0, duration)
+	_tween_teks.tween_callback(_selesai_ketik_narasi)
+	var anim := get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if anim and anim.is_playing():
+		_auto_narasi_menunggu = true
+		anim.pause()
+		_tunggu_auto_narasi(teks, anim)
 
 
 func _susun_cast(daftar: Array[String], show_portal: bool, pose: String) -> void:
@@ -178,7 +270,10 @@ func _susun_cast(daftar: Array[String], show_portal: bool, pose: String) -> void
 			print("Cutscene: sprite '%s' (pose %s) tidak ditemukan" % [nama, pose])
 			continue
 		node.texture = load(path)
-		node.size = node.texture.get_size() * SKALA_KARAKTER
+		if nama in ["penjaga", "penjaga_perpus"]:
+			node.size = node.texture.get_size() * SKALA_PENJAGA_PERPUS
+		else:
+			node.size = node.texture.get_size() * SKALA_KARAKTER
 		node.visible = true
 		tampil.append(node)
 
@@ -195,6 +290,16 @@ func _susun_cast(daftar: Array[String], show_portal: bool, pose: String) -> void
 				var node: TextureRect = karakter[nama]
 				node.position = POSISI_RUANG_TAMU[nama]
 				node.flip_h = nama != "ilo"
+		elif daftar == ["ily", "ali", "seli", "penjaga"] or daftar == ["penjaga", "ily", "ali", "seli"] or daftar == ["penjaga", "ali", "seli", "ily"] or daftar == ["ali", "seli", "ily", "penjaga"]:
+			karakter["ily"].get_parent().y_sort_enabled = true
+			penjaga_perpus_clip.clip_contents = true
+			for nama in POSISI_PERPUSTAKAAN_TISHRI:
+				if karakter.has(nama) and daftar.has(nama):
+					var node: TextureRect = karakter[nama]
+					var logis: Vector2 = POSISI_PERPUSTAKAAN_TISHRI[nama]
+					# Konversi Y logis ke posisi top-left TextureRect (kaki di Y logis)
+					node.position = Vector2(logis.x - node.size.x * 0.5, logis.y - node.size.y)
+					node.flip_h = nama in ["ali", "seli", "ily"]  # Rombongan menghadap kiri ke penjaga
 		elif lineup_teras:
 			# Ali/Seli/Raib menghadap kanan ke Tamus; Tamus menghadap kiri ke mereka.
 			for nama in POSISI_TERAS_TAMUS:
@@ -370,6 +475,7 @@ func _reset_efek() -> void:
 	aura_effect.scale = Vector2.ONE
 	aura_effect.modulate = Color(1, 1, 1, 0.6)  # sama dengan default AuraEffect di scene
 	bind_effect.visible = false
+	capsule.visible = false
 	flash_overlay.color.a = 0.0
 
 
@@ -468,55 +574,333 @@ func kejar_dan_tutup_portal(durasi_kejar: float = 0.9, durasi_tutup: float = 0.4
 		get_tree().call_deferred("change_scene_to_file", next_scene_path)
 
 
+# Adegan 6: Ily, Ali, Seli berjalan ke kapsul di garasi Ilo, menaikinya, lalu kapsul lepas landas ke Tishri.
+func adegan_kapsul_tishri(narasi: String = "", durasi_narasi: float = 4.0) -> void:
+	if not cast_template.visible:
+		return
+	var anim := get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if anim and anim.is_playing():
+		anim.pause()  # timeline hanya pemicu; urutan adegan diatur async di bawah
+	_selesai = true
+	_reset_efek()
+	slide_image.visible = false
+	cast_template.visible = true
+	dialogue_box.visible = false
+	bubble.visible = false
+
+	for nama in karakter:
+		karakter[nama].visible = nama in DAFTAR_KAPSUL
+
+	# Kapsul terparkir menghadap kanan (skala node 0.6 dari ukuran sebelumnya).
+	capsule.texture = load(FOLDER_KAPSUL + "capsule_right.png")
+	capsule.size = capsule.texture.get_size() * SKALA_KAPSUL
+	capsule.pivot_offset = capsule.size * 0.5
+	capsule.position = KAPSUL_PARKIR - capsule.size * 0.5
+	capsule.scale = Vector2.ONE * SKALA_KAPSUL_KECIL
+	capsule.modulate = Color.WHITE
+	capsule.z_index = 0
+	capsule.visible = true
+
+	for nama in DAFTAR_KAPSUL:
+		var node: TextureRect = karakter[nama]
+		node.position = POSISI_AWAL_GARASI[nama]
+		node.flip_h = false  # menghadap kanan ke kapsul
+		node.z_index = 0
+		node.modulate = Color.WHITE
+		node.visible = true
+		_ganti_pose(node, nama, "idle")
+
+	# Fade-in layar dari hitam.
+	fade_overlay.visible = true
+	fade_overlay.color.a = 1.0
+	_tween_adegan = create_tween()
+	_tween_adegan.tween_property(fade_overlay, "color:a", 0.0, 0.9)
+	await _tween_adegan.finished
+	_tween_adegan = null
+
+	# Tahap 1: narasi diketik sambil ketiganya berjalan mendekati kapsul.
+	dialogue_box.visible = true
+	if narasi != "":
+		tampilkan_teks(narasi, durasi_narasi)
+	for nama in DAFTAR_KAPSUL:
+		_ganti_pose(karakter[nama], nama, "walk")
+	_tween_adegan = create_tween().set_parallel(true).set_trans(Tween.TRANS_LINEAR)
+	for nama in DAFTAR_KAPSUL:
+		_tween_adegan.tween_property(karakter[nama], "position", POSISI_DEKAT_KAPSUL[nama], 1.6)
+	await _tween_adegan.finished
+	_tween_adegan = null
+	for nama in DAFTAR_KAPSUL:
+		_ganti_pose(karakter[nama], nama, "idle")
+
+	# Tunggu pemain: klik pertama menuntaskan ketikan narasi, klik berikutnya lanjut boarding.
+	_menunggu_dialog = true
+	await dialog_dikonfirmasi
+	_menunggu_dialog = false
+
+	# Tahap 2: boarding ke titik pintu/tengah kapsul, di depan kapsul (z_index 1).
+	dialogue_box.visible = false
+	for nama in DAFTAR_KAPSUL:
+		var node: TextureRect = karakter[nama]
+		node.z_index = 1
+		_ganti_pose(node, nama, "walk")
+	_tween_adegan = create_tween().set_parallel(true).set_trans(Tween.TRANS_LINEAR)
+	for nama in DAFTAR_KAPSUL:
+		var node: TextureRect = karakter[nama]
+		_tween_adegan.tween_property(node, "position", KAPSUL_PINTU - node.size * 0.5, 0.6)
+	await _tween_adegan.finished
+	_tween_adegan = null
+	for nama in DAFTAR_KAPSUL:
+		var node: TextureRect = karakter[nama]
+		node.visible = false
+		node.z_index = 0
+		node.modulate = Color.WHITE
+
+	# Tahap 3: kapsul melayang naik (hover lift), lalu melesat diagonal kanan-atas.
+	_tween_adegan = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_tween_adegan.tween_property(capsule, "position", KAPSUL_HOVER - capsule.size * 0.5, 0.4)
+	await _tween_adegan.finished
+	_tween_adegan = null
+
+	capsule.texture = load(FOLDER_KAPSUL + "capsule_up-right.png")
+	_tween_adegan = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_tween_adegan.tween_property(capsule, "position", KAPSUL_TERBANG - capsule.size * 0.5, 1.3)
+	await _tween_adegan.finished
+	_tween_adegan = null
+	capsule.visible = false
+
+	# Tahap 4: fade-out ke hitam lalu lanjut ke adegan Perpustakaan Tishri.
+	_tween_adegan = create_tween()
+	_tween_adegan.tween_property(fade_overlay, "color:a", 1.0, 0.9)
+	await _tween_adegan.finished
+	_tween_adegan = null
+	if next_scene_path != "" and ResourceLoader.exists(next_scene_path):
+		get_tree().call_deferred("change_scene_to_file", next_scene_path)
+
+
+func siapkan_ruang_tamu_bantuan(pose: String = "idle") -> void:
+	slide_image.visible = false
+	cast_template.visible = true
+	_reset_efek()
+	for nama in karakter:
+		karakter[nama].visible = POSISI_BANTUAN_ILO.has(nama)
+	for nama in POSISI_BANTUAN_ILO:
+		var node: TextureRect = karakter[nama]
+		node.position = POSISI_BANTUAN_ILO[nama]
+		node.flip_h = nama in ["ali", "seli"]  # Ily & Ilo menghadap kanan; Ali & Seli menghadap kiri
+		_ganti_pose(node, nama, pose)
+
+
+func berangkat_ke_garasi_kapsul() -> void:
+	var anim := get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if anim and anim.is_playing():
+		anim.pause()  # tahan timeline; sisa adegan (lorong, fade, pindah scene) diurus di bawah
+	_selesai = true
+	_hapus_tween_adegan()
+	_hentikan_ketik_narasi()
+	inset_image.modulate.a = 0.0
+	dialogue_box.visible = false
+	tutup_bicara()
+
+	# Ilo tetap diam di ruang tamu; y-sort membuat yang masuk lorong (Y lebih kecil) tergambar di belakangnya.
+	var ilo: TextureRect = karakter["ilo"]
+	ilo.get_parent().y_sort_enabled = true
+	ilo.visible = true
+	var daftar := ["ily", "ali", "seli"]
+	var posisi_mulut := {}
+	var posisi_akhir := {}
+	for nama in daftar:
+		var node: TextureRect = karakter[nama]
+		node.visible = true
+		node.modulate = Color.WHITE
+		node.scale = Vector2.ONE
+		_ganti_pose(node, nama, "walk")
+		node.pivot_offset = Vector2(node.size.x * 0.5, node.size.y)  # mengecil dari kaki
+		posisi_mulut[nama] = MULUT_LORONG[nama] - Vector2(0, node.size.y * 0.5)
+		posisi_akhir[nama] = TIKUNGAN_LORONG[nama] - Vector2(0, node.size.y * 0.5)
+
+	var ily: TextureRect = karakter["ily"]
+	var awal_ily := ily.position
+	var depan_ilo: Vector2 = JALUR_ILY_DEPAN_ILO - Vector2(0, ily.size.y * 0.5)
+	var geser_ily := func(t: float) -> void:
+		if t < 0.5:
+			ily.position = awal_ily.lerp(depan_ilo, t * 2.0)
+		else:
+			ily.position = depan_ilo.lerp(posisi_mulut["ily"], (t - 0.5) * 2.0)
+
+	# Tahap 1 (0.9 dtk): Ily melingkar lewat depan Ilo lalu masuk mulut lorong; Ali & Seli langsung masuk.
+	_tween_adegan = create_tween().set_parallel(true)
+	_tween_adegan.tween_method(geser_ily, 0.0, 1.0, 0.9)
+	_tween_adegan.tween_property(karakter["ali"], "position", posisi_mulut["ali"], 0.9)
+	_tween_adegan.tween_property(karakter["seli"], "position", posisi_mulut["seli"], 0.9)
+	await _tween_adegan.finished
+	_tween_adegan = null
+
+	# Tahap 2 (1.0 dtk): tanpa jeda berbelok ke tikungan kiri, masuk lebih dalam, mengecil, lalu memudar di paruh akhir.
+	for nama in daftar:
+		karakter[nama].flip_h = true  # menghadap kiri mengikuti belokan lorong
+	_tween_adegan = create_tween().set_parallel(true)
+	for nama in daftar:
+		var node: TextureRect = karakter[nama]
+		_tween_adegan.tween_property(node, "position", posisi_akhir[nama], 1.0)
+		_tween_adegan.tween_property(node, "scale", Vector2(0.78, 0.78), 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		_tween_adegan.tween_property(node, "modulate:a", 0.0, 0.5).set_delay(0.5)
+	await _tween_adegan.finished
+	_tween_adegan = null
+	for nama in daftar:
+		karakter[nama].visible = false
+
+	# Fade-out ke hitam, pulihkan skala/alpha (tersembunyi), lalu lanjut ke Adegan 6 (garasi kapsul).
+	fade_overlay.visible = true
+	fade_overlay.color.a = 0.0
+	_tween_adegan = create_tween()
+	_tween_adegan.tween_property(fade_overlay, "color:a", 1.0, 0.9)
+	await _tween_adegan.finished
+	_tween_adegan = null
+	for nama in daftar:
+		var node: TextureRect = karakter[nama]
+		node.scale = Vector2.ONE
+		node.modulate = Color.WHITE
+	if next_scene_path != "" and ResourceLoader.exists(next_scene_path):
+		get_tree().call_deferred("change_scene_to_file", next_scene_path)
+
+
+func masuk_lorong_perpustakaan() -> void:
+	var anim := get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if anim and anim.is_playing():
+		anim.pause()  # perjalanan dan fade menggantikan sisa timeline adegan ini
+	_selesai = true
+	_menunggu_dialog = false
+	_hapus_tween_adegan()
+	_hentikan_ketik_narasi()
+	dialogue_box.visible = false
+	tutup_bicara()
+
+	# Sorting berdasarkan kaki menjaga karakter yang lebih masuk lorong tetap berada di belakang.
+	karakter["ily"].get_parent().y_sort_enabled = true
+	for nama in DAFTAR_LORONG_PERPUSTAKAAN:
+		var node: TextureRect = karakter[nama]
+		node.visible = true
+		node.scale = Vector2.ONE
+		node.modulate = Color.WHITE
+		_ganti_pose(node, nama, "idle")
+		node.flip_h = true  # berjalan ke kiri, menuju bukaan lorong
+		node.pivot_offset = Vector2(node.size.x * 0.5, node.size.y)  # mengecil dari kaki
+		var awal: Vector2 = POSISI_PERPUSTAKAAN_TISHRI[nama]
+		node.position = Vector2(awal.x - node.size.x * 0.5, awal.y - node.size.y)
+
+	# Tahap 1: berjalan menyusuri selasar ke area depan meja/lorong kiri.
+	for nama in DAFTAR_LORONG_PERPUSTAKAAN:
+		_ganti_pose(karakter[nama], nama, "walk")
+	_tween_adegan = create_tween().set_parallel(true).set_trans(Tween.TRANS_LINEAR)
+	for nama in DAFTAR_LORONG_PERPUSTAKAAN:
+		var node: TextureRect = karakter[nama]
+		var tujuan: Vector2 = TUJUAN_LORONG_PERPUS_TAHAP_1[nama]
+		_tween_adegan.tween_property(node, "position", Vector2(tujuan.x - node.size.x * 0.5, tujuan.y - node.size.y), 1.6)
+	await _tween_adegan.finished
+	_tween_adegan = null
+
+	# Tahap 2: berbelok masuk ke bukaan lorong, mengecil dan memudar secara paralel.
+	_tween_adegan = create_tween().set_parallel(true).set_trans(Tween.TRANS_LINEAR)
+	for nama in DAFTAR_LORONG_PERPUSTAKAAN:
+		var node: TextureRect = karakter[nama]
+		var tujuan: Vector2 = TUJUAN_LORONG_PERPUS_TAHAP_2[nama]
+		_tween_adegan.tween_property(node, "position", Vector2(tujuan.x - node.size.x * 0.5, tujuan.y - node.size.y), 1.0)
+		_tween_adegan.tween_property(node, "scale", Vector2(0.8, 0.8), 1.0)
+		_tween_adegan.tween_property(node, "modulate:a", 0.0, 1.0)
+	await _tween_adegan.finished
+	_tween_adegan = null
+
+	for nama in DAFTAR_LORONG_PERPUSTAKAAN:
+		var node: TextureRect = karakter[nama]
+		node.visible = false
+		node.scale = Vector2.ONE
+		node.modulate = Color.WHITE
+
+	# Fade-out setelah rombongan menghilang, lalu lanjut ke ruangan Av.
+	fade_overlay.visible = true
+	fade_overlay.color.a = 0.0
+	_tween_adegan = create_tween()
+	_tween_adegan.tween_property(fade_overlay, "color:a", 1.0, 0.9)
+	await _tween_adegan.finished
+	_tween_adegan = null
+	for nama in DAFTAR_LORONG_PERPUSTAKAAN:
+		karakter[nama].scale = Vector2.ONE
+		karakter[nama].modulate.a = 1.0
+	penjaga_perpus_clip.clip_contents = false
+	if next_scene_path != "" and ResourceLoader.exists(next_scene_path):
+		get_tree().call_deferred("change_scene_to_file", next_scene_path)
+
+
 func _tunggu_dialog() -> void:
 	_menunggu_dialog = true
 	await dialog_dikonfirmasi
 
 
+func _durasi_jeda_narasi(teks: String) -> float:
+	return maxf(JEDA_NARASI_MIN, teks.length() * DETIK_JEDA_NARASI_PER_KARAKTER)
+
+
+func _tunggu_auto_narasi(teks: String, anim: AnimationPlayer) -> void:
+	while _narasi_sedang_diketik and is_inside_tree():
+		await get_tree().process_frame
+	if not _auto_narasi_menunggu:
+		return
+	await get_tree().create_timer(maxf(2.2, teks.length() * 0.05)).timeout
+	if _auto_narasi_menunggu:
+		_auto_narasi_menunggu = false
+		if is_instance_valid(anim):
+			anim.play()
+
+
+func _tunggu_auto_bubble(teks: String, anim: AnimationPlayer) -> void:
+	while _bubble_sedang_diketik and is_inside_tree():
+		await get_tree().process_frame
+	if not _auto_bubble_menunggu:
+		return
+	await get_tree().create_timer(maxf(2.2, teks.length() * 0.05)).timeout
+	if _auto_bubble_menunggu:
+		_auto_bubble_menunggu = false
+		if is_instance_valid(anim):
+			anim.play()
+
+
+func _lanjutkan_timeline_otomatis() -> void:
+	_auto_narasi_menunggu = false
+	_auto_bubble_menunggu = false
+	var anim := get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if anim and not anim.is_playing():
+		anim.play()
+
+
+func _mulai_cooldown_input() -> void:
+	_cooldown_input = COOLDOWN_INPUT
+
+
+func _hentikan_ketik_narasi() -> void:
+	if _tween_teks and _tween_teks.is_valid():
+		_tween_teks.kill()
+	_tween_teks = null
+	_narasi_sedang_diketik = false
+
+
+func _selesai_ketik_narasi() -> void:
+	_narasi_sedang_diketik = false
+	_tween_teks = null
+	_mulai_cooldown_input()
+
+
 func _selesaikan_ketik_bubble() -> void:
-	if _tween_bubble_teks:
+	if _tween_bubble_teks and _tween_bubble_teks.is_valid():
 		_tween_bubble_teks.kill()
-		_tween_bubble_teks = null
+	_tween_bubble_teks = null
+	_bubble_sedang_diketik = false
 	bubble.modulate.a = 1.0
 	bubble_teks.visible_ratio = 1.0
+	_mulai_cooldown_input()
 
 
 func _nyalakan_flash() -> void:
 	flash_overlay.color.a = 220.0 / 255.0
-
-
-# Adegan 5: Ilo menunggu di kiri-tengah, Ali & Seli meluncur masuk dari kanan.
-func masuk_tergesa_ke_ilo(durasi: float = 0.85) -> void:
-	if not cast_template.visible:
-		return
-	var ilo: TextureRect = karakter["ilo"]
-	_ganti_pose(ilo, "ilo", "idle")
-	ilo.visible = true
-	ilo.position = Vector2(TENGAH_LAYAR.x - LEBAR_SLOT - ilo.size.x * 0.5, DASAR_KARAKTER - ilo.size.y)
-
-	_hapus_tween_adegan()
-	_tween_adegan = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	var tujuan_x := ilo.position.x + ilo.size.x + 10.0
-	var mulai_x := TENGAH_LAYAR.x * 2.0  # di luar layar kanan
-	var mulai := true
-	for nama in ["ali", "seli"]:
-		var node: TextureRect = karakter[nama]
-		var path := _path_lari(nama)
-		if path == "":
-			continue
-		node.texture = load(path)
-		node.size = node.texture.get_size() * SKALA_KARAKTER
-		node.visible = true
-		node.flip_h = true  # masuk dari kanan, menghadap Ilo di kiri
-		node.position = Vector2(mulai_x, DASAR_KARAKTER - node.size.y)
-		mulai_x += LEBAR_SLOT
-		var tujuan := Vector2(tujuan_x, DASAR_KARAKTER - node.size.y)
-		tujuan_x += node.size.x + 10.0
-		if mulai:
-			_tween_adegan.tween_property(node, "position", tujuan, durasi)
-			mulai = false
-		else:
-			_tween_adegan.parallel().tween_property(node, "position", tujuan, durasi)
 
 
 # Adegan 5: lonjakan panik 2x saat Ali & Seli menceritakan penculikan.
@@ -537,7 +921,13 @@ func animasi_cerita_tergesa() -> void:
 
 # Bubble percakapan + close-up singkat ke karakter yang sedang bicara.
 # Tanpa template cast (ilustrasi PNG penuh), bubble muncul di tengah atas.
-func bicara(nama: String, teks: String, durasi_ketik: float = 1.2) -> void:
+func bicara(nama: String, teks: String, _durasi_ketik: float = -1.0) -> void:
+	# Hentikan typewriter sebelumnya sebelum memasang baris baru.
+	_auto_bubble_menunggu = false
+	if _tween_bubble_teks and _tween_bubble_teks.is_valid():
+		_tween_bubble_teks.kill()
+	_tween_bubble_teks = null
+	_bubble_sedang_diketik = false
 	var node: TextureRect = karakter.get(nama)
 	var di_panggung: bool = cast_template.visible and node != null and node.visible
 	if di_panggung:
@@ -558,18 +948,32 @@ func bicara(nama: String, teks: String, durasi_ketik: float = 1.2) -> void:
 	bubble_teks.visible_ratio = 0.0
 	bubble.modulate.a = 0.0
 	bubble.visible = true
-	if _tween_bubble_teks:
-		_tween_bubble_teks.kill()
+	var duration := maxf(DURASI_KETIK_MIN, teks.length() * DETIK_PER_KARAKTER)
+	_bubble_sedang_diketik = true
 	_tween_bubble_teks = create_tween()
 	_tween_bubble_teks.tween_property(bubble, "modulate:a", 1.0, 0.15)
-	_tween_bubble_teks.tween_property(bubble_teks, "visible_ratio", 1.0, durasi_ketik)
+	_tween_bubble_teks.tween_property(bubble_teks, "visible_ratio", 1.0, duration)
+	_tween_bubble_teks.tween_callback(_selesai_ketik_bubble)
+	var anim := get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if anim and anim.is_playing() and not _menunggu_dialog:
+		_auto_bubble_menunggu = true
+		anim.pause()
+		_tunggu_auto_bubble(teks, anim)
+
+
+func _selesai_ketik_bubble() -> void:
+	_bubble_sedang_diketik = false
+	_tween_bubble_teks = null
+	_mulai_cooldown_input()
 
 
 func tutup_bicara() -> void:
 	bubble.visible = false
-	if _tween_bubble_teks:
+	_auto_bubble_menunggu = false
+	if _tween_bubble_teks and _tween_bubble_teks.is_valid():
 		_tween_bubble_teks.kill()
 		_tween_bubble_teks = null
+	_bubble_sedang_diketik = false
 	if _tween_bicara:
 		_tween_bicara.kill()
 		_tween_bicara = null
@@ -586,17 +990,6 @@ func _sorot(node: TextureRect) -> void:
 	node.pivot_offset = Vector2(node.size.x * 0.5, node.size.y)
 	_tween_bicara = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_tween_bicara.tween_property(node, "scale", Vector2.ONE * SKALA_CLOSEUP, 0.25)
-
-
-func _path_lari(nama: String) -> String:
-	if not KARAKTER.has(nama):
-		return ""
-	var data: Dictionary = KARAKTER[nama]
-	for pose in ["run", "walk"]:
-		var prefix: String = data.get(pose, "")
-		if prefix != "" and ResourceLoader.exists("%s/%s_2.png" % [data["folder"], prefix]):
-			return "%s/%s_2.png" % [data["folder"], prefix]
-	return _path_karakter(nama, "idle")
 
 
 func _ganti_pose(node: TextureRect, nama: String, pose: String) -> void:
@@ -655,22 +1048,35 @@ func _input(event: InputEvent) -> void:
 		return
 
 	get_viewport().set_input_as_handled()
+	if _cooldown_input > 0.0:
+		return
 	_lanjut()
 
 
 func _on_animasi_selesai(_nama: StringName) -> void:
-	# Animasi habis = lanjut, apa pun status efek ketik teks saat itu.
-	if _tween_teks:
-		_tween_teks.kill()
+	# Jika timeline selesai ketika narasi masih diketik, tuntaskan dulu lalu
+	# beri jeda baca dinamis sebelum auto-advance ke scene berikutnya.
+	if _narasi_sedang_diketik:
+		var teks_selesai := narrative_text.text
+		_hentikan_ketik_narasi()
 		narrative_text.visible_ratio = 1.0
+		_mulai_cooldown_input()
+		await get_tree().create_timer(_durasi_jeda_narasi(teks_selesai)).timeout
 	_lanjut()
 
 
 func _lanjut() -> void:
 	if _menunggu_dialog:
-		# Klik pertama saat teks bubble masih diketik: selesaikan dulu 100%.
-		if _tween_bubble_teks and _tween_bubble_teks.is_running():
-			_selesaikan_ketik_bubble()
+		if bubble.visible:
+			# Klik pertama saat teks bubble masih diketik: selesaikan dulu 100%.
+			if _bubble_sedang_diketik:
+				_selesaikan_ketik_bubble()
+				return
+		elif _narasi_sedang_diketik:
+			# Tunggu pembacaan narasi: klik pertama menuntaskan ketikan.
+			_hentikan_ketik_narasi()
+			narrative_text.visible_ratio = 1.0
+			_mulai_cooldown_input()
 			return
 		_menunggu_dialog = false
 		dialog_dikonfirmasi.emit()
@@ -678,9 +1084,16 @@ func _lanjut() -> void:
 	if _selesai:
 		return
 	# Tekan pertama: selesaikan efek ketik. Tekan kedua: pindah scene.
-	if _tween_teks and _tween_teks.is_running():
-		_tween_teks.kill()
+	if bubble.visible and _bubble_sedang_diketik:
+		_selesaikan_ketik_bubble()
+		return
+	if _narasi_sedang_diketik:
+		_hentikan_ketik_narasi()
 		narrative_text.visible_ratio = 1.0
+		_mulai_cooldown_input()
+		return
+	if _auto_narasi_menunggu or _auto_bubble_menunggu:
+		_lanjutkan_timeline_otomatis()
 		return
 	if next_scene_path.is_empty() or not ResourceLoader.exists(next_scene_path):
 		return

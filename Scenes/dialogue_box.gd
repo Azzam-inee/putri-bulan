@@ -3,12 +3,16 @@ extends PanelContainer
 signal dialogue_started
 signal dialogue_finished
 
-@export var typing_speed: float = 0.03 # Kecepatan muncul huruf per detik
+const DETIK_PER_KARAKTER := 0.04
+const DURASI_KETIK_MIN := 0.5
+const COOLDOWN_INPUT := 0.15
 
 var dialogue_queue: Array = []
 var current_index: int = 0
 var is_typing: bool = false
 var full_text: String = ""
+var _type_tween: Tween
+var _input_cooldown := 0.0
 
 @onready var portrait: TextureRect = $MarginContainer/HBoxContainer/Portrait
 @onready var name_label: Label = $MarginContainer/HBoxContainer/VBoxContainer/NameLabel
@@ -19,6 +23,11 @@ var full_text: String = ""
 func _ready():
 	visible = false
 	process_mode = Node.PROCESS_MODE_ALWAYS # Tetap berjalan meski game di-pause saat dialog
+
+
+func _process(delta: float) -> void:
+	if _input_cooldown > 0.0:
+		_input_cooldown = maxf(0.0, _input_cooldown - delta)
 
 
 func _input(event):
@@ -34,11 +43,11 @@ func _input(event):
 	
 	if advance_pressed:
 		get_viewport().set_input_as_handled()
+		if _input_cooldown > 0.0:
+			return
 		if is_typing:
-			# Jika masih mengetik, langsung tampilkan seluruh kalimat
-			is_typing = false
-			text_label.text = full_text
-			hint_label.visible = true
+			# Input pertama hanya menyelesaikan ketikan, bukan mengganti baris.
+			_finish_typing()
 		else:
 			# Jika kalimat sudah penuh, lanjut ke baris dialog berikutnya
 			current_index += 1
@@ -54,6 +63,7 @@ func start_dialogue(lines: Array, pause_game: bool = true):
 	dialogue_queue = lines
 	current_index = 0
 	visible = true
+	_input_cooldown = 0.0
 	
 	if pause_game:
 		get_tree().paused = true
@@ -66,6 +76,9 @@ func _show_current_line():
 	if current_index >= dialogue_queue.size():
 		end_dialogue()
 		return
+	if _type_tween and _type_tween.is_valid():
+		_type_tween.kill()
+	_type_tween = null
 	
 	var line = dialogue_queue[current_index]
 	name_label.text = line.get("name", "")
@@ -78,24 +91,30 @@ func _show_current_line():
 	else:
 		portrait.visible = false
 	
-	text_label.text = ""
+	text_label.text = full_text
+	text_label.visible_characters = 0
 	hint_label.visible = false
 	is_typing = true
-	_type_text()
+	var duration := maxf(DURASI_KETIK_MIN, full_text.length() * DETIK_PER_KARAKTER)
+	_type_tween = create_tween()
+	_type_tween.tween_property(text_label, "visible_characters", full_text.length(), duration)
+	_type_tween.tween_callback(_finish_typing)
 
 
-func _type_text():
-	for i in range(full_text.length()):
-		if not is_typing or not visible:
-			return
-		text_label.text += full_text[i]
-		await get_tree().create_timer(typing_speed).timeout
-	
+func _finish_typing():
+	if _type_tween and _type_tween.is_valid():
+		_type_tween.kill()
+	_type_tween = null
+	text_label.visible_characters = -1
 	is_typing = false
 	hint_label.visible = true
+	_input_cooldown = COOLDOWN_INPUT
 
 
 func end_dialogue():
+	if _type_tween and _type_tween.is_valid():
+		_type_tween.kill()
+	_type_tween = null
 	visible = false
 	is_typing = false
 	get_tree().paused = false

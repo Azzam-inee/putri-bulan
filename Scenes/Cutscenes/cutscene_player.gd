@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 @export_file("*.tscn") var next_scene_path: String = ""
+@export_file("*.png", "*.jpg", "*.jpeg") var background_path: String = ""
 @export var anim_name: String = "play_cutscene"
 @export var bisa_di_skip: bool = true
 
@@ -35,6 +36,7 @@ const EFEK := {
 	"matahari": "res://Assets/Effect/skills/resonansi_matahari/kumpul_5.png",
 }
 
+@onready var background_picture: TextureRect = $Background/BackgroundImage
 @onready var slide_image: TextureRect = $SlideImage
 @onready var cast_template: Control = $CastTemplate
 @onready var portal_effect: TextureRect = $CastTemplate/PortalEffect
@@ -65,6 +67,8 @@ var _posisi_default := {}
 
 
 func _ready() -> void:
+	if background_path != "" and ResourceLoader.exists(background_path):
+		background_picture.texture = load(background_path)
 	slide_image.pivot_offset = slide_image.size * 0.5
 	inset_image.texture = load(PETA_MATAHARI if ResourceLoader.exists(PETA_MATAHARI) else EFEK["matahari"])
 	inset_image.modulate.a = 0.0

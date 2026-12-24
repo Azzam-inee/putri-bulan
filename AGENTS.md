@@ -32,13 +32,15 @@ Two folders, both at root: `Assets/Cutscenes/<tahap>/` (final illustration PNGs,
 |---|---|
 | `Scenes/Cutscenes/cutscene_player.tscn` | Master `CanvasLayer`. **Jangan taruh timeline di sini.** |
 | `Scenes/Cutscenes/cutscene_player.gd` | Script master: slide, teks, efek cast, skip, pindah scene. |
-| `Scenes/Cutscenes/prolog.tscn` | 51.1 s, 3 adegan. `next_scene_path` → `level_ilios.tscn`. |
+| `Scenes/Cutscenes/prolog.tscn` | 47.25 s, 3 adegan. `next_scene_path` → `konflik_penculikan.tscn`. |
 | `Scenes/Cutscenes/konflik_penculikan.tscn` | 30.6 s, adegan 4 (Raib diculik). `next_scene_path` → `konflik_bantuan_ilo.tscn`. |
-| `Scenes/Cutscenes/konflik_bantuan_ilo.tscn` | 33.6 s, adegan 5 (minta bantuan Ilo). `next_scene_path` → `main.tscn`. |
+| `Scenes/Cutscenes/konflik_bantuan_ilo.tscn` | 33.6 s, adegan 5 (minta bantuan Ilo). `next_scene_path` → `konflik_perjalanan_tishri.tscn`. |
+| `Scenes/Cutscenes/konflik_perjalanan_tishri.tscn` | 22 s, adegan 6 (kapsul terbang ke Perpustakaan Tishri). `next_scene_path` → `konflik_perpustakaan_tishri.tscn`. |
+| `Scenes/Cutscenes/konflik_perpustakaan_tishri.tscn` | 24 s, adegan 7 (memasuki perpustakaan, diarahkan penjaga). `next_scene_path` → `konflik_pertemuan_av.tscn`. |
 | `Scenes/Cutscenes/transisi_map.tscn` | 3.5 s transisi map, **tidak** di-instance di mana pun. |
 | `Scenes/portal_transisi.gd` | Skrip `Area2D` pemicu transisi; pasang di scene gameplay. |
 
-Alur: `prolog` → `konflik_penculikan` → `konflik_bantuan_ilo` → `main`. Tiap scene memakai `cutscene_player.tscn` dan hanya menimpa `next_scene_path` + `libraries` milik `AnimationPlayer` (index node `AnimationPlayer` = **8**; menambah node root menggeser index ini).
+Alur: `prolog` → `konflik_penculikan` → `konflik_bantuan_ilo` → `konflik_perjalanan_tishri` → `konflik_perpustakaan_tishri` → `konflik_pertemuan_av` (belum ada) → … → `main`. Tiap scene memakai `cutscene_player.tscn` dan hanya menimpa `next_scene_path` + `libraries` milik `AnimationPlayer` (index node `AnimationPlayer` = **8**; menambah node root menggeser index ini).
 
 Node di master: `Background`, `SlideImage`, `CastTemplate` (`PortalEffect`, `AuraEffect`, `CharIlo`, `CharAli`, `CharRaib`, `CharSeli`, `CharTamus`, `BindEffect`), `InsetImage`, `EffectOverlay`, `FlashOverlay`, `DialogueBox/MarginContainer/VBoxContainer/NarrativeText|SkipHint`, `Bubble/Margin/VBox/Nama|Teks`, `FadeOverlay`, `AnimationPlayer`.
 
@@ -69,6 +71,8 @@ Karakter (`<folder>/<prefix>_<frame>.png`; constant `KARAKTER` di `cutscene_play
 | `ilo` | `Assets/Characters/ilo` | `idle_0` | `walk_2` | — | `idle_0` (fallback) | `hurt_0` |
 | `raib` | `Assets/Characters/raib` | `idle_0` | `walk_2` | `run_2` | `push_0` | `hurt_0` |
 | `seli` | `Assets/Characters/seli` | `idle_0` | `walk_2` | `run_2` | `push_0` | `hurt_0` |
+| `ily` | `Assets/Characters/ily` | `idle_0` | `walk_2` | `run_2` | `push_0` | `hurt_0` |
+| `penjaga` | `Assets/Characters/tikus_penjaga` | `idle_0` | `walk_2` | — | — | `hurt_0` |
 | `tamus` | `Assets/Characters/tamus` | `idle_0` | `walk_2` | `run_2` | `cast_0` | `hurt_0` |
 
 Efek (`constant EFEK`): portal `Assets/Effect/skills/tamus_portal/loop_0.png` (96x128), aura `.../tamus_energi_hijau/bola_loop_0.png` (40x32), ikatan `.../tamus_energi_hijau/ikatan_0.png` (64x112), placeholder peta `.../resonansi_matahari/kumpul_5.png` (192x192, matahari). `kurungan_0..5` (112x128) belum dipakai. Ikon skill 32x32 di `Assets/Effect/skills/ikon/`.

@@ -74,7 +74,17 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="CharIlo" type="TextureRect" parent="CastTemplate"]
+[node name="Cast" type="Control" parent="CastTemplate"]
+y_sort_enabled = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CharIlo" type="TextureRect" parent="CastTemplate/Cast"]
 visible = false
 texture_filter = 1
 layout_mode = 0
@@ -86,7 +96,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="CharAli" type="TextureRect" parent="CastTemplate"]
+[node name="CharAli" type="TextureRect" parent="CastTemplate/Cast"]
 texture_filter = 1
 layout_mode = 0
 offset_left = 70.0
@@ -97,7 +107,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="CharRaib" type="TextureRect" parent="CastTemplate"]
+[node name="CharRaib" type="TextureRect" parent="CastTemplate/Cast"]
 texture_filter = 1
 layout_mode = 0
 offset_left = 472.0
@@ -108,7 +118,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="CharSeli" type="TextureRect" parent="CastTemplate"]
+[node name="CharSeli" type="TextureRect" parent="CastTemplate/Cast"]
 texture_filter = 1
 layout_mode = 0
 offset_left = 692.0
@@ -119,7 +129,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="CharTamus" type="TextureRect" parent="CastTemplate"]
+[node name="CharTamus" type="TextureRect" parent="CastTemplate/Cast"]
 visible = false
 texture_filter = 1
 layout_mode = 0
@@ -131,7 +141,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="CharIly" type="TextureRect" parent="CastTemplate"]
+[node name="CharIly" type="TextureRect" parent="CastTemplate/Cast"]
 visible = false
 texture_filter = 1
 layout_mode = 0
@@ -139,7 +149,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="CharPenjaga" type="TextureRect" parent="CastTemplate"]
+[node name="CharPenjaga" type="TextureRect" parent="CastTemplate/Cast"]
 visible = false
 texture_filter = 1
 layout_mode = 0
@@ -225,6 +235,9 @@ size_flags_vertical = 3
 mouse_filter = 2
 bbcode_enabled = true
 fit_content = true
+scroll_active = false
+autowrap_mode = 3
+clip_contents = false
 
 [node name="SkipHint" type="Label" parent="DialogueBox/MarginContainer/VBoxContainer"]
 layout_mode = 2
@@ -257,12 +270,18 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 14
 text = "Nama"
+autowrap_mode = 3
+clip_text = false
 
 [node name="Teks" type="RichTextLabel" parent="Bubble/Margin/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+clip_contents = false
 
 [node name="FadeOverlay" type="ColorRect" parent="."]
 layout_mode = 3

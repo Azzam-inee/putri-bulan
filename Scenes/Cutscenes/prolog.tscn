@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://dx4qrd35673g2"]
+[gd_scene format=3 uid="uid://dx4qrd35673g2"]
 
 [ext_resource type="PackedScene" path="res://Scenes/Cutscenes/cutscene_player.tscn" id="1_cp"]
 
 [sub_resource type="Animation" id="Animation_prolog"]
 resource_name = "play_cutscene"
-length = 47.25
+length = 52.65
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -12,10 +12,10 @@ tracks/0/path = NodePath("FadeOverlay:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.9, 46.35, 47.25),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.9, 34.6, 35.1, 35.7, 51.75, 52.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -24,10 +24,10 @@ tracks/1/path = NodePath("SlideImage:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 15.75, 32.1, 47.25),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 15.75, 32.1, 35.1, 52.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(1, 1), Vector2(1.06, 1.06), Vector2(1, 1), Vector2(1.12, 1.12)]
+"values": [Vector2(1, 1), Vector2(1.06, 1.06), Vector2(1, 1), Vector2(1, 1), Vector2(1.12, 1.12)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -48,7 +48,7 @@ tracks/3/path = NodePath("EffectOverlay:color")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(32.7, 32.85, 33.9),
+"times": PackedFloat32Array(38.1, 38.25, 39.3),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Color(0.0784314, 0.239216, 0.141176, 0), Color(0.0784314, 0.239216, 0.141176, 0.705882), Color(0.0784314, 0.239216, 0.141176, 0)]
@@ -60,16 +60,13 @@ tracks/4/path = NodePath(".")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 15.75, 32.1),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 15.75),
+"transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": ["res://Assets/Cutscenes/prolog/adegan_1_ruang_tamu.png", ["ilo", "ali", "raib", "seli"], false, "idle"],
 "method": &"slide_track"
 }, {
 "args": ["res://Assets/Cutscenes/prolog/adegan_2_diskusi.png", ["ilo", "ali", "raib", "seli"], false, "idle"],
-"method": &"slide_track"
-}, {
-"args": ["res://Assets/Cutscenes/prolog/adegan_3_portal_tamus.png", ["ali", "raib", "seli", "tamus"], true, "combat"],
 "method": &"slide_track"
 }]
 }
@@ -80,16 +77,13 @@ tracks/5/path = NodePath(".")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0.45, 15.75, 32.1),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0.45, 15.75),
+"transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": ["Pada suatu malam di Klan Bulan, Ali, Raib, dan Seli sedang berada di ruang tamu rumah penduduk bernama Ilo. Mereka beristirahat sebelum kembali ke Bumi.", 3.3],
 "method": &"tampilkan_teks"
 }, {
 "args": ["Ilo menceritakan Festival Bunga Matahari yang akan berlangsung di Klan Matahari. Mereka berbincang dengan antusias tentang festival dan rencana perjalanan.", 3.6],
-"method": &"tampilkan_teks"
-}, {
-"args": ["Ketika Ali, Raib, dan Seli bersiap kembali ke Bumi, sebuah portal gelap muncul. Sosok tinggi dengan aura hijau, Tamus, keluar dari portal dan langsung menyerang mereka.", 3.9],
 "method": &"tampilkan_teks"
 }]
 }
@@ -100,7 +94,7 @@ tracks/6/path = NodePath(".")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(6.75, 9.75, 12.75, 22.35, 25.65, 28.95, 39, 41.7, 44.4),
+"times": PackedFloat32Array(6.75, 9.75, 12.75, 22.35, 25.65, 28.95, 44.4, 47.1, 49.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "values": [{
 "args": ["ilo", "Selamat datang di rumahku. Silakan duduk, kalian pasti lelah.", 1.8],
@@ -131,17 +125,69 @@ tracks/6/keys = {
 "method": &"bicara"
 }]
 }
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(35.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["res://Assets/Backgrounds/07_teras_rumah_Ilo_new.png"],
+"method": &"ganti_latar"
+}]
+}
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(32.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [35.1],
+"method": &"jalan_keluar_ruang_tamu"
+}]
+}
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath(".")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(35.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["Ketika Ali, Raib, dan Seli bersiap kembali ke Bumi, sebuah portal gelap muncul. Sosok tinggi dengan aura hijau, Tamus, keluar dari portal dan langsung menyerang mereka.", 3.9],
+"method": &"buka_teras_tamus"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_prolog"]
 _data = {
 &"play_cutscene": SubResource("Animation_prolog")
 }
 
-[node name="Prolog" instance=ExtResource("1_cp")]
-background_path = "res://Assets/Backgrounds/06_rumah_Ilo.jpeg"
+[node name="Prolog" unique_id=800110 instance=ExtResource("1_cp")]
 next_scene_path = "res://Scenes/Cutscenes/konflik_penculikan.tscn"
+background_path = "res://Assets/Backgrounds/06_rumah_ilo_new.png"
 
-[node name="AnimationPlayer" parent="." index="8"]
-libraries = {
-&"": SubResource("AnimationLibrary_prolog")
-}
+[node name="InsetImage" parent="." index="3"]
+layout_mode = 3
+
+[node name="DialogueBox" parent="." index="6"]
+layout_mode = 3
+
+[node name="Bubble" parent="." index="7"]
+layout_mode = 3
+
+[node name="FadeOverlay" parent="." index="8"]
+visible = false
+
+[node name="AnimationPlayer" parent="." index="9"]
+libraries/ = SubResource("AnimationLibrary_prolog")

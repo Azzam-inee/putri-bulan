@@ -145,7 +145,8 @@ _data = {
 }
 
 [node name="KonflikBantuanIlo" instance=ExtResource("1_cp")]
-next_scene_path = "res://Scenes/main.tscn"
+background_path = "res://Assets/Backgrounds/06_rumah_ilo_new.png"
+next_scene_path = "res://level_lebah.tscn"
 
 [node name="AnimationPlayer" parent="." index="8"]
 libraries = {

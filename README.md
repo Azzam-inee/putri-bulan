@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Assets/logo_readme.jpeg" alt="Putri Bulan" width="420">
+  <img src="logo_readme.jpeg" alt="Putri Bulan" width="420">
 </p>
 
 # Putri Bulan
@@ -72,6 +72,7 @@ putri-bulan/
 ├── project.godot                 # Konfigurasi Godot: main scene, input map, dll.
 ├── icon.svg
 ├── README.md
+├── logo_readme.jpeg              # Banner gambar di bagian atas README
 ├── AGENTS.md                     # Panduan arsitektur & konvensi untuk kontributor/AI agent
 ├── .gitignore                    # Mengabaikan .godot/, /android/, dan /Assets/
 │

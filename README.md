@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Assets/logo_readme.jpeg" alt="Putri Bulan" width="420">
+</p>
+
 # Putri Bulan
 
 **Putri Bulan** adalah game 2D Action-Adventure bergaya *pixel art* yang dikembangkan menggunakan **Godot Engine 4.7.2** dengan bahasa **GDScript**. Ceritanya terinspirasi dari dunia serial novel *Bumi* & *Bulan* karya Tere Liye.

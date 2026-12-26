@@ -75,7 +75,7 @@ position = Vector2(28, 518)
 [node name="SeliNPC" parent="." unique_id=1213001474 instance=ExtResource("3_5nchg")]
 position = Vector2(148, 516)
 follow_enabled = false
-default_av_tip = "Kata Av, Tameng Transparan (Tombol 1) bisa menahan serangan mendadak. Ayo kita keluar gerbang ke arah padang baobab!"
+default_av_tip = "Kata Av, Tameng Transparan (Tombol 1) bisa menahan serangan mendadak. Ayo kita keluar gerbang ke arah Peternakan Lebah!"
 
 [node name="CanvasLayer" parent="." unique_id=964961755 instance=ExtResource("4_d6sq8")]
 

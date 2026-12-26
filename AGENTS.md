@@ -37,16 +37,18 @@ Two folders, both at root: `Assets/Cutscenes/<tahap>/` (final illustration PNGs,
 | `Scenes/Cutscenes/konflik_bantuan_ilo.tscn` | 33.6 s, adegan 5 (minta bantuan Ilo). `next_scene_path` → `konflik_perjalanan_tishri.tscn`. |
 | `Scenes/Cutscenes/konflik_perjalanan_tishri.tscn` | 22 s, adegan 6 (kapsul terbang ke Perpustakaan Tishri). `next_scene_path` → `konflik_perpustakaan_tishri.tscn`. |
 | `Scenes/Cutscenes/konflik_perpustakaan_tishri.tscn` | 24 s, adegan 7 (memasuki perpustakaan, diarahkan penjaga). `next_scene_path` → `konflik_pertemuan_av.tscn`. |
+| `Scenes/Cutscenes/konflik_pertemuan_av.tscn` | 27 s, adegan 8 (pertemuan dengan Av di ruangannya). `next_scene_path` → `konflik_peta_penyelamatan.tscn`. |
+| `Scenes/Cutscenes/konflik_peta_penyelamatan.tscn` | 48.3 s, adegan 9 (pengantar sebelum peta, close-up peta dengan rute Kota Ilios → Peternakan Lebah → Wilayah Gorila → Lorong Tikus Bawah Tanah → Persembunyian Tamus, respons setelah peta + perpisahan dengan Ily). `next_scene_path` → `res://level_ilios.tscn` (gameplay Kota Ilios). |
 | `Scenes/Cutscenes/transisi_map.tscn` | 3.5 s transisi map, **tidak** di-instance di mana pun. |
 | `Scenes/portal_transisi.gd` | Skrip `Area2D` pemicu transisi; pasang di scene gameplay. |
 
-Alur: `prolog` → `konflik_penculikan` → `konflik_bantuan_ilo` → `konflik_perjalanan_tishri` → `konflik_perpustakaan_tishri` → `konflik_pertemuan_av` (belum ada) → … → `main`. Tiap scene memakai `cutscene_player.tscn` dan hanya menimpa `next_scene_path` + `libraries` milik `AnimationPlayer` (index node `AnimationPlayer` = **8**; menambah node root menggeser index ini).
+Alur: `prolog` → `konflik_penculikan` → `konflik_bantuan_ilo` → `konflik_perjalanan_tishri` → `konflik_perpustakaan_tishri` → `konflik_pertemuan_av` → `konflik_peta_penyelamatan` → `level_ilios.tscn` (gameplay Kota Ilios). Tiap scene memakai `cutscene_player.tscn` dan hanya menimpa `next_scene_path` + `libraries` milik `AnimationPlayer` (index node `AnimationPlayer` = **8**; menambah node root menggeser index ini).
 
-Node di master: `Background`, `SlideImage`, `CastTemplate` (`PortalEffect`, `AuraEffect`, `CharIlo`, `CharAli`, `CharRaib`, `CharSeli`, `CharTamus`, `BindEffect`), `InsetImage`, `EffectOverlay`, `FlashOverlay`, `DialogueBox/MarginContainer/VBoxContainer/NarrativeText|SkipHint`, `Bubble/Margin/VBox/Nama|Teks`, `FadeOverlay`, `AnimationPlayer`.
+Node di master: `Background`, `SlideImage`, `CastTemplate` (`PortalEffect`, `AuraEffect`, `CharIlo`, `CharAli`, `CharRaib`, `CharSeli`, `CharTamus`, `CharIly`, `CharAv`, `BindEffect`), `InsetImage`, `EffectOverlay`, `FlashOverlay`, `DialogueBox/MarginContainer/VBoxContainer/NarrativeText|SkipHint`, `Bubble/Margin/HBox/SpeakerIcon|VBox/Nama|Teks`, `FadeOverlay`, `AnimationPlayer`.
 
 ### Method publik `cutscene_player.gd`
 
-Export: `next_scene_path: String` (`@export_file("*.tscn")`), `anim_name = "play_cutscene"`, `bisa_di_skip = true`. Cutscene selalu auto-play.
+Export: `next_scene_path: String` (`@export_file("*.tscn")`), `anim_name = "play_cutscene"`, `bisa_di_skip = true`. Cutscene auto-play (mode Auto default; Manual diatur lewat HUD).
 
 | Method | Parameter | Guna |
 |---|---|---|
@@ -56,10 +58,12 @@ Export: `next_scene_path: String` (`@export_file("*.tscn")`), `anim_name = "play
 | `ikat_raib_energi_hijau` | `aktif: bool` | Raib pose `hurt`/`idle` + tint hijau + `BindEffect` menempel. |
 | `tarik_raib_ke_portal` | `durasi_tarik = 0.6, durasi_masuk = 0.8` | Raib+Bind meluncur ke Tamus, lalu Raib/Bind/Tamus/Aura mengecil + memudar. |
 | `kejar_dan_tutup_portal` | `durasi_kejar = 0.9, durasi_tutup = 0.4` | Ali & Seli pose `run` maju, lalu portal menyusut + `FlashOverlay` (220/255 → 0). |
-| `bicara` | `nama: String, teks: String, durasi_ketik = 1.2` | Bubble percakapan di atas kepala pembicara + close-up `1.35x`; hanya berefek saat `CastTemplate` aktif (tanpa cast bubble muncul di tengah atas). |
-| `tutup_bicara` | — | Sembunyikan bubble dan kembalikan skala karakter; otomatis dipanggil `set_slide()`. |
+| `bicara` | `nama: String, teks: String, durasi_ketik = 1.2` | Bubble percakapan di atas kepala pembicara + close-up `1.35x` saat `CastTemplate` aktif; saat `SlideImage` full-screen, bubble muncul di tengah atas dan menampilkan `SpeakerIcon` karakter jika `nama` terdaftar. |
+| `tutup_bicara` | — | Sembunyikan bubble + `SpeakerIcon` dan kembalikan skala karakter; otomatis dipanggil `set_slide()`. |
 
-Tiga helper efek itu hanya jalan saat `CastTemplate` aktif. `pose` yang dikenal: `idle`, `walk`, `run`, `combat`, `hurt`; pose yang filenya tidak ada otomatis di-scan/di-fallback ke `idle` (contoh: `ilo` tak punya `push`). Tiket skip: `ui_accept`/klik kiri → tekanan 1 menuntaskan teks, tekanan 2 pindah scene; animasi habis juga memicu pindah scene.
+Tiga helper efek itu hanya jalan saat `CastTemplate` aktif. `pose` yang dikenal: `idle`, `walk`, `run`, `combat`, `hurt`; pose yang filenya tidak ada otomatis di-scan/di-fallback ke `idle` (contoh: `ilo` tak punya `push`). Tiket input: klik kiri/`ui_accept` menuntaskan ketikan atau melanjutkan mode Manual; `Esc`/`ui_cancel` atau tombol HUD `Lewati >>` langsung skip ke `next_scene_path`; animasi habis tetap auto-advance.
+
+UX pemutar diwarisi semua cutscene: HUD programatik `CutsceneHUD` di pojok kanan atas (`Mode: Auto/Manual`, `Kecepatan: 1x/1.5x/2x`, `Lewati >>`) dibuat di `_ready()` — jangan dijadikan node root `.tscn`. Mode & kecepatan disimpan di static var `_pref_manual`/`_pref_kecepatan`; tahan `Ctrl` atau klik kanan = `3x` sementara. Mode Auto tidak pernah mem-pause `AnimationPlayer` (teks berjalan paralel, `animation_finished` langsung menuntaskan teks lalu pindah scene); hanya Manual yang mem-pause dan menunggu klik. `SkipHint` mengikuti state.
 
 ## Mapping aset terverifikasi
 
@@ -74,8 +78,9 @@ Karakter (`<folder>/<prefix>_<frame>.png`; constant `KARAKTER` di `cutscene_play
 | `ily` | `Assets/Characters/ily` | `idle_0` | `walk_2` | `run_2` | `push_0` | `hurt_0` |
 | `penjaga` | `Assets/Characters/tikus_penjaga` | `idle_0` | `walk_2` | — | — | `hurt_0` |
 | `tamus` | `Assets/Characters/tamus` | `idle_0` | `walk_2` | `run_2` | `cast_0` | `hurt_0` |
+| `av` | `Assets/Characters/av` | `idle_0` | `walk_2` | — | — | `hurt_0` |
 
-Efek (`constant EFEK`): portal `Assets/Effect/skills/tamus_portal/loop_0.png` (96x128), aura `.../tamus_energi_hijau/bola_loop_0.png` (40x32), ikatan `.../tamus_energi_hijau/ikatan_0.png` (64x112), placeholder peta `.../resonansi_matahari/kumpul_5.png` (192x192, matahari). `kurungan_0..5` (112x128) belum dipakai. Ikon skill 32x32 di `Assets/Effect/skills/ikon/`.
+Efek (`constant EFEK`): portal `Assets/Effect/skills/tamus_portal/loop_0.png` (96x128), aura `.../tamus_energi_hijau/bola_loop_0.png` (40x32), ikatan `.../tamus_energi_hijau/ikatan_0.png` (64x112), placeholder peta `.../resonansi_matahari/kumpul_5.png` (192x192, matahari). Map full-screen Adegan 9: `Assets/Effect/skills/map/map.jpeg`. `kurungan_0..5` (112x128) belum dipakai. Ikon skill 32x32 di `Assets/Effect/skills/ikon/`.
 
 ## Aturan teknis
 

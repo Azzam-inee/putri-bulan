@@ -31,7 +31,7 @@ func _on_body_entered(body):
 			},
 			{
 				"name": "Ali",
-				"text": "Tenang, Seli. Jejak portalnya mengarah keluar gerbang kota menuju padang baobab.",
+				"text": "Tenang, Seli. Jejak portalnya mengarah keluar gerbang kota menuju Peternakan Lebah.",
 				"portrait": ali_portrait
 			},
 			{

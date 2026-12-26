@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ecpb4j6pf8cs" path="res://player.tscn" id="2_tfmp1"]
 [ext_resource type="PackedScene" uid="uid://dwgnu0eqk7ueq" path="res://seli_npc.tscn" id="3_5nchg"]
 [ext_resource type="Texture2D" uid="uid://cehdow7abfxnq" path="res://Assets/Characters/player/idle_0.png" id="3_oki1v"]
-[ext_resource type="PackedScene" uid="uid://mt6apa1aoy33" path="res://Scenes/hud.tscn" id="4_d6sq8"]
+[ext_resource type="PackedScene" uid="uid://d1fh40ym6bmc7" path="res://Scenes/hud.tscn" id="4_d6sq8"]
 [ext_resource type="Texture2D" uid="uid://cr0fq0p0mji7f" path="res://Assets/Characters/seli/idle_0.png" id="4_g54x0"]
 [ext_resource type="PackedScene" uid="uid://di4x63r38qg2l" path="res://portal_level.tscn" id="5_q4q3q"]
 
@@ -75,7 +75,7 @@ position = Vector2(28, 518)
 [node name="SeliNPC" parent="." unique_id=1213001474 instance=ExtResource("3_5nchg")]
 position = Vector2(148, 516)
 follow_enabled = false
-default_av_tip = "Kata Av, Tameng Transparan (Tombol 1) bisa menahan serangan mendadak. Ayo kita keluar gerbang ke arah padang baobab!"
+default_av_tip = "Kata Av, Tameng Transparan (Tombol 1) bisa menahan serangan mendadak. Ayo kita keluar gerbang ke arah Peternakan Lebah!"
 
 [node name="CanvasLayer" parent="." unique_id=964961755 instance=ExtResource("4_d6sq8")]
 

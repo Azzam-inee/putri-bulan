@@ -4,7 +4,7 @@
 
 [sub_resource type="Animation" id="Animation_bantuan_ilo"]
 resource_name = "play_cutscene"
-length = 33.6
+length = 50.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -12,10 +12,10 @@ tracks/0/path = NodePath("FadeOverlay:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.9, 32.7, 33.6),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -51,14 +51,14 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0, 11.85, 23.85),
 "transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
-"args": ["res://Assets/Cutscenes/konflik/adegan_5a_lari_ke_rumah_ilo.png", ["ilo", "ali", "seli"], false, "walk"],
-"method": &"slide_track"
+"args": ["idle"],
+"method": &"siapkan_ruang_tamu_bantuan"
 }, {
-"args": ["res://Assets/Cutscenes/konflik/adegan_5b_cerita_ke_ilo.png", ["ilo", "ali", "seli"], false, "idle"],
-"method": &"slide_track"
+"args": ["idle"],
+"method": &"siapkan_ruang_tamu_bantuan"
 }, {
-"args": ["res://Assets/Cutscenes/konflik/adegan_5c_petunjuk_klan_matahari.png", ["ilo", "ali", "seli"], false, "idle"],
-"method": &"slide_track"
+"args": ["idle"],
+"method": &"siapkan_ruang_tamu_bantuan"
 }]
 }
 tracks/4/type = "method"
@@ -68,20 +68,6 @@ tracks/4/path = NodePath(".")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0.3),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [0.85],
-"method": &"masuk_tergesa_ke_ilo"
-}]
-}
-tracks/5/type = "method"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath(".")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
 "times": PackedFloat32Array(17.7, 20.4),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
@@ -92,13 +78,13 @@ tracks/5/keys = {
 "method": &"animasi_cerita_tergesa"
 }]
 }
-tracks/6/type = "method"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath(".")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
 "times": PackedFloat32Array(0.6, 12.15, 24.15),
 "transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
@@ -112,15 +98,15 @@ tracks/6/keys = {
 "method": &"tampilkan_teks"
 }]
 }
-tracks/7/type = "method"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath(".")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(6.6, 8.7, 17.85, 20.55, 30.15),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(6.6, 8.7, 17.85, 20.55, 30.15, 32.55, 38.2, 43.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "values": [{
 "args": ["seli", "Ilo! Terjadi sesuatu yang buruk!", 1.5],
 "method": &"bicara"
@@ -136,6 +122,29 @@ tracks/7/keys = {
 }, {
 "args": ["ilo", "Aura hijau itu... Tamus membawa Raib ke Klan Matahari!", 1.95],
 "method": &"bicara"
+}, {
+"args": ["ilo", "Kalian harus segera menemui Av di Perpustakaan Kota Tishri. Dia kepala perpustakaan yang paling tahu tentang Tamus dan portal antarklan. Ily akan mengantar kalian ke sana.", 5.2],
+"method": &"bicara"
+}, {
+"args": ["ily", "Tenang saja, Ayah! Aku sudah menyiapkan kapsul terbang di garasi. Ayo, Ali, Seli—kita berangkat ke Kota Tishri sekarang sebelum jejak Raib menghilang!", 4.8],
+"method": &"bicara"
+}, {
+"args": ["seli", "Terima kasih, Ily! Ayo cepat, kita harus segera menyelamatkan Raib!", 2.2],
+"method": &"bicara"
+}]
+}
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(46.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"berangkat_ke_garasi_kapsul"
 }]
 }
 
@@ -145,7 +154,8 @@ _data = {
 }
 
 [node name="KonflikBantuanIlo" instance=ExtResource("1_cp")]
-next_scene_path = "res://Scenes/main.tscn"
+background_path = "res://Assets/Backgrounds/06_rumah_ilo_new.png"
+next_scene_path = "res://Scenes/Cutscenes/konflik_perjalanan_tishri.tscn"
 
 [node name="AnimationPlayer" parent="." index="8"]
 libraries = {

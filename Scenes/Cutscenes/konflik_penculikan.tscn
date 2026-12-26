@@ -12,10 +12,10 @@ tracks/0/path = NodePath("FadeOverlay:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.9, 29.7, 30.6),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -122,8 +122,8 @@ tracks/7/path = NodePath(".")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(5.55, 7.8, 16.35, 25.8, 27.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(5.55, 7.8, 16.35),
+"transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
 "args": ["tamus", "Raib, kau akan ikut denganku.", 1.5],
 "method": &"bicara"
@@ -132,12 +132,6 @@ tracks/7/keys = {
 "method": &"bicara"
 }, {
 "args": ["ali", "Raib, jangan!", 1.2],
-"method": &"bicara"
-}, {
-"args": ["seli", "Portalnya hilang... Raib sudah dibawa pergi.", 1.65],
-"method": &"bicara"
-}, {
-"args": ["ali", "Kita harus kembali ke rumah Ilo. Kita butuh bantuannya.", 1.8],
 "method": &"bicara"
 }]
 }
@@ -148,6 +142,7 @@ _data = {
 }
 
 [node name="KonflikPenculikan" instance=ExtResource("1_cp")]
+background_path = "res://Assets/Backgrounds/07_teras_rumah_Ilo_new.png"
 next_scene_path = "res://Scenes/Cutscenes/konflik_bantuan_ilo.tscn"
 
 [node name="AnimationPlayer" parent="." index="8"]

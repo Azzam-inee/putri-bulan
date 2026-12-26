@@ -1,0 +1,119 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Cutscenes/cutscene_player.tscn" id="1_cp"]
+
+[sub_resource type="Animation" id="Animation_pertemuan_av"]
+resource_name = "play_cutscene"
+length = 27.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeOverlay:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8, 26, 27),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["", ["av", "ali", "seli", "ily"], false, "idle"],
+"method": &"slide_track"
+}]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.5, 14.4, 23.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": ["Di ruangan yang penuh rak buku itu, Av menyambut kedatangan mereka. Wajahnya tampak seperti pria berusia sekitar lima puluh tahun, namun usianya sebenarnya telah mencapai 190 tahun.", 3.0],
+"method": &"tampilkan_teks"
+}, {
+"args": ["Av memancarkan aura putih lembut. Perlahan ia membuka peta kuno Klan Matahari, memperlihatkan wilayah dan lorong kuno di bawahnya.", 3.0],
+"method": &"tampilkan_teks"
+}, {
+"args": ["Kini mereka memiliki petunjuk yang jelas. Ali, Seli, dan Ily harus segera menuju Klan Matahari untuk menyelamatkan Raib.", 3.0],
+"method": &"tampilkan_teks"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(4.2, 6.4, 8.8, 11.2, 17.4, 20.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"values": [{
+"args": ["av", "Selamat datang di ruanganku. Aku Av, penjaga pengetahuan Kota Tishri.", 1.8],
+"method": &"bicara"
+}, {
+"args": ["ali", "Av, Raib diculik oleh Tamus. Ia diseret masuk ke portal gelap di depan rumah Ilo.", 2.0],
+"method": &"bicara"
+}, {
+"args": ["seli", "Portal itu langsung tertutup. Kami tidak tahu ke mana Tamus membawanya.", 1.8],
+"method": &"bicara"
+}, {
+"args": ["av", "Tenanglah. Aku akan mencoba melihat jejak yang ditinggalkan portal itu.", 1.9],
+"method": &"bicara"
+}, {
+"args": ["av", "Klan Matahari... Tamus kemungkinan membawa Raib ke sana, ke sebuah lorong kuno di bawah wilayah Klan Matahari.", 2.1],
+"method": &"bicara"
+}, {
+"args": ["ali", "Terima kasih, Av. Kami akan segera menuju Klan Matahari.", 1.7],
+"method": &"bicara"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(13.6, 14, 23, 25.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"tutup_bicara"
+}, {
+"args": [true],
+"method": &"buka_peta_matahari"
+}, {
+"args": [],
+"method": &"tutup_bicara"
+}, {
+"args": [false],
+"method": &"buka_peta_matahari"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pertemuan_av"]
+_data = {
+&"play_cutscene": SubResource("Animation_pertemuan_av")
+}
+
+[node name="KonflikPertemuanAv" instance=ExtResource("1_cp")]
+next_scene_path = "res://Scenes/Cutscenes/konflik_peta_penyelamatan.tscn"
+background_path = "res://Assets/Backgrounds/10_ruangan_Av_perpustkaan_kota_Tishri.jpeg"
+
+[node name="AnimationPlayer" parent="." index="8"]
+libraries = {
+&"": SubResource("AnimationLibrary_pertemuan_av")
+}

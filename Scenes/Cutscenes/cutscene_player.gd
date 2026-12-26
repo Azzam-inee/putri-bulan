@@ -9,6 +9,13 @@ signal dialog_dikonfirmasi
 # Matikan untuk mengatur posisi & flip_h karakter sendiri lewat drag di editor 2D.
 @export var susun_otomatis: bool = true
 
+# Preferensi pemutar bertahan antar scene cutscene selama sesi berjalan.
+static var _pref_manual: bool = false
+static var _pref_kecepatan: int = 0
+const KECEPATAN_PILIHAN := [1.0, 1.5, 2.0]
+const LABEL_KECEPATAN := ["1x", "1.5x", "2x"]
+const KECEPATAN_TAHAN := 3.0
+
 # Tata letak template cast: viewport 1152x648 (lihat project.godot), DialogueBox 140px.
 const TENGAH_LAYAR := Vector2(576, 324)
 const DASAR_KARAKTER := 500.0
@@ -59,10 +66,8 @@ const LEBAR_BUBBLE := 400.0
 const TINGGI_BUBBLE := 110.0
 const SKALA_CLOSEUP := 1.35
 # Kecepatan baca yang dipakai bersama oleh narasi dan bubble percakapan.
-const DETIK_PER_KARAKTER := 0.04
-const DURASI_KETIK_MIN := 0.5
-const JEDA_NARASI_MIN := 2.2
-const DETIK_JEDA_NARASI_PER_KARAKTER := 0.05
+const DETIK_PER_KARAKTER := 0.012
+const DURASI_KETIK_MIN := 0.3
 const COOLDOWN_INPUT := 0.15
 # Adegan 6 (garasi kapsul Ilo): PNG kapsul 2048x2048, skala 0.20 -> bodi ±350x170 px.
 const SKALA_KAPSUL := 0.20  # PNG 2048 -> 409.6 px sebelum skala node
@@ -108,8 +113,8 @@ const TIKUNGAN_LORONG := {
 # Adegan 7 (Perpustakaan Kota Tishri): semua nilai adalah titik kaki di viewport.
 # Rombongan berada di lantai depan pagar kanan dan menghadap kiri; penjaga duduk di balik meja kiri.
 const POSISI_PERPUSTAKAAN_TISHRI := {
-	"penjaga": Vector2(158, 502),
-	"penjaga_perpus": Vector2(158, 532),
+	"penjaga": Vector2(158, 539),
+	"penjaga_perpus": Vector2(158, 539),
 	"ily": Vector2(355, 547),
 	"ali": Vector2(415, 539),
 	"seli": Vector2(475, 535),
@@ -125,6 +130,15 @@ const TUJUAN_LORONG_PERPUS_TAHAP_2 := {
 	"seli": Vector2(195, 420),
 }
 const DAFTAR_LORONG_PERPUSTAKAAN := ["ily", "ali", "seli"]
+const SKALA_PERPUSTAKAAN_TISHRI := 1.5
+# Adegan 8 (ruang Av): titik kaki di viewport; Av di kanan menghadap rombongan di kiri.
+const POSISI_RUANG_AV := {
+	"av": Vector2(760, 605),
+	"ily": Vector2(330, 605),
+	"ali": Vector2(400, 602),
+	"seli": Vector2(465, 602),
+}
+const SKALA_RUANG_AV := 2.25
 
 const PETA_MATAHARI := "res://Assets/Cutscenes/prolog/adegan_2_peta_matahari.png"
 
@@ -138,6 +152,7 @@ const KARAKTER := {
 	"penjaga": {"folder": "res://Assets/Characters/penjaga_perpus", "idle": "penjaga_perpus_idle", "walk": "penjaga_perpus_walk", "hurt": "penjaga_perpus_hurt"},
 	"penjaga_perpus": {"folder": "res://Assets/Characters/penjaga_perpus", "idle": "penjaga_perpus_idle", "walk": "penjaga_perpus_walk", "hurt": "penjaga_perpus_hurt"},
 	"tamus": {"folder": "res://Assets/Characters/tamus", "idle": "idle", "walk": "walk", "run": "run", "combat": "cast", "hurt": "hurt"},
+	"av": {"folder": "res://Assets/Characters/av", "idle": "idle", "walk": "walk", "hurt": "hurt"},
 }
 const EFEK := {
 	"portal": "res://Assets/Effect/skills/tamus_portal/loop_0.png",
@@ -158,9 +173,11 @@ const EFEK := {
 @onready var dialogue_box: PanelContainer = $DialogueBox
 @onready var inset_image: TextureRect = $InsetImage
 @onready var narrative_text: RichTextLabel = $DialogueBox/MarginContainer/VBoxContainer/NarrativeText
+@onready var skip_hint: Label = $DialogueBox/MarginContainer/VBoxContainer/SkipHint
 @onready var bubble: PanelContainer = $Bubble
-@onready var bubble_nama: Label = $Bubble/Margin/VBox/Nama
-@onready var bubble_teks: RichTextLabel = $Bubble/Margin/VBox/Teks
+@onready var bubble_nama: Label = $Bubble/Margin/HBox/VBox/Nama
+@onready var bubble_teks: RichTextLabel = $Bubble/Margin/HBox/VBox/Teks
+@onready var speaker_icon: TextureRect = $Bubble/Margin/HBox/SpeakerIcon
 @onready var penjaga_perpus_clip: Control = $CastTemplate/Cast/PenjagaClip
 @onready var karakter := {
 	"ilo": $CastTemplate/Cast/CharIlo,
@@ -171,6 +188,7 @@ const EFEK := {
 	"penjaga": $CastTemplate/Cast/PenjagaClip/CharPenjaga,
 	"penjaga_perpus": $CastTemplate/Cast/PenjagaClip/CharPenjaga,
 	"tamus": $CastTemplate/Cast/CharTamus,
+	"av": $CastTemplate/Cast/CharAv,
 }
 
 var _tween_teks: Tween
@@ -179,13 +197,21 @@ var _tween_bicara: Tween
 var _tween_bubble_teks: Tween
 var _selesai := false
 var _menunggu_dialog := false
+var _konfirmasi_dialog := false
 var _narasi_sedang_diketik := false
 var _bubble_sedang_diketik := false
 var _auto_narasi_menunggu := false
 var _auto_bubble_menunggu := false
+var _menunggu_manual := false
 var _cooldown_input := 0.0
+var _kecepatan_aktif := 1.0
+var _hud: HBoxContainer
+var _tombol_mode: Button
+var _tombol_kecepatan: Button
+var _tombol_lewati: Button
 var _posisi_default := {}
 var _flip_default := {}
+var _skala_dasar := 1.0
 
 
 func _ready() -> void:
@@ -198,7 +224,11 @@ func _ready() -> void:
 	for nama in karakter:
 		_posisi_default[nama] = karakter[nama].position
 		_flip_default[nama] = karakter[nama].flip_h
+	_pref_kecepatan = clampi(_pref_kecepatan, 0, KECEPATAN_PILIHAN.size() - 1)
+	_bangun_hud()
 	set_slide("", ["ali", "raib", "seli"], false, "idle")
+	_terapkan_kecepatan()
+	_perbarui_skip_hint()
 
 	var player := get_node_or_null("AnimationPlayer") as AnimationPlayer
 	if player == null:
@@ -211,6 +241,144 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _cooldown_input > 0.0:
 		_cooldown_input = maxf(0.0, _cooldown_input - delta)
+	var kecepatan := _kecepatan_efektif()
+	if not is_equal_approx(kecepatan, _kecepatan_aktif):
+		_terapkan_kecepatan()
+
+
+# ==========================================
+# HUD CUTSCENE (dibuat terprogram, bukan node scene)
+# ==========================================
+func _bangun_hud() -> void:
+	_hud = HBoxContainer.new()
+	_hud.name = "CutsceneHUD"
+	_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hud.add_theme_constant_override("separation", 6)
+	add_child(_hud)
+	_hud.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_hud.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_hud.offset_right = -14.0
+	_hud.offset_left = -14.0
+	_hud.offset_top = 14.0
+	_hud.offset_bottom = 14.0
+
+	_tombol_mode = _buat_tombol_hud("")
+	_tombol_mode.pressed.connect(_toggle_mode)
+	_hud.add_child(_tombol_mode)
+
+	_tombol_kecepatan = _buat_tombol_hud("")
+	_tombol_kecepatan.pressed.connect(_ganti_kecepatan)
+	_hud.add_child(_tombol_kecepatan)
+
+	_tombol_lewati = _buat_tombol_hud("Lewati >>")
+	_tombol_lewati.pressed.connect(_lewati_scene)
+	_hud.add_child(_tombol_lewati)
+	_perbarui_hud()
+
+
+func _buat_tombol_hud(teks: String) -> Button:
+	var tombol := Button.new()
+	tombol.text = teks
+	tombol.focus_mode = Control.FOCUS_NONE
+	tombol.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	tombol.add_theme_font_size_override("font_size", 13)
+	tombol.add_theme_color_override("font_color", Color(0.92, 0.96, 0.94))
+	tombol.add_theme_color_override("font_hover_color", Color.WHITE)
+	for state in ["normal", "hover", "pressed"]:
+		var kotak := StyleBoxFlat.new()
+		kotak.bg_color = {
+			"normal": Color(0.06, 0.09, 0.11, 0.72),
+			"hover": Color(0.10, 0.16, 0.18, 0.86),
+			"pressed": Color(0.14, 0.22, 0.24, 0.92),
+		}[state]
+		kotak.set_corner_radius_all(4)
+		kotak.content_margin_left = 10
+		kotak.content_margin_right = 10
+		kotak.content_margin_top = 5
+		kotak.content_margin_bottom = 5
+		tombol.add_theme_stylebox_override(state, kotak)
+	return tombol
+
+
+func _perbarui_hud() -> void:
+	if _tombol_mode == null:
+		return
+	_tombol_mode.text = "Mode: %s" % ("Manual" if _pref_manual else "Auto")
+	var indeks := clampi(_pref_kecepatan, 0, KECEPATAN_PILIHAN.size() - 1)
+	_tombol_kecepatan.text = "Kecepatan: %s" % LABEL_KECEPATAN[indeks]
+	_tombol_lewati.disabled = not bisa_di_skip
+
+
+func _perbarui_skip_hint() -> void:
+	if skip_hint == null:
+		return
+	if _narasi_sedang_diketik or _bubble_sedang_diketik:
+		skip_hint.text = "Spasi / Klik: Percepat teks"
+	elif _menunggu_manual or (_menunggu_dialog and _pref_manual):
+		skip_hint.text = "▼ Klik / Spasi untuk lanjut"
+	else:
+		skip_hint.text = "Esc / Lewati >>: Lewati cutscene"
+
+
+func _toggle_mode() -> void:
+	_pref_manual = not _pref_manual
+	_perbarui_hud()
+	if not _pref_manual:
+		if not _selesai and (_menunggu_manual or _auto_narasi_menunggu or _auto_bubble_menunggu):
+			_lanjutkan_timeline_otomatis()
+	elif not _selesai:
+		var anim := get_node_or_null("AnimationPlayer") as AnimationPlayer
+		if anim and anim.is_playing():
+			if _narasi_sedang_diketik and not _auto_narasi_menunggu:
+				_auto_narasi_menunggu = true
+				anim.pause()
+				_tunggu_auto_narasi(anim)
+			elif _bubble_sedang_diketik and not _auto_bubble_menunggu and not _menunggu_dialog:
+				_auto_bubble_menunggu = true
+				anim.pause()
+				_tunggu_auto_bubble(anim)
+	_perbarui_skip_hint()
+
+
+func _ganti_kecepatan() -> void:
+	_pref_kecepatan = (_pref_kecepatan + 1) % KECEPATAN_PILIHAN.size()
+	_terapkan_kecepatan()
+	_perbarui_hud()
+
+
+func _kecepatan_efektif() -> float:
+	if Input.is_key_pressed(KEY_CTRL) or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+		return KECEPATAN_TAHAN
+	return float(KECEPATAN_PILIHAN[clampi(_pref_kecepatan, 0, KECEPATAN_PILIHAN.size() - 1)])
+
+
+func _terapkan_kecepatan() -> void:
+	_kecepatan_aktif = _kecepatan_efektif()
+	var anim := get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if anim:
+		anim.speed_scale = _kecepatan_aktif
+	if _tween_teks and _tween_teks.is_valid():
+		_tween_teks.set_speed_scale(_kecepatan_aktif)
+	if _tween_bubble_teks and _tween_bubble_teks.is_valid():
+		_tween_bubble_teks.set_speed_scale(_kecepatan_aktif)
+
+
+func _lewati_scene() -> void:
+	if not bisa_di_skip or _selesai:
+		return
+	if next_scene_path.is_empty() or not ResourceLoader.exists(next_scene_path):
+		return
+	_reset_state_ketik()
+	_hapus_tween_adegan()
+	tutup_bicara()
+	_pindah_scene()
+
+
+func _pindah_scene() -> void:
+	if _selesai or next_scene_path.is_empty() or not ResourceLoader.exists(next_scene_path):
+		return
+	_selesai = true
+	get_tree().call_deferred("change_scene_to_file", next_scene_path)
 
 
 # Dipanggil lewat Call Method Track AnimationPlayer (argumen track selalu Array tanpa tipe).
@@ -222,7 +390,11 @@ func slide_track(image_path: String, chars: Array = [], show_portal: bool = fals
 
 
 func set_slide(image_path: String, fallback_chars: Array[String] = [], show_portal: bool = false, pose: String = "idle") -> void:
+	var perlu_lanjut: bool = _auto_narasi_menunggu or _auto_bubble_menunggu or _menunggu_manual
+	_reset_state_ketik()
 	_reset_efek()
+	if perlu_lanjut and not _selesai:
+		_lanjutkan_timeline_otomatis()
 
 	if ResourceLoader.exists(image_path):
 		slide_image.texture = load(image_path)
@@ -248,20 +420,24 @@ func tampilkan_teks(teks: String, _durasi_ketik: float = -1.0) -> void:
 	narrative_text.text = teks
 	narrative_text.visible_ratio = 0.0
 	if teks == "":
+		_perbarui_skip_hint()
 		return
 	var duration := maxf(DURASI_KETIK_MIN, teks.length() * DETIK_PER_KARAKTER)
 	_narasi_sedang_diketik = true
 	_tween_teks = create_tween()
+	_tween_teks.set_speed_scale(_kecepatan_efektif())
 	_tween_teks.tween_property(narrative_text, "visible_ratio", 1.0, duration)
 	_tween_teks.tween_callback(_selesai_ketik_narasi)
 	var anim := get_node_or_null("AnimationPlayer") as AnimationPlayer
-	if anim and anim.is_playing():
+	if _pref_manual and anim and anim.is_playing() and not _selesai:
 		_auto_narasi_menunggu = true
 		anim.pause()
-		_tunggu_auto_narasi(teks, anim)
+		_tunggu_auto_narasi(anim)
+	_perbarui_skip_hint()
 
 
 func _susun_cast(daftar: Array[String], show_portal: bool, pose: String) -> void:
+	_skala_dasar = 1.0
 	var tampil: Array[TextureRect] = []
 	for nama in daftar:
 		var node: TextureRect = karakter.get(nama)
@@ -291,15 +467,28 @@ func _susun_cast(daftar: Array[String], show_portal: bool, pose: String) -> void
 				node.position = POSISI_RUANG_TAMU[nama]
 				node.flip_h = nama != "ilo"
 		elif daftar == ["ily", "ali", "seli", "penjaga"] or daftar == ["penjaga", "ily", "ali", "seli"] or daftar == ["penjaga", "ali", "seli", "ily"] or daftar == ["ali", "seli", "ily", "penjaga"]:
+			_skala_dasar = SKALA_PERPUSTAKAAN_TISHRI
 			karakter["ily"].get_parent().y_sort_enabled = true
-			penjaga_perpus_clip.clip_contents = true
+			penjaga_perpus_clip.clip_contents = false  # kaki penjaga jangan terpotong batas clip
 			for nama in POSISI_PERPUSTAKAAN_TISHRI:
 				if karakter.has(nama) and daftar.has(nama):
 					var node: TextureRect = karakter[nama]
 					var logis: Vector2 = POSISI_PERPUSTAKAAN_TISHRI[nama]
 					# Konversi Y logis ke posisi top-left TextureRect (kaki di Y logis)
 					node.position = Vector2(logis.x - node.size.x * 0.5, logis.y - node.size.y)
+					node.pivot_offset = Vector2(node.size.x * 0.5, node.size.y)
+					node.scale = Vector2.ONE * SKALA_PERPUSTAKAAN_TISHRI
 					node.flip_h = nama in ["ali", "seli", "ily"]  # Rombongan menghadap kiri ke penjaga
+		elif daftar == ["av", "ali", "seli", "ily"] or daftar == ["av", "ily", "ali", "seli"]:
+			_skala_dasar = SKALA_RUANG_AV
+			for nama in POSISI_RUANG_AV:
+				if karakter.has(nama) and daftar.has(nama):
+					var node: TextureRect = karakter[nama]
+					var logis: Vector2 = POSISI_RUANG_AV[nama]
+					node.position = Vector2(logis.x - node.size.x * 0.5, logis.y - node.size.y)
+					node.pivot_offset = Vector2(node.size.x * 0.5, node.size.y)
+					node.scale = Vector2.ONE * SKALA_RUANG_AV
+					node.flip_h = nama == "av"
 		elif lineup_teras:
 			# Ali/Seli/Raib menghadap kanan ke Tamus; Tamus menghadap kiri ke mereka.
 			for nama in POSISI_TERAS_TAMUS:
@@ -474,6 +663,7 @@ func _reset_efek() -> void:
 		node.modulate = Color.WHITE
 	aura_effect.scale = Vector2.ONE
 	aura_effect.modulate = Color(1, 1, 1, 0.6)  # sama dengan default AuraEffect di scene
+	aura_effect.visible = false
 	bind_effect.visible = false
 	capsule.visible = false
 	flash_overlay.color.a = 0.0
@@ -632,10 +822,8 @@ func adegan_kapsul_tishri(narasi: String = "", durasi_narasi: float = 4.0) -> vo
 	for nama in DAFTAR_KAPSUL:
 		_ganti_pose(karakter[nama], nama, "idle")
 
-	# Tunggu pemain: klik pertama menuntaskan ketikan narasi, klik berikutnya lanjut boarding.
-	_menunggu_dialog = true
-	await dialog_dikonfirmasi
-	_menunggu_dialog = false
+	# Auto lanjut setelah narasi selesai diketik; Manual menunggu konfirmasi pemain.
+	await _tunggu_dialog()
 
 	# Tahap 2: boarding ke titik pintu/tengah kapsul, di depan kapsul (z_index 1).
 	dialogue_box.visible = false
@@ -780,7 +968,7 @@ func masuk_lorong_perpustakaan() -> void:
 	for nama in DAFTAR_LORONG_PERPUSTAKAAN:
 		var node: TextureRect = karakter[nama]
 		node.visible = true
-		node.scale = Vector2.ONE
+		node.scale = Vector2.ONE * SKALA_PERPUSTAKAAN_TISHRI
 		node.modulate = Color.WHITE
 		_ganti_pose(node, nama, "idle")
 		node.flip_h = true  # berjalan ke kiri, menuju bukaan lorong
@@ -805,7 +993,7 @@ func masuk_lorong_perpustakaan() -> void:
 		var node: TextureRect = karakter[nama]
 		var tujuan: Vector2 = TUJUAN_LORONG_PERPUS_TAHAP_2[nama]
 		_tween_adegan.tween_property(node, "position", Vector2(tujuan.x - node.size.x * 0.5, tujuan.y - node.size.y), 1.0)
-		_tween_adegan.tween_property(node, "scale", Vector2(0.8, 0.8), 1.0)
+		_tween_adegan.tween_property(node, "scale", Vector2.ONE * 0.8 * SKALA_PERPUSTAKAAN_TISHRI, 1.0)
 		_tween_adegan.tween_property(node, "modulate:a", 0.0, 1.0)
 	await _tween_adegan.finished
 	_tween_adegan = null
@@ -813,7 +1001,7 @@ func masuk_lorong_perpustakaan() -> void:
 	for nama in DAFTAR_LORONG_PERPUSTAKAAN:
 		var node: TextureRect = karakter[nama]
 		node.visible = false
-		node.scale = Vector2.ONE
+		node.scale = Vector2.ONE * SKALA_PERPUSTAKAAN_TISHRI
 		node.modulate = Color.WHITE
 
 	# Fade-out setelah rombongan menghilang, lalu lanjut ke ruangan Av.
@@ -824,52 +1012,107 @@ func masuk_lorong_perpustakaan() -> void:
 	await _tween_adegan.finished
 	_tween_adegan = null
 	for nama in DAFTAR_LORONG_PERPUSTAKAAN:
-		karakter[nama].scale = Vector2.ONE
+		karakter[nama].scale = Vector2.ONE * SKALA_PERPUSTAKAAN_TISHRI
 		karakter[nama].modulate.a = 1.0
 	penjaga_perpus_clip.clip_contents = false
 	if next_scene_path != "" and ResourceLoader.exists(next_scene_path):
 		get_tree().call_deferred("change_scene_to_file", next_scene_path)
 
 
+# Adegan 8: aura putih lembut di sekitar Av + peta kuno Klan Matahari di InsetImage.
+func buka_peta_matahari(aktif: bool) -> void:
+	if not cast_template.visible:
+		return
+	inset_image.modulate.a = 0.9 if aktif else 0.0
+	var av: TextureRect = karakter.get("av")
+	aura_effect.visible = aktif and av != null and av.visible
+	if not aura_effect.visible:
+		return
+	var tex: Texture2D = load(EFEK["matahari"])
+	aura_effect.texture = tex
+	aura_effect.size = tex.get_size()
+	var pusat_av := av.position + Vector2(av.size.x * 0.5, av.size.y) - Vector2(0, av.size.y * 0.5 * av.scale.y)
+	aura_effect.position = pusat_av - aura_effect.size * 0.5
+	aura_effect.modulate = Color(1, 1, 1, 0.4)
+
+
 func _tunggu_dialog() -> void:
 	_menunggu_dialog = true
-	await dialog_dikonfirmasi
+	_konfirmasi_dialog = false
+	_mulai_cooldown_input()
+	_perbarui_skip_hint()
+	while is_inside_tree() and not _konfirmasi_dialog:
+		if not _pref_manual and not _narasi_sedang_diketik and not _bubble_sedang_diketik:
+			break
+		await get_tree().process_frame
+	_menunggu_dialog = false
+	_konfirmasi_dialog = false
+	_perbarui_skip_hint()
 
 
-func _durasi_jeda_narasi(teks: String) -> float:
-	return maxf(JEDA_NARASI_MIN, teks.length() * DETIK_JEDA_NARASI_PER_KARAKTER)
-
-
-func _tunggu_auto_narasi(teks: String, anim: AnimationPlayer) -> void:
+func _tunggu_auto_narasi(anim: AnimationPlayer) -> void:
+	# Jeda baca sudah disediakan jarak antar-track; cukup tunggu ketikan selesai.
 	while _narasi_sedang_diketik and is_inside_tree():
 		await get_tree().process_frame
-	if not _auto_narasi_menunggu:
+	if not _auto_narasi_menunggu or not is_inside_tree():
 		return
-	await get_tree().create_timer(maxf(2.2, teks.length() * 0.05)).timeout
-	if _auto_narasi_menunggu:
-		_auto_narasi_menunggu = false
-		if is_instance_valid(anim):
-			anim.play()
+	if _pref_manual:
+		_menunggu_manual = true
+		_perbarui_skip_hint()
+		while _auto_narasi_menunggu and _pref_manual and is_inside_tree():
+			await get_tree().process_frame
+		if not _auto_narasi_menunggu:
+			return
+		_menunggu_manual = false
+	_auto_narasi_menunggu = false
+	_perbarui_skip_hint()
+	if is_instance_valid(anim):
+		anim.play()
 
 
-func _tunggu_auto_bubble(teks: String, anim: AnimationPlayer) -> void:
+func _tunggu_auto_bubble(anim: AnimationPlayer) -> void:
 	while _bubble_sedang_diketik and is_inside_tree():
 		await get_tree().process_frame
-	if not _auto_bubble_menunggu:
+	if not _auto_bubble_menunggu or not is_inside_tree():
 		return
-	await get_tree().create_timer(maxf(2.2, teks.length() * 0.05)).timeout
-	if _auto_bubble_menunggu:
-		_auto_bubble_menunggu = false
-		if is_instance_valid(anim):
-			anim.play()
+	if _pref_manual:
+		_menunggu_manual = true
+		_perbarui_skip_hint()
+		while _auto_bubble_menunggu and _pref_manual and is_inside_tree():
+			await get_tree().process_frame
+		if not _auto_bubble_menunggu:
+			return
+		_menunggu_manual = false
+	_auto_bubble_menunggu = false
+	_perbarui_skip_hint()
+	if is_instance_valid(anim):
+		anim.play()
 
 
 func _lanjutkan_timeline_otomatis() -> void:
 	_auto_narasi_menunggu = false
 	_auto_bubble_menunggu = false
+	_menunggu_manual = false
+	_perbarui_skip_hint()
 	var anim := get_node_or_null("AnimationPlayer") as AnimationPlayer
 	if anim and not anim.is_playing():
 		anim.play()
+
+
+func _reset_state_ketik() -> void:
+	if _tween_teks and _tween_teks.is_valid():
+		_tween_teks.kill()
+	_tween_teks = null
+	if _tween_bubble_teks and _tween_bubble_teks.is_valid():
+		_tween_bubble_teks.kill()
+	_tween_bubble_teks = null
+	_narasi_sedang_diketik = false
+	_bubble_sedang_diketik = false
+	_auto_narasi_menunggu = false
+	_auto_bubble_menunggu = false
+	_menunggu_manual = false
+	_konfirmasi_dialog = false
+	_perbarui_skip_hint()
 
 
 func _mulai_cooldown_input() -> void:
@@ -881,12 +1124,14 @@ func _hentikan_ketik_narasi() -> void:
 		_tween_teks.kill()
 	_tween_teks = null
 	_narasi_sedang_diketik = false
+	_perbarui_skip_hint()
 
 
 func _selesai_ketik_narasi() -> void:
 	_narasi_sedang_diketik = false
 	_tween_teks = null
 	_mulai_cooldown_input()
+	_perbarui_skip_hint()
 
 
 func _selesaikan_ketik_bubble() -> void:
@@ -897,6 +1142,7 @@ func _selesaikan_ketik_bubble() -> void:
 	bubble.modulate.a = 1.0
 	bubble_teks.visible_ratio = 1.0
 	_mulai_cooldown_input()
+	_perbarui_skip_hint()
 
 
 func _nyalakan_flash() -> void:
@@ -928,16 +1174,27 @@ func bicara(nama: String, teks: String, _durasi_ketik: float = -1.0) -> void:
 		_tween_bubble_teks.kill()
 	_tween_bubble_teks = null
 	_bubble_sedang_diketik = false
-	var node: TextureRect = karakter.get(nama)
+	var kunci := nama.to_lower()
+	var node: TextureRect = karakter.get(kunci)
 	var di_panggung: bool = cast_template.visible and node != null and node.visible
+	if not cast_template.visible:
+		var path_icon := _path_karakter(kunci, "idle")
+		speaker_icon.visible = path_icon != ""
+		if speaker_icon.visible:
+			speaker_icon.texture = load(path_icon)
+	else:
+		speaker_icon.visible = false
 	if di_panggung:
 		_sorot(node)
 		var lebar_bubble: float = bubble.size.x if bubble.size.x > 0.0 else LEBAR_BUBBLE
 		var tinggi_bubble: float = bubble.size.y if bubble.size.y > 0.0 else TINGGI_BUBBLE
 		var pusat_x := node.position.x + node.size.x * 0.5
+		# Atas visual ikut skala close-up (pivot di kaki), agar bubble tidak menutupi kepala.
+		var skala_puncak := maxf(node.scale.y, _skala_dasar * SKALA_CLOSEUP)
+		var atas_visual := node.position.y + node.pivot_offset.y * (1.0 - skala_puncak)
 		bubble.position = Vector2(
 			clampf(pusat_x - lebar_bubble * 0.5, 24.0, TENGAH_LAYAR.x * 2.0 - lebar_bubble - 24.0),
-			clampf(node.position.y - tinggi_bubble - 18.0, 10.0, 260.0)
+			clampf(atas_visual - tinggi_bubble - 18.0, 10.0, 260.0)
 		)
 	else:
 		var lebar_bubble: float = bubble.size.x if bubble.size.x > 0.0 else LEBAR_BUBBLE
@@ -951,25 +1208,32 @@ func bicara(nama: String, teks: String, _durasi_ketik: float = -1.0) -> void:
 	var duration := maxf(DURASI_KETIK_MIN, teks.length() * DETIK_PER_KARAKTER)
 	_bubble_sedang_diketik = true
 	_tween_bubble_teks = create_tween()
+	_tween_bubble_teks.set_speed_scale(_kecepatan_efektif())
 	_tween_bubble_teks.tween_property(bubble, "modulate:a", 1.0, 0.15)
 	_tween_bubble_teks.tween_property(bubble_teks, "visible_ratio", 1.0, duration)
 	_tween_bubble_teks.tween_callback(_selesai_ketik_bubble)
 	var anim := get_node_or_null("AnimationPlayer") as AnimationPlayer
-	if anim and anim.is_playing() and not _menunggu_dialog:
+	if _pref_manual and anim and anim.is_playing() and not _menunggu_dialog and not _selesai:
 		_auto_bubble_menunggu = true
 		anim.pause()
-		_tunggu_auto_bubble(teks, anim)
+		_tunggu_auto_bubble(anim)
+	_perbarui_skip_hint()
 
 
 func _selesai_ketik_bubble() -> void:
 	_bubble_sedang_diketik = false
 	_tween_bubble_teks = null
 	_mulai_cooldown_input()
+	_perbarui_skip_hint()
 
 
 func tutup_bicara() -> void:
 	bubble.visible = false
+	speaker_icon.visible = false
+	var bubble_menunggu := _auto_bubble_menunggu
 	_auto_bubble_menunggu = false
+	if _menunggu_manual and bubble_menunggu and not _auto_narasi_menunggu:
+		_menunggu_manual = false
 	if _tween_bubble_teks and _tween_bubble_teks.is_valid():
 		_tween_bubble_teks.kill()
 		_tween_bubble_teks = null
@@ -978,7 +1242,8 @@ func tutup_bicara() -> void:
 		_tween_bicara.kill()
 		_tween_bicara = null
 	for node in karakter.values():
-		node.scale = Vector2.ONE
+		node.scale = Vector2.ONE * _skala_dasar
+	_perbarui_skip_hint()
 
 
 # Close-up: sprite pembicara membesar dari titik kaki, yang lain kembali normal.
@@ -986,10 +1251,10 @@ func _sorot(node: TextureRect) -> void:
 	if _tween_bicara:
 		_tween_bicara.kill()
 	for n in karakter.values():
-		n.scale = Vector2.ONE
+		n.scale = Vector2.ONE * _skala_dasar
 	node.pivot_offset = Vector2(node.size.x * 0.5, node.size.y)
 	_tween_bicara = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_tween_bicara.tween_property(node, "scale", Vector2.ONE * SKALA_CLOSEUP, 0.25)
+	_tween_bicara.tween_property(node, "scale", Vector2.ONE * SKALA_CLOSEUP * _skala_dasar, 0.25)
 
 
 func _ganti_pose(node: TextureRect, nama: String, pose: String) -> void:
@@ -1038,6 +1303,19 @@ func _scan_folder(folder: String, prefixes: Array) -> String:
 func _input(event: InputEvent) -> void:
 	if not bisa_di_skip:
 		return
+	# Skip seluruh cutscene: Esc / ui_cancel.
+	var skip: bool = (
+		event.is_action_pressed("ui_cancel") or
+		(event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE)
+	)
+	if skip:
+		get_viewport().set_input_as_handled()
+		_lewati_scene()
+		return
+	# Klik kiri di area HUD tidak boleh dianggap klik layar.
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if _hud and _hud.get_global_rect().has_point(event.position):
+			return
 	# Input lanjut sama dengan DialogueBox di map gameplay: Spasi, Enter, atau klik kiri.
 	var lanjut: bool = (
 		event.is_action_pressed("ui_accept") or
@@ -1054,15 +1332,20 @@ func _input(event: InputEvent) -> void:
 
 
 func _on_animasi_selesai(_nama: StringName) -> void:
-	# Jika timeline selesai ketika narasi masih diketik, tuntaskan dulu lalu
-	# beri jeda baca dinamis sebelum auto-advance ke scene berikutnya.
+	if _selesai:
+		return
+	if _pref_manual and _menunggu_manual:
+		return
+	# Auto tidak menunggu klik: tuntaskan teks yang masih berjalan lalu pindah scene.
 	if _narasi_sedang_diketik:
-		var teks_selesai := narrative_text.text
 		_hentikan_ketik_narasi()
 		narrative_text.visible_ratio = 1.0
 		_mulai_cooldown_input()
-		await get_tree().create_timer(_durasi_jeda_narasi(teks_selesai)).timeout
-	_lanjut()
+	if _bubble_sedang_diketik:
+		_selesaikan_ketik_bubble()
+	if _pref_manual and _menunggu_manual:
+		return
+	_pindah_scene()
 
 
 func _lanjut() -> void:
@@ -1078,12 +1361,12 @@ func _lanjut() -> void:
 			narrative_text.visible_ratio = 1.0
 			_mulai_cooldown_input()
 			return
-		_menunggu_dialog = false
+		_konfirmasi_dialog = true
 		dialog_dikonfirmasi.emit()
 		return
 	if _selesai:
 		return
-	# Tekan pertama: selesaikan efek ketik. Tekan kedua: pindah scene.
+	# Tekan pertama: selesaikan efek ketik.
 	if bubble.visible and _bubble_sedang_diketik:
 		_selesaikan_ketik_bubble()
 		return
@@ -1092,10 +1375,8 @@ func _lanjut() -> void:
 		narrative_text.visible_ratio = 1.0
 		_mulai_cooldown_input()
 		return
+	# Mode Manual: lanjutkan timeline yang sedang menunggu. Mode Auto berjalan sendiri.
 	if _auto_narasi_menunggu or _auto_bubble_menunggu:
-		_lanjutkan_timeline_otomatis()
+		if _menunggu_manual or _pref_manual:
+			_lanjutkan_timeline_otomatis()
 		return
-	if next_scene_path.is_empty() or not ResourceLoader.exists(next_scene_path):
-		return
-	_selesai = true
-	get_tree().call_deferred("change_scene_to_file", next_scene_path)

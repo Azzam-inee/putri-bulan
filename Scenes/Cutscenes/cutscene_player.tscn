@@ -156,6 +156,14 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="CharAv" type="TextureRect" parent="CastTemplate/Cast"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="PenjagaClip" type="Control" parent="CastTemplate/Cast"]
 layout_mode = 0
 offset_right = 1152.0
@@ -275,11 +283,26 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 14
 theme_override_constants/margin_bottom = 8
 
-[node name="VBox" type="VBoxContainer" parent="Bubble/Margin"]
+[node name="HBox" type="HBoxContainer" parent="Bubble/Margin"]
 layout_mode = 2
 mouse_filter = 2
+theme_override_constants/separation = 10
 
-[node name="Nama" type="Label" parent="Bubble/Margin/VBox"]
+[node name="SpeakerIcon" type="TextureRect" parent="Bubble/Margin/HBox"]
+visible = false
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBox" type="VBoxContainer" parent="Bubble/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Nama" type="Label" parent="Bubble/Margin/HBox/VBox"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 14
@@ -287,7 +310,7 @@ text = "Nama"
 autowrap_mode = 3
 clip_text = false
 
-[node name="Teks" type="RichTextLabel" parent="Bubble/Margin/VBox"]
+[node name="Teks" type="RichTextLabel" parent="Bubble/Margin/HBox/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2

@@ -82,6 +82,20 @@
 [ext_resource type="Texture2D" uid="uid://bcy5eid25mgds" path="res://Assets/Effect/skills/resonansi_matahari/ledak_5.png" id="94_jccjf"]
 [ext_resource type="Texture2D" uid="uid://cnohr285f5atq" path="res://Assets/Effect/skills/resonansi_matahari/ledak_6.png" id="95_qhi2v"]
 [ext_resource type="Texture2D" uid="uid://drls6mbvthh1u" path="res://Assets/Effect/skills/resonansi_matahari/ledak_7.png" id="96_ipvpa"]
+[ext_resource type="Texture2D" uid="uid://c36o06re2onvu" path="res://Assets/Effect/skills/petir_biru/kumpul_0.png" id="97_petir1"]
+[ext_resource type="Texture2D" uid="uid://cu1nwk2a7xyev" path="res://Assets/Effect/skills/petir_biru/kumpul_1.png" id="98_petir2"]
+[ext_resource type="Texture2D" uid="uid://0bewcp7unahg" path="res://Assets/Effect/skills/petir_biru/kumpul_2.png" id="99_petir3"]
+[ext_resource type="Texture2D" uid="uid://cugonjprdtmgi" path="res://Assets/Effect/skills/petir_biru/kumpul_3.png" id="100_petir4"]
+[ext_resource type="Texture2D" uid="uid://dkjsfxhfo2w3m" path="res://Assets/Effect/skills/petir_biru/sambar_0.png" id="101_petir5"]
+[ext_resource type="Texture2D" uid="uid://cd88rrncwq1o4" path="res://Assets/Effect/skills/petir_biru/sambar_1.png" id="102_petir6"]
+[ext_resource type="Texture2D" uid="uid://delh3a0nw1v80" path="res://Assets/Effect/skills/petir_biru/sambar_2.png" id="103_petir7"]
+[ext_resource type="Texture2D" uid="uid://dhk2my6xvw77s" path="res://Assets/Effect/skills/petir_biru/sambar_3.png" id="104_petir8"]
+[ext_resource type="Texture2D" uid="uid://dodupg1niqopo" path="res://Assets/Effect/skills/petir_biru/sambar_4.png" id="105_petir9"]
+[ext_resource type="Texture2D" uid="uid://cixypgltd855g" path="res://Assets/Effect/skills/petir_biru/sambar_5.png" id="106_petir10"]
+[ext_resource type="Texture2D" uid="uid://bprfig6jj7lgr" path="res://Assets/Effect/skills/petir_biru/benturan_0.png" id="107_petir11"]
+[ext_resource type="Texture2D" uid="uid://j3r4lojfk5aj" path="res://Assets/Effect/skills/petir_biru/benturan_1.png" id="108_petir12"]
+[ext_resource type="Texture2D" uid="uid://o3emth8pigoj" path="res://Assets/Effect/skills/petir_biru/benturan_2.png" id="109_petir13"]
+[ext_resource type="Texture2D" uid="uid://cxui1u2b2uw53" path="res://Assets/Effect/skills/petir_biru/benturan_3.png" id="110_petir14"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bo1nx"]
 radius = 6.0
@@ -425,6 +439,69 @@ animations = [{
 "speed": 14.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_petir1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("97_petir1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_petir2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_petir3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_petir4")
+}],
+"loop": 0,
+"name": &"kumpul",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("101_petir5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("102_petir6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_petir7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("104_petir8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("105_petir9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("106_petir10")
+}],
+"loop": 0,
+"name": &"sambar",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("107_petir11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_petir12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_petir13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_petir14")
+}],
+"loop": 0,
+"name": &"benturan",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_petir"]
+size = Vector2(150, 80)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uhrns"]
 size = Vector2(63, 79)
 
@@ -467,6 +544,12 @@ position = Vector2(-4, 17)
 sprite_frames = SubResource("SpriteFrames_f8nk8")
 animation = &"lepas"
 
+[node name="LightningSprite" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(55, 10)
+sprite_frames = SubResource("SpriteFrames_petir1")
+animation = &"kumpul"
+
 [node name="UltimateSprite" type="AnimatedSprite2D" parent="." unique_id=703421675]
 visible = false
 position = Vector2(0, 3)
@@ -480,6 +563,13 @@ monitoring = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PunchHitbox" unique_id=1524435814]
 position = Vector2(7.5, -6.5)
 shape = SubResource("RectangleShape2D_uhrns")
+
+[node name="LightningHitbox" type="Area2D" parent="." groups=["player_attack"]]
+position = Vector2(55, 10)
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LightningHitbox"]
+shape = SubResource("RectangleShape2D_petir")
 
 [node name="UltimateHitbox" type="Area2D" parent="." unique_id=1323265343 groups=["player_attack"]]
 monitoring = false

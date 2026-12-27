@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://cvj1un63vsev" path="res://gorilla_trigger.gd" id="5_qfxel"]
 [ext_resource type="Texture2D" uid="uid://cehdow7abfxnq" path="res://Assets/Characters/player/idle_0.png" id="6_nrv62"]
 [ext_resource type="Texture2D" uid="uid://cr0fq0p0mji7f" path="res://Assets/Characters/seli/idle_0.png" id="7_ktuxe"]
-[ext_resource type="PackedScene" uid="uid://mt6apa1aoy33" path="res://Scenes/hud.tscn" id="7_ss32g"]
+[ext_resource type="PackedScene" uid="uid://d1fh40ym6bmc7" path="res://Scenes/hud.tscn" id="7_ss32g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uhrns"]
 size = Vector2(1150, 75)

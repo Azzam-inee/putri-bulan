@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://d1fh40ym6bmc7"]
+
+[ext_resource type="Script" uid="uid://b3awr8tu5fn0j" path="res://Scenes/hearts.gd" id="1_7gr8i"]
+[ext_resource type="Script" uid="uid://fkn836nh45ej" path="res://Scenes/game_over_panel.gd" id="2_5ep0j"]
+[ext_resource type="Script" uid="uid://bt1h1puonkawd" path="res://Scenes/skill_bar.gd" id="3_4f5kr"]
+[ext_resource type="Texture2D" uid="uid://c3gl8oampvvh8" path="res://Assets/Effect/skills/ikon/ikon_tameng.png" id="4_piegi"]
+[ext_resource type="Texture2D" uid="uid://biwd81s0k4l7l" path="res://Assets/Effect/skills/ikon/ikon_pukulan.png" id="5_i2avg"]
+[ext_resource type="Texture2D" uid="uid://dd5j1ulu0cms8" path="res://Assets/Effect/skills/ikon/ikon_kinetik.png" id="6_1a2va"]
+[ext_resource type="Texture2D" uid="uid://cj1drk2wyt0gc" path="res://Assets/Effect/skills/ikon/ikon_petir.png" id="7_d1ilt"]
+[ext_resource type="Texture2D" uid="uid://dpborr4htt1su" path="res://Assets/Effect/skills/ikon/ikon_resonansi.png" id="8_8bf2m"]
+[ext_resource type="Script" path="res://Scenes/dialogue_box.gd" id="9_ba8gd"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=964961755]
+
+[node name="Hearts" type="HBoxContainer" parent="." unique_id=1750237078]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_7gr8i")
+
+[node name="Heart1" type="Label" parent="Hearts" unique_id=1805774325]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.1882353, 0.1882353, 1)
+theme_override_font_sizes/font_size = 32
+text = "♥"
+
+[node name="Heart2" type="Label" parent="Hearts" unique_id=1513738596]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.1882353, 0.1882353, 1)
+theme_override_font_sizes/font_size = 32
+text = "♥"
+
+[node name="Heart3" type="Label" parent="Hearts" unique_id=264107755]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.1882353, 0.1882353, 1)
+theme_override_font_sizes/font_size = 32
+text = "♥"
+
+[node name="Heart4" type="Label" parent="Hearts" unique_id=1800973173]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.1882353, 0.1882353, 1)
+theme_override_font_sizes/font_size = 32
+text = "♥"
+
+[node name="Heart5" type="Label" parent="Hearts" unique_id=1453468760]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.1882353, 0.1882353, 1)
+theme_override_font_sizes/font_size = 32
+text = "♥"
+
+[node name="GameOverPanel" type="Control" parent="." unique_id=1077373703]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 4.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_5ep0j")
+
+[node name="Background" type="ColorRect" parent="GameOverPanel" unique_id=1916120559]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65000004)
+
+[node name="GameOverLabel" type="Label" parent="GameOverPanel" unique_id=1547362761]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -149.0
+offset_top = -157.0
+offset_right = 151.0
+offset_bottom = -97.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 36
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="GameOverPanel" unique_id=121531388]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -15.5
+offset_right = 46.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "TRY AGAIN
+"
+
+[node name="SkillBar" type="HBoxContainer" parent="." unique_id=1631283964]
+offset_left = 3.0
+offset_top = 37.0
+offset_right = 127.0
+offset_bottom = 77.0
+script = ExtResource("3_4f5kr")
+
+[node name="IconTameng" type="TextureRect" parent="SkillBar" unique_id=1185365470]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("4_piegi")
+stretch_mode = 5
+
+[node name="IconPukulan" type="TextureRect" parent="SkillBar" unique_id=642032650]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("5_i2avg")
+stretch_mode = 5
+
+[node name="IconKinetik" type="TextureRect" parent="SkillBar" unique_id=2097545833]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("6_1a2va")
+stretch_mode = 5
+
+[node name="IconPetir" type="TextureRect" parent="SkillBar" unique_id=1838025819]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("7_d1ilt")
+stretch_mode = 5
+
+[node name="IconResonansi" type="TextureRect" parent="SkillBar" unique_id=1664067776]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("8_8bf2m")
+stretch_mode = 5
+
+[node name="DialogueBox" type="PanelContainer" parent="." unique_id=1165880617]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = -148.0
+offset_right = -18.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("9_ba8gd")
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogueBox" unique_id=1307766458]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DialogueBox/MarginContainer" unique_id=567404063]
+layout_mode = 2
+
+[node name="Portrait" type="TextureRect" parent="DialogueBox/MarginContainer/HBoxContainer" unique_id=2038798634]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogueBox/MarginContainer/HBoxContainer" unique_id=776007128]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NameLabel" type="Label" parent="DialogueBox/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1375058467]
+layout_mode = 2
+
+[node name="TextLabel" type="Label" parent="DialogueBox/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1992895967]
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="HintLabel" type="Label" parent="DialogueBox/MarginContainer/HBoxContainer/VBoxContainer" unique_id=92777689]
+layout_mode = 2
+text = "[Spasi / Klik untuk lanjut]"
+horizontal_alignment = 2

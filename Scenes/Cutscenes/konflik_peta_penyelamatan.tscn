@@ -1,0 +1,153 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Cutscenes/cutscene_player.tscn" id="1_cp"]
+
+[sub_resource type="Animation" id="Animation_peta_penyelamatan"]
+resource_name = "play_cutscene"
+length = 48.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeOverlay:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8, 47.3, 48.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SlideImage:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 13.2, 13.6, 48.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SlideImage:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 13.3, 13.4, 14.2, 26.6, 48.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(0.92, 0.92), Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1.05, 1.05)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 13.4, 26.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": ["", ["av", "ali", "seli", "ily"], false, "idle"],
+"method": &"slide_track"
+}, {
+"args": ["res://Assets/Effect/skills/map/map.jpeg", [], false, "idle"],
+"method": &"slide_track"
+}, {
+"args": ["", ["av", "ali", "seli", "ily"], false, "idle"],
+"method": &"slide_track"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1, 4.5, 7.4, 9.9, 15, 17.7, 20.5, 23.1, 27.6, 30.2, 32.9, 35.4, 37.8, 41.3, 44.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": ["Av", "Jalur menuju persembunyian Tamus di Klan Matahari sangat berbahaya. Kalian juga harus mempelajari kemampuan baru di sepanjang jalan untuk membuka rintangan.", 1.9],
+"method": &"bicara"
+}, {
+"args": ["Seli", "Kami tidak peduli soal Festival Bunga Matahari, Av. Tujuan kami hanya satu: menemukan dan menyelamatkan Raib!", 1.3],
+"method": &"bicara"
+}, {
+"args": ["Ali", "Benar! Lalu dari mana kami harus mulai mencari jejak Tamus di Klan Matahari?", 0.9],
+"method": &"bicara"
+}, {
+"args": ["Av", "Kemarilah, perhatikan peta kuno ini baik-baik. Akan kutunjukkan rute yang harus kalian tempuh.", 1.1],
+"method": &"bicara"
+}, {
+"args": ["Av", "Kalian akan tiba lebih dulu di Kota Ilios, gerbang awal perjalanan kalian di Klan Matahari.", 1.1],
+"method": &"bicara"
+}, {
+"args": ["Av", "Dari sana, ikuti jejak energi gelap melewati Peternakan Lebah, lalu terus menembus Wilayah Gorila.", 1.2],
+"method": &"bicara"
+}, {
+"args": ["Av", "Setelah melewati penjagaan di sana, cari jalan masuk menuju Lorong Tikus Bawah Tanah.", 1.0],
+"method": &"bicara"
+}, {
+"args": ["Av", "Lorong kuno itulah yang akan mengantarkan kalian langsung ke Persembunyian Tamus tempat Raib ditahan.", 1.2],
+"method": &"bicara"
+}, {
+"args": ["Av", "Begitulah rute perjalanan kalian. Ingat, jangan lengah sedikit pun di setiap wilayah.", 1.0],
+"method": &"bicara"
+}, {
+"args": ["Ali", "Peta dan petunjuknya sudah sangat jelas, Av. Kami siap berangkat ke Kota Ilios sekarang!", 1.1],
+"method": &"bicara"
+}, {
+"args": ["Ily", "Ali, Seli... maaf, tapi aku hanya bisa mengantar kalian sampai di sini saja.", 0.9],
+"method": &"bicara"
+}, {
+"args": ["Seli", "Lho, jadi kamu tidak ikut menyusul ke Klan Matahari bersama kami, Ily?", 0.8],
+"method": &"bicara"
+}, {
+"args": ["Ily", "Aku harus segera kembali melapor pada Ayah tentang serangan Tamus dan menjaga jalur di sini. Penyelamatan Raib kini ada di tangan kalian berdua.", 1.7],
+"method": &"bicara"
+}, {
+"args": ["Ali", "Kami mengerti, Ily. Terima kasih sudah mengantar kami sampai Kota Tishri. Sampaikan salam kami untuk Paman Ilo!", 1.3],
+"method": &"bicara"
+}, {
+"args": ["Av", "Berangkatlah sekarang sebelum Tamus membawa Raib semakin jauh. Semoga berhasil!", 1.0],
+"method": &"bicara"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(13, 26.3, 47),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [],
+"method": &"tutup_bicara"
+}, {
+"args": [],
+"method": &"tutup_bicara"
+}, {
+"args": [],
+"method": &"tutup_bicara"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_peta_penyelamatan"]
+_data = {
+&"play_cutscene": SubResource("Animation_peta_penyelamatan")
+}
+
+[node name="KonflikPetaPenyelamatan" instance=ExtResource("1_cp")]
+next_scene_path = "res://level_ilios.tscn"
+background_path = "res://Assets/Backgrounds/10_ruangan_Av_perpustkaan_kota_Tishri.jpeg"
+
+[node name="AnimationPlayer" parent="." index="8"]
+libraries = {
+&"": SubResource("AnimationLibrary_peta_penyelamatan")
+}

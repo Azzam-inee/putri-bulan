@@ -1,0 +1,140 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Cutscenes/cutscene_player.tscn" id="1_cp"]
+
+[sub_resource type="Animation" id="Animation_perpustakaan_tishri"]
+resource_name = "play_cutscene"
+length = 24.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeOverlay:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9, 23.1, 24),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SlideImage:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 24),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.08, 1.08)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EffectOverlay:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(14.7, 15.0, 16.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.0784314, 0.239216, 0.141176, 0), Color(0.0784314, 0.239216, 0.141176, 0.5), Color(0.0784314, 0.239216, 0.141176, 0)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 8.2, 15.0),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": ["res://Assets/Cutscenes/konflik/adegan_7a_lorong_perpustakaan.png", ["ali", "seli", "ily", "penjaga"], false, "idle"],
+"method": &"slide_track"
+}, {
+"args": ["res://Assets/Cutscenes/konflik/adegan_7b_bertanya_penjaga.png", ["penjaga", "ali", "seli", "ily"], false, "idle"],
+"method": &"slide_track"
+}, {
+	"args": ["res://Assets/Cutscenes/konflik/adegan_7c_jalan_ke_ruang_av.png", ["penjaga", "ali", "seli", "ily"], false, "idle"],
+"method": &"slide_track"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.45, 8.6, 15.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": ["Mereka tiba di Perpustakaan Kota Tishri yang sangat besar. Lorong-lorongnya tinggi dan luas, dipenuhi rak-rak buku menjulang.", 3.0],
+"method": &"tampilkan_teks"
+}, {
+"args": ["Ali dan Seli bertanya kepada penjaga perpustakaan. Sang penjaga lalu menunjukkan jalan menuju ruangan kepala perpustakaan.", 2.9],
+"method": &"tampilkan_teks"
+}, {
+"args": ["Mereka menyusuri lorong menuju ruangan Av. Lantainya pualam abu-abu, dan langit-langitnya menyerupai langit terbuka yang luas.", 3.1],
+"method": &"tampilkan_teks"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(3.3, 4.9, 9.6, 11.1, 16.7, 18.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"values": [{
+"args": ["ali", "Permisi, kami mencari Kepala Perpustakaan bernama Av.", 1.4],
+"method": &"bicara"
+}, {
+"args": ["penjaga", "Ruangan Av ada di ujung lorong sana. Ikuti lorong itu, lantainya pualam abu-abu.", 1.7],
+"method": &"bicara"
+}, {
+"args": ["seli", "Terima kasih. Apakah langit-langit di sana benar-benar terbuka?", 1.5],
+"method": &"bicara"
+}, {
+"args": ["penjaga", "Benar. Langit-langit ruangan Av menyerupai langit terbuka. Silakan masuk.", 1.7],
+"method": &"bicara"
+}, {
+"args": ["ily", "Inilah ruangannya. Lantai pualam abu-abu, langit-langit seperti langit terbuka.", 1.6],
+"method": &"bicara"
+}, {
+"args": ["ali", "Ayo masuk. Semoga Av mau membantu kita.", 1.4],
+"method": &"bicara"
+}]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(22.7),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+	"method": &"masuk_lorong_perpustakaan"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_perpustakaan_tishri"]
+_data = {
+&"play_cutscene": SubResource("Animation_perpustakaan_tishri")
+}
+
+[node name="KonflikPerpustakaanTishri" instance=ExtResource("1_cp")]
+next_scene_path = "res://Scenes/Cutscenes/konflik_pertemuan_av.tscn"
+background_path = "res://Assets/Backgrounds/09_perpustakaan_kota_Tishri.jpeg"
+
+[node name="AnimationPlayer" parent="." index="8"]
+libraries = {
+&"": SubResource("AnimationLibrary_perpustakaan_tishri")
+}

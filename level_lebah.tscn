@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://bjui3b417fioy" path="res://lebah_trigger.gd" id="4_0xhh7"]
 [ext_resource type="PackedScene" uid="uid://di4x63r38qg2l" path="res://portal_level.tscn" id="4_cjoce"]
 [ext_resource type="Texture2D" uid="uid://cehdow7abfxnq" path="res://Assets/Characters/player/idle_0.png" id="6_onitf"]
-[ext_resource type="PackedScene" uid="uid://mt6apa1aoy33" path="res://Scenes/hud.tscn" id="14_onitf"]
+[ext_resource type="PackedScene" uid="uid://d1fh40ym6bmc7" path="res://Scenes/hud.tscn" id="14_onitf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uhrns"]
 size = Vector2(438.5, 20)

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://scab3h46oo8l"
+path="res://.godot/imported/atlasaudio-epic-631200.mp3-69c709be31d5299624fc75ea173e2c81.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/22/musik klimaks'/atlasaudio-epic-631200.mp3"
+dest_files=["res://.godot/imported/atlasaudio-epic-631200.mp3-69c709be31d5299624fc75ea173e2c81.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bu67gucwyfy4d"
+path="res://.godot/imported/soundreality-hit-windy-thud-399086.mp3-d8a993df49aaac012bab27226e2e681f.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/21/bos terkena serangan/soundreality-hit-windy-thud-399086.mp3"
+dest_files=["res://.godot/imported/soundreality-hit-windy-thud-399086.mp3-d8a993df49aaac012bab27226e2e681f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

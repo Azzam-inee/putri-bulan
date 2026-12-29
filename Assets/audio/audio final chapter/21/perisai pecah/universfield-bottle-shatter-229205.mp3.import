@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d3q3ehpj4066b"
+path="res://.godot/imported/universfield-bottle-shatter-229205.mp3-271538ea858143e8977126fbe998973e.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/21/perisai pecah/universfield-bottle-shatter-229205.mp3"
+dest_files=["res://.godot/imported/universfield-bottle-shatter-229205.mp3-271538ea858143e8977126fbe998973e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

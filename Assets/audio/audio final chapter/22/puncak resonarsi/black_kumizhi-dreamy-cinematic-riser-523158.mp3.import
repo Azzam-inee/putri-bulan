@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b4deert1vhqsn"
+path="res://.godot/imported/black_kumizhi-dreamy-cinematic-riser-523158.mp3-39a5635cbb53c1b9fce9129c46fa1cb6.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/22/puncak resonarsi/black_kumizhi-dreamy-cinematic-riser-523158.mp3"
+dest_files=["res://.godot/imported/black_kumizhi-dreamy-cinematic-riser-523158.mp3-39a5635cbb53c1b9fce9129c46fa1cb6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

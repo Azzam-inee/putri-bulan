@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bdj8n36vniuww"
+path="res://.godot/imported/gsmsea-gorilla-roar-kong-primate-large-animal-monster-call-many-versions-430262.mp3-0dfd055b72e5a0ba8e75d31c3ef7e37e.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/13/raungan gorila/gsmsea-gorilla-roar-kong-primate-large-animal-monster-call-many-versions-430262.mp3"
+dest_files=["res://.godot/imported/gsmsea-gorilla-roar-kong-primate-large-animal-monster-call-many-versions-430262.mp3-0dfd055b72e5a0ba8e75d31c3ef7e37e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

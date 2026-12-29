@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b7an0so47i72p"
+path="res://.godot/imported/freesound_community-deep-metal-clang-87901 (1).mp3-fe3925c791469b4306f1467bfef25117.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/13/gorila memukul kandang/freesound_community-deep-metal-clang-87901 (1).mp3"
+dest_files=["res://.godot/imported/freesound_community-deep-metal-clang-87901 (1).mp3-fe3925c791469b4306f1467bfef25117.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

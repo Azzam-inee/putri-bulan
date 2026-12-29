@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bij8nsggf7j3l"
+path="res://.godot/imported/sonican-uplifting-classical-loop-symphonic-optimistic-403026.mp3-eb87119b092d014d8aa7a80e93581260.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/adegan 6 konflik/sonican-uplifting-classical-loop-symphonic-optimistic-403026.mp3"
+dest_files=["res://.godot/imported/sonican-uplifting-classical-loop-symphonic-optimistic-403026.mp3-eb87119b092d014d8aa7a80e93581260.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

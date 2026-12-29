@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bxnwm1duhxldk"
+path="res://.godot/imported/sub_clair-tension-628635.mp3-b97bc5a0e5263877a47d4ff3677690ce.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/adegan 5 konflik/sub_clair-tension-628635.mp3"
+dest_files=["res://.godot/imported/sub_clair-tension-628635.mp3-b97bc5a0e5263877a47d4ff3677690ce.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

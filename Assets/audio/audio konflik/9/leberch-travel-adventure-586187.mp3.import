@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ce1ocwlnnncd2"
+path="res://.godot/imported/leberch-travel-adventure-586187.mp3-6148e97c04addcacc8ea61921f36cf40.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/9/leberch-travel-adventure-586187.mp3"
+dest_files=["res://.godot/imported/leberch-travel-adventure-586187.mp3-6148e97c04addcacc8ea61921f36cf40.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cijib2njqdfjs"
+path="res://.godot/imported/yodguard-shield_impact-2-382412.mp3-83abd5d3d22e052e90f8854fc5149afe.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/12/pukulan ke prisai/yodguard-shield_impact-2-382412.mp3"
+dest_files=["res://.godot/imported/yodguard-shield_impact-2-382412.mp3-83abd5d3d22e052e90f8854fc5149afe.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

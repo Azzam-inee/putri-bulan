@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bwug1kx07uxv7"
+path="res://.godot/imported/universfield-glass-bottle-smash-191998.mp3-72c4196ac4fcf25f24096da3e735f211.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/21/perisai pecah/universfield-glass-bottle-smash-191998.mp3"
+dest_files=["res://.godot/imported/universfield-glass-bottle-smash-191998.mp3-72c4196ac4fcf25f24096da3e735f211.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

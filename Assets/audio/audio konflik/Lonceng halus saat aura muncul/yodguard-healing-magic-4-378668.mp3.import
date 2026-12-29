@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ca10bq5a4edr0"
+path="res://.godot/imported/yodguard-healing-magic-4-378668.mp3-c6eb60fae23be5099c078804cb4753cb.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/Lonceng halus saat aura muncul/yodguard-healing-magic-4-378668.mp3"
+dest_files=["res://.godot/imported/yodguard-healing-magic-4-378668.mp3-c6eb60fae23be5099c078804cb4753cb.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

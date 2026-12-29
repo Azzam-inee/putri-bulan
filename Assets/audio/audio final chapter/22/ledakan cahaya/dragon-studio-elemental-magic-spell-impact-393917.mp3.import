@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bicf6pnbd8wbo"
+path="res://.godot/imported/dragon-studio-elemental-magic-spell-impact-393917.mp3-2cdaa2b2932ff81e3007ce7d43947818.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/22/ledakan cahaya/dragon-studio-elemental-magic-spell-impact-393917.mp3"
+dest_files=["res://.godot/imported/dragon-studio-elemental-magic-spell-impact-393917.mp3-2cdaa2b2932ff81e3007ce7d43947818.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

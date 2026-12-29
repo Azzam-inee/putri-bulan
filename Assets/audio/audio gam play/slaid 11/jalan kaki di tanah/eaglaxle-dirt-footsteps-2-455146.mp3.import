@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cfym0mu4xvnh"
+path="res://.godot/imported/eaglaxle-dirt-footsteps-2-455146.mp3-04059ff75c503b267ee899e300014134.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/slaid 11/jalan kaki di tanah/eaglaxle-dirt-footsteps-2-455146.mp3"
+dest_files=["res://.godot/imported/eaglaxle-dirt-footsteps-2-455146.mp3-04059ff75c503b267ee899e300014134.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

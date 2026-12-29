@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://5ywqrh4uqoct"
+path="res://.godot/imported/dragon-studio-floorboard-creak-03-499651.mp3-82ead37a50ee8017f19dcdd0eb3d458c.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/9/dragon-studio-floorboard-creak-03-499651.mp3"
+dest_files=["res://.godot/imported/dragon-studio-floorboard-creak-03-499651.mp3-82ead37a50ee8017f19dcdd0eb3d458c.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

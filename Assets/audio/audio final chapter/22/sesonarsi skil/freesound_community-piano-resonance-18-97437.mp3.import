@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://omteafhweod7"
+path="res://.godot/imported/freesound_community-piano-resonance-18-97437.mp3-48114435d0e326c8c3305100fc375d73.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/22/sesonarsi skil/freesound_community-piano-resonance-18-97437.mp3"
+dest_files=["res://.godot/imported/freesound_community-piano-resonance-18-97437.mp3-48114435d0e326c8c3305100fc375d73.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

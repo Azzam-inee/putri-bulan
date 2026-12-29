@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bcv52fp7cu2kk"
+path="res://.godot/imported/koiroylers-mystical-355968.mp3-e0ac5e179561dea5f3c0d9203d9e7a68.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/aura putih lembut/koiroylers-mystical-355968.mp3"
+dest_files=["res://.godot/imported/koiroylers-mystical-355968.mp3-e0ac5e179561dea5f3c0d9203d9e7a68.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

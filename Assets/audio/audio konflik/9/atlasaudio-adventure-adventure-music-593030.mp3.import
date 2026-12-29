@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://6lmueri8m0tf"
+path="res://.godot/imported/atlasaudio-adventure-adventure-music-593030.mp3-5b4046bf3b4a5e82197133d833982c54.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/9/atlasaudio-adventure-adventure-music-593030.mp3"
+dest_files=["res://.godot/imported/atlasaudio-adventure-adventure-music-593030.mp3-5b4046bf3b4a5e82197133d833982c54.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

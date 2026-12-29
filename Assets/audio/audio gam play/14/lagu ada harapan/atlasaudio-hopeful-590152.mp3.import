@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ouoor4bds7j2"
+path="res://.godot/imported/atlasaudio-hopeful-590152.mp3-982039d1b3ef76a37315ef286af070dc.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/14/lagu ada harapan/atlasaudio-hopeful-590152.mp3"
+dest_files=["res://.godot/imported/atlasaudio-hopeful-590152.mp3-982039d1b3ef76a37315ef286af070dc.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

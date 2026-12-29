@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dr5djq8hbnrlg"
+path="res://.godot/imported/andorios-floating-city-with-end-360305.mp3-111b27fd6e982054a9d388d4a4fa051b.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/slaid 10/kota ilos/andorios-floating-city-with-end-360305.mp3"
+dest_files=["res://.godot/imported/andorios-floating-city-with-end-360305.mp3-111b27fd6e982054a9d388d4a4fa051b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

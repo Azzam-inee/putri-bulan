@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cqndwb5magdjb"
+path="res://.godot/imported/universfield-dark-impact-hit-636881.mp3-e5bc7322f85bce8b3f224ed3ae0ac3cb.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/21/ali kenaserangan/universfield-dark-impact-hit-636881.mp3"
+dest_files=["res://.godot/imported/universfield-dark-impact-hit-636881.mp3-e5bc7322f85bce8b3f224ed3ae0ac3cb.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bc86c0d0lg4xo"
+path="res://.godot/imported/freesound_community-footsteps-marble-nyc-interior-lobby-foot-step-footsteps-footstep-shuffle-steps-walking-light-run-17723.mp3-7e261a77f1ba3bf6480208e1c05a17c3.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/Langkah di lantai marmer/freesound_community-footsteps-marble-nyc-interior-lobby-foot-step-footsteps-footstep-shuffle-steps-walking-light-run-17723.mp3"
+dest_files=["res://.godot/imported/freesound_community-footsteps-marble-nyc-interior-lobby-foot-step-footsteps-footstep-shuffle-steps-walking-light-run-17723.mp3-7e261a77f1ba3bf6480208e1c05a17c3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

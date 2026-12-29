@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ca68td8tv57ja"
+path="res://.godot/imported/atlasaudio-sad-dramatic-519649.mp3-630cac517f20029bd1dc49f591bece4d.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/adegan 4/atlasaudio-sad-dramatic-519649.mp3"
+dest_files=["res://.godot/imported/atlasaudio-sad-dramatic-519649.mp3-630cac517f20029bd1dc49f591bece4d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

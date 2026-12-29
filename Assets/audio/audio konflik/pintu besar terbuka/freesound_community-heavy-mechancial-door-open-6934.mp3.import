@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://83wy6oi6ktxo"
+path="res://.godot/imported/freesound_community-heavy-mechancial-door-open-6934.mp3-3d13edea5dfed4c3e219a2d041297ed2.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/pintu besar terbuka/freesound_community-heavy-mechancial-door-open-6934.mp3"
+dest_files=["res://.godot/imported/freesound_community-heavy-mechancial-door-open-6934.mp3-3d13edea5dfed4c3e219a2d041297ed2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

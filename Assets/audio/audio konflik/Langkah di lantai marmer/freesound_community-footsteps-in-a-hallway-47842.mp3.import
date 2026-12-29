@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://chegrid8qwmno"
+path="res://.godot/imported/freesound_community-footsteps-in-a-hallway-47842.mp3-efbc18650c1b2ce90366c4116fe693e8.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/Langkah di lantai marmer/freesound_community-footsteps-in-a-hallway-47842.mp3"
+dest_files=["res://.godot/imported/freesound_community-footsteps-in-a-hallway-47842.mp3-efbc18650c1b2ce90366c4116fe693e8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

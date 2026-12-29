@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c05vlixyocpcm"
+path="res://.godot/imported/yodguard-energy-beam-blast-2-482505.mp3-974e7fdb963cd6f8d7946d9f129c6789.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/21/serangan energi hijau/yodguard-energy-beam-blast-2-482505.mp3"
+dest_files=["res://.godot/imported/yodguard-energy-beam-blast-2-482505.mp3-974e7fdb963cd6f8d7946d9f129c6789.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

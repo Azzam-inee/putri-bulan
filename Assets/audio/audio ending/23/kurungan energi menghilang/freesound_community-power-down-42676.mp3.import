@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dbw4x6lsntejb"
+path="res://.godot/imported/freesound_community-power-down-42676.mp3-5028f6b566b3f4fe2b07e5fb1790c6b0.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio ending/23/kurungan energi menghilang/freesound_community-power-down-42676.mp3"
+dest_files=["res://.godot/imported/freesound_community-power-down-42676.mp3-5028f6b566b3f4fe2b07e5fb1790c6b0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

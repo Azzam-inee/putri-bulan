@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bxcdiay6ptfcx"
+path="res://.godot/imported/freesound_community-paper-turn-40077.mp3-150eec5c168a0d4b07c065527d0e3565.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/buka peta/freesound_community-paper-turn-40077.mp3"
+dest_files=["res://.godot/imported/freesound_community-paper-turn-40077.mp3-150eec5c168a0d4b07c065527d0e3565.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

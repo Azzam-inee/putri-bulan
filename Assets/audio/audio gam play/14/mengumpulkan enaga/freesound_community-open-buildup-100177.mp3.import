@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cwi0h4iupekll"
+path="res://.godot/imported/freesound_community-open-buildup-100177.mp3-027b0b9928f48c2919716888dc75d2bb.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/14/mengumpulkan enaga/freesound_community-open-buildup-100177.mp3"
+dest_files=["res://.godot/imported/freesound_community-open-buildup-100177.mp3-027b0b9928f48c2919716888dc75d2bb.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

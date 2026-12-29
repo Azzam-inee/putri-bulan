@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c5kr7pac6lp7m"
+path="res://.godot/imported/flutie8211-gorilla-roar-523007.mp3-be106c72077cc4e1df6de153cc781c7d.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/13/raungan gorila/flutie8211-gorilla-roar-523007.mp3"
+dest_files=["res://.godot/imported/flutie8211-gorilla-roar-523007.mp3-be106c72077cc4e1df6de153cc781c7d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

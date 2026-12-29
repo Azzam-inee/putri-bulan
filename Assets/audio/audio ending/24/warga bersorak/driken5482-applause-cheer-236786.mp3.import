@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://beh7sj30j1861"
+path="res://.godot/imported/driken5482-applause-cheer-236786.mp3-bee333569d30a7f169875c9e078d551f.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio ending/24/warga bersorak/driken5482-applause-cheer-236786.mp3"
+dest_files=["res://.godot/imported/driken5482-applause-cheer-236786.mp3-bee333569d30a7f169875c9e078d551f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

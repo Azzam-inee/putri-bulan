@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://de6bd8ay0ch2r"
+path="res://.godot/imported/freesound_community-bang-43964.mp3-c5d13e86b06b43310bb81e9045f2fd1a.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/13/gorila memukul kandang/freesound_community-bang-43964.mp3"
+dest_files=["res://.godot/imported/freesound_community-bang-43964.mp3-c5d13e86b06b43310bb81e9045f2fd1a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

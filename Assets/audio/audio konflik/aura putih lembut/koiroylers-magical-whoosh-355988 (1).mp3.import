@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cxvjaofd4lf8a"
+path="res://.godot/imported/koiroylers-magical-whoosh-355988 (1).mp3-acbb658d4756cb4509d52f0611f83392.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/aura putih lembut/koiroylers-magical-whoosh-355988 (1).mp3"
+dest_files=["res://.godot/imported/koiroylers-magical-whoosh-355988 (1).mp3-acbb658d4756cb4509d52f0611f83392.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

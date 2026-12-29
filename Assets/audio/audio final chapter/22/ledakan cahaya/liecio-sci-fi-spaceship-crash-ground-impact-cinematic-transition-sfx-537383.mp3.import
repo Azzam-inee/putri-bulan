@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bdoskrb4dwekg"
+path="res://.godot/imported/liecio-sci-fi-spaceship-crash-ground-impact-cinematic-transition-sfx-537383.mp3-7e3d9eb2dd45fcb333a8f5e1a4e06e78.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/22/ledakan cahaya/liecio-sci-fi-spaceship-crash-ground-impact-cinematic-transition-sfx-537383.mp3"
+dest_files=["res://.godot/imported/liecio-sci-fi-spaceship-crash-ground-impact-cinematic-transition-sfx-537383.mp3-7e3d9eb2dd45fcb333a8f5e1a4e06e78.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

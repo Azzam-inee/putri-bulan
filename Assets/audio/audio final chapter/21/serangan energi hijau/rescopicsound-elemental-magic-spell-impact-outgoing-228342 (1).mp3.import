@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://f31y8kol18d1"
+path="res://.godot/imported/rescopicsound-elemental-magic-spell-impact-outgoing-228342 (1).mp3-5180f2b417e201d809152943d3953d4f.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/21/serangan energi hijau/rescopicsound-elemental-magic-spell-impact-outgoing-228342 (1).mp3"
+dest_files=["res://.godot/imported/rescopicsound-elemental-magic-spell-impact-outgoing-228342 (1).mp3-5180f2b417e201d809152943d3953d4f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

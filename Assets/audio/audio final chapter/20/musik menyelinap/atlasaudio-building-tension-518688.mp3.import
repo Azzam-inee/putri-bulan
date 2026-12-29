@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bwuk7qw5fyp3a"
+path="res://.godot/imported/atlasaudio-building-tension-518688.mp3-a48c1c685305bebadb8655ad68f46976.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/20/musik menyelinap/atlasaudio-building-tension-518688.mp3"
+dest_files=["res://.godot/imported/atlasaudio-building-tension-518688.mp3-a48c1c685305bebadb8655ad68f46976.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://vibnf14w7dfn"
+path="res://.godot/imported/freesound_community-many-bees-flying-around-27383.mp3-3b21fb41747535deb27ece7e7d366010.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/slaid 10/suara lbah/freesound_community-many-bees-flying-around-27383.mp3"
+dest_files=["res://.godot/imported/freesound_community-many-bees-flying-around-27383.mp3-3b21fb41747535deb27ece7e7d366010.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

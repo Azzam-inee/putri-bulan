@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://38sq0jvk4egy"
+path="res://.godot/imported/yodguard-dark-magic-1-378650 (1).mp3-327571d4a9c9be34a9f08220a986d104.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/12/energi hijau/yodguard-dark-magic-1-378650 (1).mp3"
+dest_files=["res://.godot/imported/yodguard-dark-magic-1-378650 (1).mp3-327571d4a9c9be34a9f08220a986d104.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

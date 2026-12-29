@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://be8ojoaclhp7d"
+path="res://.godot/imported/vadim_makes_sound-sci-fi-energy-shield-activation-1-614163.mp3-2315ffa18df4cf4e8399c29dc28ab7ee.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/slaid 11/prisai muncul/vadim_makes_sound-sci-fi-energy-shield-activation-1-614163.mp3"
+dest_files=["res://.godot/imported/vadim_makes_sound-sci-fi-energy-shield-activation-1-614163.mp3-2315ffa18df4cf4e8399c29dc28ab7ee.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

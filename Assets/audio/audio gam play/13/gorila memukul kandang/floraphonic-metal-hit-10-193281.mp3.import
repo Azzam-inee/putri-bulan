@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://f0wxmecmpf04"
+path="res://.godot/imported/floraphonic-metal-hit-10-193281.mp3-e3b348465e4a3c58186eee1c7c475da6.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/13/gorila memukul kandang/floraphonic-metal-hit-10-193281.mp3"
+dest_files=["res://.godot/imported/floraphonic-metal-hit-10-193281.mp3-e3b348465e4a3c58186eee1c7c475da6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b43hy7w8vt4pv"
+path="res://.godot/imported/universfield-cinematic-impact-hit-02-454665.mp3-fbd1ab8890ecb796ce2be236596a3637.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/21/bos terkena serangan/universfield-cinematic-impact-hit-02-454665.mp3"
+dest_files=["res://.godot/imported/universfield-cinematic-impact-hit-02-454665.mp3-fbd1ab8890ecb796ce2be236596a3637.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

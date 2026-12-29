@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cd5rre0kvmwap"
+path="res://.godot/imported/universfield-heavy-walking-footsteps-352771.mp3-fc3929a9cfe1e8ad9561b24fea6a020a.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/13/langkah gorila/universfield-heavy-walking-footsteps-352771.mp3"
+dest_files=["res://.godot/imported/universfield-heavy-walking-footsteps-352771.mp3-fc3929a9cfe1e8ad9561b24fea6a020a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

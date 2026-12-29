@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c1tp17qxaurr8"
+path="res://.godot/imported/desifreemusic-dark-cinematic-choir-theme-for-villain-entrance-no-copyright-394045.mp3-2ab552227f1667cb87d75406f13578b2.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/21/soun bos fase 1/desifreemusic-dark-cinematic-choir-theme-for-villain-entrance-no-copyright-394045.mp3"
+dest_files=["res://.godot/imported/desifreemusic-dark-cinematic-choir-theme-for-villain-entrance-no-copyright-394045.mp3-2ab552227f1667cb87d75406f13578b2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

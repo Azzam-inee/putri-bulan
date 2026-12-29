@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://swh5j8mij1wk"
+path="res://.godot/imported/kalsstockmedia-dinosaur-monster-heavy-foot-steps-earth-shattering-246899.mp3-0ec6ed5a5cabd23b71985d04c35ec5c3.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/13/langkah gorila/kalsstockmedia-dinosaur-monster-heavy-foot-steps-earth-shattering-246899.mp3"
+dest_files=["res://.godot/imported/kalsstockmedia-dinosaur-monster-heavy-foot-steps-earth-shattering-246899.mp3-0ec6ed5a5cabd23b71985d04c35ec5c3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

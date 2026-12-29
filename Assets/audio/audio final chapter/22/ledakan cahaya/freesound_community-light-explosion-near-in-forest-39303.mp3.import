@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bc3ad2eixu1h2"
+path="res://.godot/imported/freesound_community-light-explosion-near-in-forest-39303.mp3-9a48b85feea5d9f3bae9a51badb85c24.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/22/ledakan cahaya/freesound_community-light-explosion-near-in-forest-39303.mp3"
+dest_files=["res://.godot/imported/freesound_community-light-explosion-near-in-forest-39303.mp3-9a48b85feea5d9f3bae9a51badb85c24.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

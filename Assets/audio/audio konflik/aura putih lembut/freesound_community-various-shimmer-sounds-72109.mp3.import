@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://348bq0o4mhmt"
+path="res://.godot/imported/freesound_community-various-shimmer-sounds-72109.mp3-0d7842f476a727bfd5fcdc848b19671c.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/aura putih lembut/freesound_community-various-shimmer-sounds-72109.mp3"
+dest_files=["res://.godot/imported/freesound_community-various-shimmer-sounds-72109.mp3-0d7842f476a727bfd5fcdc848b19671c.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

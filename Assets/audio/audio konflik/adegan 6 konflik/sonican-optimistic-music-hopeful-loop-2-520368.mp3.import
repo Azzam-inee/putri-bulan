@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d0rvrjish2dcs"
+path="res://.godot/imported/sonican-optimistic-music-hopeful-loop-2-520368.mp3-ddcf9893f1989a1370229781e6ec08da.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/adegan 6 konflik/sonican-optimistic-music-hopeful-loop-2-520368.mp3"
+dest_files=["res://.godot/imported/sonican-optimistic-music-hopeful-loop-2-520368.mp3-ddcf9893f1989a1370229781e6ec08da.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

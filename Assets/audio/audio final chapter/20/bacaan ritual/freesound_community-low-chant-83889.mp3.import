@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dic5q2fncxo3x"
+path="res://.godot/imported/freesound_community-low-chant-83889.mp3-cc5c22b38b11845ffd3bb85eb372f01c.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/20/bacaan ritual/freesound_community-low-chant-83889.mp3"
+dest_files=["res://.godot/imported/freesound_community-low-chant-83889.mp3-cc5c22b38b11845ffd3bb85eb372f01c.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

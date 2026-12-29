@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cxou4dfm7lc4"
+path="res://.godot/imported/freesound_community-running-sounds-6003.mp3-d09f09c99bfb7cbe17927a54652331ef.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/21/sely berlari ke kurungan raid/freesound_community-running-sounds-6003.mp3"
+dest_files=["res://.godot/imported/freesound_community-running-sounds-6003.mp3-d09f09c99bfb7cbe17927a54652331ef.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

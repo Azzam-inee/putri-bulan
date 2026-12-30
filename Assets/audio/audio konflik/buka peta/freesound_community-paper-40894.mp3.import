@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bhmqa3xmujot2"
+path="res://.godot/imported/freesound_community-paper-40894.mp3-9556ecfebac47e82400e25962923062b.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/buka peta/freesound_community-paper-40894.mp3"
+dest_files=["res://.godot/imported/freesound_community-paper-40894.mp3-9556ecfebac47e82400e25962923062b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

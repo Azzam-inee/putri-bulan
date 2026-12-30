@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://w6lmmib60i6y"
+path="res://.godot/imported/freesound_community-water-drips-76848.mp3-8fef0cf166a677c6586cb0ec5a8a7af1.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/19/tetesan air/freesound_community-water-drips-76848.mp3"
+dest_files=["res://.godot/imported/freesound_community-water-drips-76848.mp3-8fef0cf166a677c6586cb0ec5a8a7af1.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

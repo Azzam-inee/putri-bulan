@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d4ncc7plb1wqu"
+path="res://.godot/imported/atlasaudio-battle-drums-630760.mp3-db6635f9b6fecb89c4fcb3141396d150.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/slaid 10/waktu aksi lawan musuh kcil/atlasaudio-battle-drums-630760.mp3"
+dest_files=["res://.godot/imported/atlasaudio-battle-drums-630760.mp3-db6635f9b6fecb89c4fcb3141396d150.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

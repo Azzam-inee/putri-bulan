@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cn7h31teiiuxp"
+path="res://.godot/imported/49053354-page-turn-305789.mp3-6bc82e92ee0069dabf0a0154e64d6440.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/mebalik halaman buku/49053354-page-turn-305789.mp3"
+dest_files=["res://.godot/imported/49053354-page-turn-305789.mp3-6bc82e92ee0069dabf0a0154e64d6440.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b3yqxmnle3c1t"
+path="res://.godot/imported/kulakovka-action-trailer-620551.mp3-1109ba899f6476047f3ce2aedb0d88ae.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/slaid 10/waktu aksi lawan musuh kcil/kulakovka-action-trailer-620551.mp3"
+dest_files=["res://.godot/imported/kulakovka-action-trailer-620551.mp3-1109ba899f6476047f3ce2aedb0d88ae.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

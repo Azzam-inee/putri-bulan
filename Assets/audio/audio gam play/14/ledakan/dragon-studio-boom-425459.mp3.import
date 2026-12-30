@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c2oe7b7dfql33"
+path="res://.godot/imported/dragon-studio-boom-425459.mp3-2183367a5ffd1cb43c3b5b2d038573a8.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/14/ledakan/dragon-studio-boom-425459.mp3"
+dest_files=["res://.godot/imported/dragon-studio-boom-425459.mp3-2183367a5ffd1cb43c3b5b2d038573a8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

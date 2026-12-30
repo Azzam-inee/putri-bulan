@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dfy6d4lapetkk"
+path="res://.godot/imported/alec_koff-the-drums-music-tribal-percussion-tribal-drums-music-490668.mp3-adb46b51c12f8fb7a938a798192e9480.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/13/drum suku gelap/alec_koff-the-drums-music-tribal-percussion-tribal-drums-music-490668.mp3"
+dest_files=["res://.godot/imported/alec_koff-the-drums-music-tribal-percussion-tribal-drums-music-490668.mp3-adb46b51c12f8fb7a938a798192e9480.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

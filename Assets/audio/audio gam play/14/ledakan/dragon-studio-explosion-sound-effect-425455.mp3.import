@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cn8mqaprnv7e"
+path="res://.godot/imported/dragon-studio-explosion-sound-effect-425455.mp3-0750d7941753d6173d004ab1e9d88280.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/14/ledakan/dragon-studio-explosion-sound-effect-425455.mp3"
+dest_files=["res://.godot/imported/dragon-studio-explosion-sound-effect-425455.mp3-0750d7941753d6173d004ab1e9d88280.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

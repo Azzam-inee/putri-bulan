@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://f1kc0mtno3ns"
+path="res://.godot/imported/the_mountain-dark-villain-375972.mp3-bafe2eaa39fdf30ee5c489b3e2123a1f.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/adegan3/the_mountain-dark-villain-375972.mp3"
+dest_files=["res://.godot/imported/the_mountain-dark-villain-375972.mp3-bafe2eaa39fdf30ee5c489b3e2123a1f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

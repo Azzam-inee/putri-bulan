@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://btbrpdfcw27tl"
+path="res://.godot/imported/vvqne-applause-383901.mp3-d5c8534c48bba4c6341895c3d64584c5.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio ending/24/warga bersorak/vvqne-applause-383901.mp3"
+dest_files=["res://.godot/imported/vvqne-applause-383901.mp3-d5c8534c48bba4c6341895c3d64584c5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c7jtvhipgi5rh"
+path="res://.godot/imported/the_mountain-hopeful-documentary-645575.mp3-9c2e60e18ad5a6128772a6eaf828f487.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/14/lagu ada harapan/the_mountain-hopeful-documentary-645575.mp3"
+dest_files=["res://.godot/imported/the_mountain-hopeful-documentary-645575.mp3-9c2e60e18ad5a6128772a6eaf828f487.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

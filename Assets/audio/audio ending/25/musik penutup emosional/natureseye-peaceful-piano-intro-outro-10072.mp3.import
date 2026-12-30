@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c8fiwvgi701qa"
+path="res://.godot/imported/natureseye-peaceful-piano-intro-outro-10072.mp3-4413344771cc4bbd41ad6ce13ff76f5a.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio ending/25/musik penutup emosional/natureseye-peaceful-piano-intro-outro-10072.mp3"
+dest_files=["res://.godot/imported/natureseye-peaceful-piano-intro-outro-10072.mp3-4413344771cc4bbd41ad6ce13ff76f5a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

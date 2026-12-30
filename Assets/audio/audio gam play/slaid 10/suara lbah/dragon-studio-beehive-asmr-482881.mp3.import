@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://243487poi8dc"
+path="res://.godot/imported/dragon-studio-beehive-asmr-482881.mp3-4b65c9b5c414e2865a342b10a5bc1a80.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/slaid 10/suara lbah/dragon-studio-beehive-asmr-482881.mp3"
+dest_files=["res://.godot/imported/dragon-studio-beehive-asmr-482881.mp3-4b65c9b5c414e2865a342b10a5bc1a80.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

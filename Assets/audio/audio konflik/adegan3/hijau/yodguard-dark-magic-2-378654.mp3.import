@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c70oeedn7wcel"
+path="res://.godot/imported/yodguard-dark-magic-2-378654.mp3-ba16777e7a18b626fe9253ed6f95d1a7.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/adegan3/hijau/yodguard-dark-magic-2-378654.mp3"
+dest_files=["res://.godot/imported/yodguard-dark-magic-2-378654.mp3-ba16777e7a18b626fe9253ed6f95d1a7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

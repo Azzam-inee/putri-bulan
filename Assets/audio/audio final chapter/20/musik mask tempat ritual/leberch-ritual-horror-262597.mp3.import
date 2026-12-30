@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://p68mh0kqcwv3"
+path="res://.godot/imported/leberch-ritual-horror-262597.mp3-ae799966b727cab3bbc1b0ae0d6baa76.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/20/musik mask tempat ritual/leberch-ritual-horror-262597.mp3"
+dest_files=["res://.godot/imported/leberch-ritual-horror-262597.mp3-ae799966b727cab3bbc1b0ae0d6baa76.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

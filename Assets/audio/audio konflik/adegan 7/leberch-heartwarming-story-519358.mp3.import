@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dmclkwp3y8fqh"
+path="res://.godot/imported/leberch-heartwarming-story-519358.mp3-9d455fd7ce80115928afe0b44ec245b7.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/adegan 7/leberch-heartwarming-story-519358.mp3"
+dest_files=["res://.godot/imported/leberch-heartwarming-story-519358.mp3-9d455fd7ce80115928afe0b44ec245b7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

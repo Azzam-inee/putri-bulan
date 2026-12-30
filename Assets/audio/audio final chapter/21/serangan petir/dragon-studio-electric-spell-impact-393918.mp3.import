@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://x85255a4ljei"
+path="res://.godot/imported/dragon-studio-electric-spell-impact-393918.mp3-345cc4a1c9280b6172283c05cfa00ca8.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/21/serangan petir/dragon-studio-electric-spell-impact-393918.mp3"
+dest_files=["res://.godot/imported/dragon-studio-electric-spell-impact-393918.mp3-345cc4a1c9280b6172283c05cfa00ca8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

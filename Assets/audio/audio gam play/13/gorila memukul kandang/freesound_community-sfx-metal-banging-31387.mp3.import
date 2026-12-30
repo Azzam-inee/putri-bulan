@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://mq08ft6uah2t"
+path="res://.godot/imported/freesound_community-sfx-metal-banging-31387.mp3-1b83f4ec77da9d5628f9a7c3932700fc.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/13/gorila memukul kandang/freesound_community-sfx-metal-banging-31387.mp3"
+dest_files=["res://.godot/imported/freesound_community-sfx-metal-banging-31387.mp3-1b83f4ec77da9d5628f9a7c3932700fc.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

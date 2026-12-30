@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://brf03xpg2cat0"
+path="res://.godot/imported/eaglaxle-stone-footsteps-1-455132.mp3-48bcd2afb622772f5c1d680f3a021325.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/19/langkah kaki di batu/eaglaxle-stone-footsteps-1-455132.mp3"
+dest_files=["res://.godot/imported/eaglaxle-stone-footsteps-1-455132.mp3-48bcd2afb622772f5c1d680f3a021325.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

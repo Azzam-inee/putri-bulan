@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://hf3toguy4ro0"
+path="res://.godot/imported/sub_clair-mysterious-622990.mp3-bfd65595a0d068ae0a00af65d0b9876d.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/adegan 7/sub_clair-mysterious-622990.mp3"
+dest_files=["res://.godot/imported/sub_clair-mysterious-622990.mp3-bfd65595a0d068ae0a00af65d0b9876d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d1l1q8bccbjcp"
+path="res://.godot/imported/yodguard-warp-magic-6-382387.mp3-ec984be0649f6b91292d721f1be7d34a.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/masuk portal/yodguard-warp-magic-6-382387.mp3"
+dest_files=["res://.godot/imported/yodguard-warp-magic-6-382387.mp3-ec984be0649f6b91292d721f1be7d34a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

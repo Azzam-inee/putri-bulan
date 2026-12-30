@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ddaehifhhns5d"
+path="res://.godot/imported/yodguard-dark-magic-3-378655 (1).mp3-e87cf1c09cd0eb74fe07fad3e104fe9f.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/13/aura thamus/yodguard-dark-magic-3-378655 (1).mp3"
+dest_files=["res://.godot/imported/yodguard-dark-magic-3-378655 (1).mp3-e87cf1c09cd0eb74fe07fad3e104fe9f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

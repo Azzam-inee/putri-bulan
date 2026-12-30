@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b16mrbrwc8jvj"
+path="res://.godot/imported/mondamusic-sad-sad-music-597219.mp3-de0c4e1c93be808220734959227e6d8a.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio ending/25/musik penutup emosional/mondamusic-sad-sad-music-597219.mp3"
+dest_files=["res://.godot/imported/mondamusic-sad-sad-music-597219.mp3-de0c4e1c93be808220734959227e6d8a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

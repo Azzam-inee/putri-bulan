@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://8a26r5ax2hc2"
+path="res://.godot/imported/dragon-studio-fireworks-08-419026.mp3-ff6e9aa1f11ea83da60fd4456d26cfdb.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio ending/24/ledakan kembang apih/dragon-studio-fireworks-08-419026.mp3"
+dest_files=["res://.godot/imported/dragon-studio-fireworks-08-419026.mp3-ff6e9aa1f11ea83da60fd4456d26cfdb.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

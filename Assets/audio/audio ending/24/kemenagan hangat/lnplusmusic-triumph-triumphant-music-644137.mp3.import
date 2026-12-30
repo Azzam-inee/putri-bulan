@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cvusvf8x888x2"
+path="res://.godot/imported/lnplusmusic-triumph-triumphant-music-644137.mp3-ae7079af20270ae6d295bdfe7b7ad7b5.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio ending/24/kemenagan hangat/lnplusmusic-triumph-triumphant-music-644137.mp3"
+dest_files=["res://.godot/imported/lnplusmusic-triumph-triumphant-music-644137.mp3-ae7079af20270ae6d295bdfe7b7ad7b5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

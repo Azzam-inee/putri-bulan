@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bkf1tql6t8ctf"
+path="res://.godot/imported/freeeverythingxx-dark-energy-horror-268581.mp3-14ebd206e6d0252ed2e84c9b76e457d5.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/adegan3/hijau/freeeverythingxx-dark-energy-horror-268581.mp3"
+dest_files=["res://.godot/imported/freeeverythingxx-dark-energy-horror-268581.mp3-14ebd206e6d0252ed2e84c9b76e457d5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b0okktp73cput"
+path="res://.godot/imported/dragon-studio-colossal-footsteps-467495.mp3-341e3ed7fcde67360a226efa7b0748a6.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/13/langkah gorila/dragon-studio-colossal-footsteps-467495.mp3"
+dest_files=["res://.godot/imported/dragon-studio-colossal-footsteps-467495.mp3-341e3ed7fcde67360a226efa7b0748a6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

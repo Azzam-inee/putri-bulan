@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cwnc17qiv1ssj"
+path="res://.godot/imported/atlasaudio-fantasy-636094.mp3-7109aa95604ce0c9c4d9995206953342.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/fantasy ringan9/atlasaudio-fantasy-636094.mp3"
+dest_files=["res://.godot/imported/atlasaudio-fantasy-636094.mp3-7109aa95604ce0c9c4d9995206953342.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cxmue7fyye8fl"
+path="res://.godot/imported/sondangsirait419-lebah-220049.mp3-2fa4bfd85dae628dbb19307093dabb6b.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/slaid 11/lebah menyerang/sondangsirait419-lebah-220049.mp3"
+dest_files=["res://.godot/imported/sondangsirait419-lebah-220049.mp3-2fa4bfd85dae628dbb19307093dabb6b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b00yn2kbykwhr"
+path="res://.godot/imported/soundreality-whoosh-bright-panning-6-620360.mp3-1911fd911f1ac90efca4008f627a3bc7.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/lepas landas dan melesat/soundreality-whoosh-bright-panning-6-620360.mp3"
+dest_files=["res://.godot/imported/soundreality-whoosh-bright-panning-6-620360.mp3-1911fd911f1ac90efca4008f627a3bc7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bx11eu7hdupsd"
+path="res://.godot/imported/yodguard-level-up-skill-upgrade-4-387909.mp3-bf31ab0bf3ba4e9a471e1cf620af0419.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/12/skil erbuka/yodguard-level-up-skill-upgrade-4-387909.mp3"
+dest_files=["res://.godot/imported/yodguard-level-up-skill-upgrade-4-387909.mp3-bf31ab0bf3ba4e9a471e1cf620af0419.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

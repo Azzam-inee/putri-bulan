@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dj0rwauqm8kjs"
+path="res://.godot/imported/freesound_community-concrete-footsteps-6752.mp3-e0d3aaadbec1611871e5b0cd945a06f4.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/19/langkah kaki di batu/freesound_community-concrete-footsteps-6752.mp3"
+dest_files=["res://.godot/imported/freesound_community-concrete-footsteps-6752.mp3-e0d3aaadbec1611871e5b0cd945a06f4.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

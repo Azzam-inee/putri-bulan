@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b2f0vvhw1it5j"
+path="res://.godot/imported/yarzur_ofc-sfx31-charge-534309.mp3-61fe119d2a7b867c02a25a18c4a7da71.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/14/mengumpulkan enaga/yarzur_ofc-sfx31-charge-534309.mp3"
+dest_files=["res://.godot/imported/yarzur_ofc-sfx31-charge-534309.mp3-61fe119d2a7b867c02a25a18c4a7da71.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

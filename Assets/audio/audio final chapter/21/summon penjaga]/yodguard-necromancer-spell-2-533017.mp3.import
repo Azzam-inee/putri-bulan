@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d0skmm67ohcub"
+path="res://.godot/imported/yodguard-necromancer-spell-2-533017.mp3-b0bc6b167b0e909ba00372f2271fdd93.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio final chapter/21/summon penjaga]/yodguard-necromancer-spell-2-533017.mp3"
+dest_files=["res://.godot/imported/yodguard-necromancer-spell-2-533017.mp3-b0bc6b167b0e909ba00372f2271fdd93.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

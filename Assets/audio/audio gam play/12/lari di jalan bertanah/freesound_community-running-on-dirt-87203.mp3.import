@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dfde4vjgv8v7i"
+path="res://.godot/imported/freesound_community-running-on-dirt-87203.mp3-2f12f916ef849647a218e845093b1695.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/12/lari di jalan bertanah/freesound_community-running-on-dirt-87203.mp3"
+dest_files=["res://.godot/imported/freesound_community-running-on-dirt-87203.mp3-2f12f916ef849647a218e845093b1695.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

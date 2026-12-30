@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://40lw01lvojd0"
+path="res://.godot/imported/echoes_of_lumen-ominous-music-595730.mp3-fe22963325a728f8f7ae6346cc483e1f.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/adegan3/echoes_of_lumen-ominous-music-595730.mp3"
+dest_files=["res://.godot/imported/echoes_of_lumen-ominous-music-595730.mp3-fe22963325a728f8f7ae6346cc483e1f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

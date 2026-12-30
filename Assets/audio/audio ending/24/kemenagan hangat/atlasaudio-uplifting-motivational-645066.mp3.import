@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://civkek5r5sss"
+path="res://.godot/imported/atlasaudio-uplifting-motivational-645066.mp3-0a2eed91286996ea7996ef881ae9207f.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio ending/24/kemenagan hangat/atlasaudio-uplifting-motivational-645066.mp3"
+dest_files=["res://.godot/imported/atlasaudio-uplifting-motivational-645066.mp3-0a2eed91286996ea7996ef881ae9207f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

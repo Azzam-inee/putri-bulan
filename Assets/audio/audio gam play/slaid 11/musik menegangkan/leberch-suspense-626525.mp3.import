@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dt48a247tmxls"
+path="res://.godot/imported/leberch-suspense-626525.mp3-0838eb46057cdaac4e969bf5530647ef.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/slaid 11/musik menegangkan/leberch-suspense-626525.mp3"
+dest_files=["res://.godot/imported/leberch-suspense-626525.mp3-0838eb46057cdaac4e969bf5530647ef.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

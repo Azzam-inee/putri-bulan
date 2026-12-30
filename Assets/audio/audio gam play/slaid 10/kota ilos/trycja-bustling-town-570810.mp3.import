@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dai36mopma5be"
+path="res://.godot/imported/trycja-bustling-town-570810.mp3-3efc67bef56eba3d3052772c496a2966.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/slaid 10/kota ilos/trycja-bustling-town-570810.mp3"
+dest_files=["res://.godot/imported/trycja-bustling-town-570810.mp3-3efc67bef56eba3d3052772c496a2966.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

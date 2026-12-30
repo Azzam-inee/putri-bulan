@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ccnm0irwnvqvw"
+path="res://.godot/imported/freesound_community-charge-up-and-explode-44685.mp3-839fcfa1ec9cac12426610067afd3775.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/14/mengumpulkan enaga/freesound_community-charge-up-and-explode-44685.mp3"
+dest_files=["res://.godot/imported/freesound_community-charge-up-and-explode-44685.mp3-839fcfa1ec9cac12426610067afd3775.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

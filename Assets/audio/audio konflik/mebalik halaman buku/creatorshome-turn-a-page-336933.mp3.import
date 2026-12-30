@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d3rs53buds1s3"
+path="res://.godot/imported/creatorshome-turn-a-page-336933.mp3-532f54810b7dd66dc67021f8255d06c8.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/mebalik halaman buku/creatorshome-turn-a-page-336933.mp3"
+dest_files=["res://.godot/imported/creatorshome-turn-a-page-336933.mp3-532f54810b7dd66dc67021f8255d06c8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

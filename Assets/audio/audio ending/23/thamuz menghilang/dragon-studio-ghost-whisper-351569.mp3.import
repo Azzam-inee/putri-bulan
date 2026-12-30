@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b30kb6qy2yiiw"
+path="res://.godot/imported/dragon-studio-ghost-whisper-351569.mp3-fe5eb4e7c75be79022b5daddb6712fb9.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio ending/23/thamuz menghilang/dragon-studio-ghost-whisper-351569.mp3"
+dest_files=["res://.godot/imported/dragon-studio-ghost-whisper-351569.mp3-fe5eb4e7c75be79022b5daddb6712fb9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

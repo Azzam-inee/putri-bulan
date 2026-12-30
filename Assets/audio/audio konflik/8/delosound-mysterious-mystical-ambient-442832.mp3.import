@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dw7hgw77v4kl1"
+path="res://.godot/imported/delosound-mysterious-mystical-ambient-442832.mp3-eba898ca53e2242a624f2eb99243250d.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio konflik/8/delosound-mysterious-mystical-ambient-442832.mp3"
+dest_files=["res://.godot/imported/delosound-mysterious-mystical-ambient-442832.mp3-eba898ca53e2242a624f2eb99243250d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cpujntiv8sks5"
+path="res://.godot/imported/u_adx0915qo1-epic-transition-418147.mp3-0a2a606401ae020102dcf618c2f007c3.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/13/memukul tanah/u_adx0915qo1-epic-transition-418147.mp3"
+dest_files=["res://.godot/imported/u_adx0915qo1-epic-transition-418147.mp3-0a2a606401ae020102dcf618c2f007c3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

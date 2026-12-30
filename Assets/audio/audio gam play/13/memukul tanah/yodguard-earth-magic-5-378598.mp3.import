@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bq624cd7hyjem"
+path="res://.godot/imported/yodguard-earth-magic-5-378598.mp3-3aa7f531e1c40ee1fbc0db3714d30a01.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/audio gam play/13/memukul tanah/yodguard-earth-magic-5-378598.mp3"
+dest_files=["res://.godot/imported/yodguard-earth-magic-5-378598.mp3-3aa7f531e1c40ee1fbc0db3714d30a01.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
